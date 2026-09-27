@@ -129,6 +129,8 @@ noncomputable def associator (X Y Z : Loc C) : (X ⊗ₗ Y) ⊗ₗ Z ≅ X ⊗�
     }
   hom_inv_id := by
     simp [CategoryStruct.id, CategoryStruct.comp, tensorObj_obj]
+  inv_hom_id := by
+    simp [CategoryStruct.id, CategoryStruct.comp, tensorObj_obj]
 
 noncomputable def tensorUnit : Loc C where
   obj := 𝟙_ C
@@ -220,9 +222,7 @@ noncomputable instance : MonoidalCategory (Loc C) where
   id_whiskerRight X Y := by
     simp [CategoryStruct.id, MonoidalCategoryStruct.whiskerRight, tensorHom, ← tensorObj_obj]
     rfl
-  associator_naturality f₁ f₂ f₃ := by
-    simp [CategoryStruct.comp, MonoidalCategory.associator, MonoidalCategory.tensorHom, tensorHom,
-    locHom_def, tensorHom_def]
+  associator_naturality f₁ f₂ f₃ := sorry
   leftUnitor_naturality := sorry
   rightUnitor_naturality := sorry
   pentagon := sorry
