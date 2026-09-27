@@ -11,6 +11,7 @@ open scoped MonoidalCategory
 
 variable (C) [Category C] [MonoidalCategory C] [SymmetricCategory C]
 
+@[ext]
 structure Loc where
   obj : C
   rel : MonoOver (obj ⊗ obj)
@@ -24,6 +25,7 @@ variable {C}
 lemma rel_eq {obj : C} {rel : MonoOver (obj ⊗ obj)} {hr : Restricts (β_ obj obj).hom rel rel} :
     ({obj := obj, rel := rel, restricts := hr} : Loc C).rel = rel := rfl
 
+@[ext]
 structure Hom (A B : Loc C) where
   hom : A.obj ⟶  B.obj
   restricts : Restricts (hom ⊗ₘ hom) A.rel B.rel
@@ -32,7 +34,7 @@ instance {X Y : Loc C} : Coe (Hom X Y) (X.obj ⟶  Y.obj) where
   coe f := f.hom
 
 @[simp]
-lemma locHom_def (A B : Loc C) {f : A.obj ⟶  B.obj} {h : Restricts (f ⊗ₘ f) A.rel B.rel} :
+lemma locHom_def {A B : Loc C} {f : A.obj ⟶  B.obj} {h : Restricts (f ⊗ₘ f) A.rel B.rel} :
     ({ hom := f, restricts := h } : Hom A B).hom = f := rfl
 
 instance : Category (Loc C) where
@@ -66,8 +68,8 @@ noncomputable def tensorObj (A B : Loc C) : Loc C where
       (asIso (tensorμ A.obj A.obj B.obj B.obj))
       (asIso (tensorμ A.obj A.obj B.obj B.obj))
 
-local infixr:70 " ⊗ₗ " => tensorObj
-local infixr:75 " ⟶ₗ " => Loc.Hom
+scoped infixr:70 " ⊗ₗ " => tensorObj
+scoped infixr:75 " ⟶ₗ " => Loc.Hom
 
 lemma tensorObj_rel (A B : Loc C) : (A ⊗ₗ B).rel = .mk (X := (A.obj ⊗ B.obj) ⊗ A.obj ⊗ B.obj)
     ((A.rel.arrow ⊗ₘ B.rel.arrow) ≫ tensorμ A.obj A.obj B.obj B.obj) := rfl
@@ -87,7 +89,7 @@ noncomputable def tensorHom {A₁ A₂ B₁ B₂ : Loc C} (f : Hom A₁ B₁) (g
     tensorObj_obj] using
       f.restricts.tensor_equiv g.restricts (asIso (tensorμ _ _ _ _)) (asIso (tensorμ _ _ _ _))
 
-local infixr:75 " ⊗ₘₗ " => tensorHom
+scoped infixr:75 " ⊗ₘₗ " => tensorHom
 
 noncomputable def associator (X Y Z : Loc C) : (X ⊗ₗ Y) ⊗ₗ Z ≅ X ⊗ₗ Y ⊗ₗ Z where
   hom := {
