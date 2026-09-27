@@ -33,7 +33,7 @@ instance {X₁ X₂ : C} {Y₁ Y₂ : C} (f : X₁ ⟶  Y₁) (g : X₂ ⟶  Y�
 end mathlib
 
 def Restricts {X Y : C} (f : X ⟶  Y) (A : MonoOver X) (B : MonoOver Y) :=
-  ∃ g : (A : C) ⟶  (B : C), A.arrow ≫ f = g ≫ B.arrow
+  ∃ g, CommSq A.arrow g f B.arrow
 
 namespace Restricts
 
@@ -46,9 +46,6 @@ theorem to_map [Mono f] : Restricts f R ((map f).obj R) := by
 theorem target_eq {S' : MonoOver Y} (f : X ⟶  Y) (h : Restricts f R S) 
     (h_eq : S = S') : Restricts f R S' := by simpa [h_eq] using h
 
-lemma def_eq (A : MonoOver X) (B : MonoOver Y) :
-    Restricts f A B = ∃ g : (A : C) ⟶  (B : C), A.arrow ≫ f = g ≫ B.arrow := rfl
-
 section tensor
 
 variable [MonoidalCategory C]
@@ -57,18 +54,13 @@ variable [∀ X : C, (tensorRight X).PreservesMonomorphisms]
 variable {X₁ X₂ Y₁ Y₂ Z₁ Z₂ : C} {R₁ : MonoOver X₁} {R₂ : MonoOver X₂} {S₁ : MonoOver Y₁}
   {S₂ : MonoOver Y₂} {f : X₁ ⟶  Y₁} {g : X₂ ⟶  Y₂} 
 
-theorem tensor_equiv (hr₁ : Restricts f R₁ S₁) (hr₂ : Restricts g R₂ S₂) (e₁ : X₁ ⊗ X₂ ≅ Z₁)
-    (e₂ : Y₁ ⊗ Y₂ ≅ Z₂) :
-    Restricts (e₁.inv ≫ (f ⊗ₘ g) ≫ e₂.hom) (mk ((R₁.arrow ⊗ₘ R₂.arrow) ≫ e₁.hom))
-      (mk ((S₁.arrow ⊗ₘ S₂.arrow) ≫ e₂.hom)) := by
+lemma tensor (hr₁ : Restricts f R₁ S₁) (hr₂ : Restricts g R₂ S₂) :
+    Restricts (f ⊗ₘ g) (mk (R₁.arrow ⊗ₘ R₂.arrow)) (mk (S₁.arrow ⊗ₘ S₂.arrow)) := by
   obtain ⟨f', hf'⟩ := hr₁
   obtain ⟨g', hg'⟩ := hr₂
   use f' ⊗ₘ g'
-  simp [hf', hg']
-
-lemma tensor (hr₁ : Restricts f R₁ S₁) (hr₂ : Restricts g R₂ S₂) :
-    Restricts (f ⊗ₘ g) (mk (R₁.arrow ⊗ₘ R₂.arrow)) (mk (S₁.arrow ⊗ₘ S₂.arrow)) := by
-  simpa using tensor_equiv (Z₁ := X₁ ⊗ X₂) (Z₂ := Y₁ ⊗ Y₂) hr₁ hr₂ (Iso.refl _) (Iso.refl _)
+  exact ⟨by simp [hf'.w, hg'.w]⟩
+  
 
 end tensor
 

@@ -1,7 +1,3 @@
-import Mathlib.CategoryTheory.Monoidal.Functor
-import Mathlib.CategoryTheory.Limits.Shapes.Pullback.Mono
-import Mathlib.CategoryTheory.Limits.Shapes.Pullback.HasPullback
-import Mathlib.CategoryTheory.Adjunction.Basic
 import Locality.Defs
 
 namespace Loc
@@ -19,7 +15,8 @@ def Functorₗ (F : C ⥤ D) [F.Braided] [F.PreservesMonomorphisms] : Loc C ⥤ 
     restricts := by
       obtain ⟨g, hg⟩:= X.restricts
       use (F.map g)
-      simp [← assoc, ← map_comp, ← hg]
+      refine ⟨?_⟩
+      simp [← assoc, ← map_comp, ← hg.w]
       simp [map_comp, assoc, assoc, map_braiding]
   }
   map f := {
@@ -27,7 +24,8 @@ def Functorₗ (F : C ⥤ D) [F.Braided] [F.PreservesMonomorphisms] : Loc C ⥤ 
     restricts := by
       obtain ⟨hom, ⟨g, hg⟩⟩ := f
       use F.map g
-      simp [← assoc, ← map_comp, ← hg]
+      refine ⟨?_⟩
+      simp [← assoc, ← map_comp, ← hg.w]
       simp
   }
   map_id := by simp [CategoryStruct.id]
@@ -67,7 +65,7 @@ lemma functorᵣ_obj {X : Loc D} : ((Functorᵣ G).obj X).obj = G.obj X.obj := r
 @[simp]
 lemma functorᵣ_map {X Y : Loc D} {f : Hom X Y} : ((Functorᵣ G).map f).hom = G.map f.hom := rfl
 
-def adjoint (h : F ⊣ G) : Functorₗ F ⊣ Functorᵣ G :=
+noncomputable def adjoint (h : F ⊣ G) : Functorₗ F ⊣ Functorᵣ G :=
   .mkOfHomEquiv {
     homEquiv X Y := {
       toFun f := {
