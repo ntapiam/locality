@@ -1,0 +1,46 @@
+import Locality.Defs
+import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
+import Mathlib.CategoryTheory.Adjunction.Restrict
+
+open CategoryTheory ObjectProperty Category
+
+variable {C D} [Category C] [Category D]
+variable {L : C ⥤ D} {R : D ⥤ C} (h : L ⊣ R)
+
+def AusProp : ObjectProperty C := fun X ↦ IsIso (h.unit.app X)
+def BasProp : ObjectProperty D := fun X ↦ IsIso (h.counit.app X)
+def Aus := FullSubcategory (AusProp h)
+def Bas := FullSubcategory (BasProp h)
+
+instance : Category (Aus h) := FullSubcategory.category (AusProp h)
+instance : Category (Bas h) := FullSubcategory.category (BasProp h)
+
+variable {h : L ⊣ R}
+
+@[simp]
+lemma aus_full : Aus h = (AusProp h).FullSubcategory := rfl
+
+theorem aus_bas : ∀ X : Aus h, BasProp h (L.obj X.obj) := by
+  intro X
+  have : IsIso (h.unit.app X.obj) := X.property
+  have : L.map (h.unit.app X.obj) ≫ h.counit.app (L.obj X.obj) = 𝟙 (L.obj X.obj) := by simp
+  exact IsIso.of_isIso_fac_left (hh := IsIso.id _) this
+  
+theorem bas_aus : ∀ X : Bas h, AusProp h (R.obj X.obj) := by
+  intro X
+  have : IsIso (h.counit.app X.obj) := X.property
+  have : h.unit.app (R.obj X.obj) ≫ R.map (h.counit.app X.obj) = 𝟙 (R.obj X.obj) := by simp
+  exact IsIso.of_isIso_fac_right (hh := IsIso.id _) this
+
+def comm1 : (AusProp h).ι ⋙ L ≅ (BasProp h).lift ((AusProp h).ι ⋙ L) aus_bas ⋙ (BasProp h).ι :=
+  (BasProp h).liftCompιIso ((AusProp h).ι ⋙ L) aus_bas
+
+def comm2 : (BasProp h).ι ⋙ R ≅ (AusProp h).lift ((BasProp h).ι ⋙ R) bas_aus ⋙ (AusProp h).ι :=
+  (AusProp h).liftCompιIso ((BasProp h).ι ⋙ R) bas_aus
+
+def Lᵣ := (BasProp h).lift ((AusProp h).ι ⋙ L) aus_bas
+def Rᵣ := (AusProp h).lift ((BasProp h).ι ⋙ R) bas_aus
+
+noncomputable def AusBas.Restrict (h : L ⊣ R) : Lᵣ (h := h) ⊣ Rᵣ :=
+    h.restrictFullyFaithful (AusProp h).fullyFaithfulι (BasProp h).fullyFaithfulι comm1 comm2
+
