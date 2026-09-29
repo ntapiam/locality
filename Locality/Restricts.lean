@@ -30,19 +30,17 @@ instance {X₁ X₂ : C} {Y₁ Y₂ : C} (f : X₁ ⟶  Y₁) (g : X₂ ⟶  Y�
   rw [tensorHom_def]
   infer_instance
 
+def MonoOver.tensor {X Y : C} (A : MonoOver X) (B : MonoOver Y) : MonoOver (X ⊗ Y) := MonoOver.mk (A.arrow ⊗ₘ B.arrow)
+
 end mathlib
 
-def Restricts {X Y : C} (f : X ⟶  Y) (A : MonoOver X) (B : MonoOver Y) :=
-  ∃ g, CommSq A.arrow g f B.arrow
+abbrev Restricts {X Y : C} (f : X ⟶  Y) (A : MonoOver X) (B : MonoOver Y) :=
+  Nonempty ((Over.map f).obj A.obj ⟶  B.obj)
 
 namespace Restricts
 
 variable {X Y Z : C} {R : MonoOver X} {S : MonoOver Y} (f : X ⟶  Y)
 
-theorem to_map [Mono f] : Restricts f R ((map f).obj R) := by
-  use 𝟙 (R : C)
-  simp
-  
 theorem target_eq {S' : MonoOver Y} (f : X ⟶  Y) (h : Restricts f R S) 
     (h_eq : S = S') : Restricts f R S' := by simpa [h_eq] using h
 
@@ -56,12 +54,10 @@ variable {X₁ X₂ Y₁ Y₂ Z₁ Z₂ : C} {R₁ : MonoOver X₁} {R₂ : Mono
 
 lemma tensor (hr₁ : Restricts f R₁ S₁) (hr₂ : Restricts g R₂ S₂) :
     Restricts (f ⊗ₘ g) (mk (R₁.arrow ⊗ₘ R₂.arrow)) (mk (S₁.arrow ⊗ₘ S₂.arrow)) := by
-  obtain ⟨f', hf'⟩ := hr₁
-  obtain ⟨g', hg'⟩ := hr₂
-  use f' ⊗ₘ g'
-  exact ⟨by simp [hf'.w, hg'.w]⟩
+  obtain ⟨u, _, _⟩ := hr₁
+  obtain ⟨v, _, _⟩ := hr₂
+  exact ⟨Over.homMk (u ⊗ₘ v)⟩
   
-
 end tensor
 
 end Restricts

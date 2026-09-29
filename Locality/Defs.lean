@@ -41,17 +41,12 @@ instance : Category (Loc C) where
   Hom := Hom
   id A := {
     hom := 𝟙 A.obj,
-    restricts := by
-      use 𝟙 (A.rel : C)
-      simp
+    restricts := ⟨Over.homMk (𝟙 (A.rel : C))⟩
   }
-  comp f g := {
+  comp {X Y Z} f g := {
     hom := f.hom ≫ g.hom,
-    restricts := by
-      obtain ⟨a, ⟨ga, ha⟩⟩ := f
-      obtain ⟨b, ⟨gb, hb⟩⟩ := g
-      use ga ≫ gb
-      exact ⟨by simp [← tensorHom_comp_tensorHom]; rw [← assoc, ha.w, assoc, hb.w]⟩
+    restricts := ⟨by simpa [← tensorHom_comp_tensorHom, Over.mapComp_eq]
+      using (Over.map (g.hom ⊗ₘ g.hom)).map (Classical.choice f.restricts) ≫ (Classical.choice g.restricts)⟩
   }
 
 variable [∀ X : C, (tensorLeft X).PreservesMonomorphisms]
@@ -60,7 +55,7 @@ variable [∀ X : C, (tensorRight X).PreservesMonomorphisms]
 open SymmetricCategory in
 noncomputable def tensorObj (A B : Loc C) : Loc C where
   obj := A.obj ⊗ B.obj
-  rel := .mk ((A.rel.arrow ⊗ₘ B.rel.arrow) ≫ tensorμ A.obj A.obj B.obj B.obj)
+  rel := (MonoOver.map (tensorμ _ _ _ _)).obj (MonoOver.mk (A.rel.arrow ⊗ₘ B.rel.arrow)) 
   restricts := sorry
     
 
@@ -101,7 +96,7 @@ noncomputable def associator (X Y Z : Loc C) : (X ⊗ₗ Y) ⊗ₗ Z ≅ X ⊗�
 noncomputable def tensorUnit : Loc C where
   obj := 𝟙_ C
   rel := ⊤
-  restricts := by use (β_ (𝟙_ C) (𝟙_ C)).hom; simp
+  restricts := ⟨Over.homMk (β_ (𝟙_ C) (𝟙_ C)).hom⟩
 
 @[simp]
 lemma tensorUnit_obj : tensorUnit.obj = 𝟙_ C := rfl
