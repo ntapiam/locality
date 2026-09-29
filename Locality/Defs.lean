@@ -30,6 +30,8 @@ structure Hom (A B : Loc C) where
   hom : A.obj ⟶  B.obj
   restricts : Restricts (hom ⊗ₘ hom) A.rel B.rel
 
+def IsHom {A B : Loc C} (f : A.obj ⟶  B.obj) : Prop := Restricts (f ⊗ₘ f) A.rel B.rel
+
 instance {X Y : Loc C} : Coe (Hom X Y) (X.obj ⟶  Y.obj) where
   coe f := f.hom
 
