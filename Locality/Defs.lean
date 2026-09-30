@@ -24,6 +24,18 @@ namespace Loc
 
 variable {C}
 
+noncomputable def restriction (X : Loc C) := Classical.choice X.restricts
+
+instance {X : Loc C} : IsIso X.restriction.left where
+  out := by
+    use X.restriction.left
+    constructor
+    all_goals
+      apply (cancel_mono X.rel.obj.hom).mp
+      simp [assoc]
+
+noncomputable def restriction_iso {X : Loc C} := Over.isoMk (asIso X.restriction.left)
+
 @[simp]
 lemma rel_eq {obj : C} {rel : MonoOver (obj ⊗ obj)} {hr : Restricts (β_ obj obj).hom rel rel} :
     ({obj := obj, rel := rel, restricts := hr} : Loc C).rel = rel := rfl
