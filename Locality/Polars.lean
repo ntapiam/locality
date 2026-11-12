@@ -1,42 +1,63 @@
+import Mathlib.CategoryTheory.Monoidal.Braided.Basic
+import Mathlib.CategoryTheory.MorphismProperty.Comma
 import Locality.Defs
+import Locality.Restricts
 
-open CategoryTheory Category
+open CategoryTheory MonoidalCategory Category MonoOver
 open scoped MonoidalCategory
 
-variable {C} [Category C] [MonoidalCategory C] [SymmetricCategory C]
-variable {X : Loc C}
+variable {C} [Category C] [MonoidalCategory C]
 
-def LeftPolars (Y : Subobject X.obj) :=
-  {Z : Subobject X.obj | X.rel.Factors (Y.arrow ⊗ₘ Z.arrow)} 
+abbrev Over.tensor {Y Z : C} (A : Over Y) (B : Over Z) : Over (Y ⊗ Z) := Over.mk (A.hom ⊗ₘ B.hom)
 
-def RightPolars (Y : Subobject X.obj) :=
-  {Z : Subobject X.obj | X.rel.Factors (Z.arrow ⊗ₘ Y.arrow)} 
+@[simp]
+lemma Over.tensor.left {Y Z : C} {A : Over Y} {B : Over Z} :
+    (Over.tensor A B).left = A.left ⊗ B.left := rfl
 
-lemma Polars.leftPolars_eq_rightPolars {Y : Subobject X.obj} : LeftPolars Y = RightPolars Y := by
-  ext Z
+@[simp]
+lemma Over.tensor.hom {Y Z : C} {A : Over Y} {B : Over Z} :
+    (Over.tensor A B).hom = A.hom ⊗ₘ B.hom := rfl
+
+variable [SymmetricCategory C] {X : Loc C} (A : MonoOver X.obj)
+
+def IsLeftAdmissible : ObjectProperty (Over X.obj) :=
+  fun j ↦ Nonempty (Over.tensor j A.obj ⟶  X.rel.obj)
+
+abbrev LeftAdmissible := (IsLeftAdmissible A).FullSubcategory
+
+noncomputable abbrev Polar [Limits.HasTerminal (LeftAdmissible A)] :=
+  ⊤_ (LeftAdmissible A)
+
+variable {A} (j : LeftAdmissible A) (f : Over j.obj.left)
+
+def LeftAdmissible.comp_admissible : LeftAdmissible A := by
+  fconstructor
+  · exact .mk (f.hom ≫ j.obj.hom)
+  · let ⟨u, _, h⟩ := j.property
+    simp at u h
+    constructor
+    refine Over.homMk ?f ?w
+    · simp
+      use f.hom ▷ A.obj.left ≫ u
+    · simp [tensorHom_def, h]
+
+@[simp]
+lemma LeftAdmissible.comp_left : (j.comp_admissible f).obj.left = f.left := rfl
+
+@[simp]
+lemma LeftAdmissible.comp_hom  : (j.comp_admissible f).obj.hom = f.hom ≫ j.obj.hom := rfl
+
+theorem Polar_mono [Limits.HasTerminal (LeftAdmissible A)] : Mono (Polar A).obj.hom := by
   constructor
-  all_goals
-    intro hz
-    obtain ⟨u, hu⟩ := hz
-    obtain ⟨g, _ ,w⟩ := X.restricts
-  · use (β_ (Z : C) Y).hom ≫ u ≫ g
-    apply (Iso.cancel_iso_hom_left (β_ _ _) _ _).mp
-    simp_all [← BraidedCategory.braiding_naturality, ← assoc]
-    rw [assoc, w, ← assoc, hu]
-  · use (β_ (Y : C) Z).hom ≫ u ≫ g
-    apply (Iso.cancel_iso_hom_left (β_ _ _) _ _).mp
-    simp_all [← BraidedCategory.braiding_naturality, ← assoc]
-    rw [assoc, w, ← assoc, hu]
-    
-variable [CompleteSemilatticeSup (Subobject X.obj)]
-
-def LeftPolar (Y : Subobject X.obj) : Subobject X.obj := sSup (LeftPolars Y)
-
-def RightPolar (Y : Subobject X.obj) : Subobject X.obj := sSup (RightPolars Y)
-
-lemma Polars.leftPolar_eq_rightPolar {Y : Subobject X.obj} : LeftPolar Y = RightPolar Y := by
-  apply congrArg sSup
-  exact leftPolars_eq_rightPolars
+  intro Z f g h
+  let w : (Polar A).comp_admissible (.mk f) ⟶  Polar A := by
+    constructor
+    apply Over.homMk f
+  let v : (Polar A).comp_admissible (.mk f) ⟶  Polar A := by
+    constructor
+    refine Over.homMk g (by simp [← h])
+  cases ObjectProperty.hom_ext_iff.mp (Limits.terminalIsTerminal.hom_ext w v)
+  rfl
 
 namespace Loc
 
