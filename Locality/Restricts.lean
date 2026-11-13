@@ -33,7 +33,21 @@ instance {X₁ X₂ : C} {Y₁ Y₂ : C} (f : X₁ ⟶  Y₁) (g : X₂ ⟶  Y�
   rw [tensorHom_def]
   infer_instance
 
-def MonoOver.tensor {X Y : C} (A : MonoOver X) (B : MonoOver Y) : MonoOver (X ⊗ Y) := MonoOver.mk (A.arrow ⊗ₘ B.arrow)
+abbrev Over.tensor {Y Z : C} (A : Over Y) (B : Over Z) : Over (Y ⊗ Z) := Over.mk (A.hom ⊗ₘ B.hom)
+
+abbrev Over.Hom.tensor {Y Z : C} {A A' : Over Y} {B B' : Over Z} (f : A ⟶  A')
+  (g : B ⟶  B') : Over.tensor A B ⟶  Over.tensor A' B' := Over.homMk (f.left ⊗ₘ g.left)
+
+@[simp]
+lemma Over.tensor.left {Y Z : C} {A : Over Y} {B : Over Z} :
+    (Over.tensor A B).left = A.left ⊗ B.left := rfl
+
+@[simp]
+lemma Over.tensor.hom {Y Z : C} {A : Over Y} {B : Over Z} :
+    (Over.tensor A B).hom = A.hom ⊗ₘ B.hom := rfl
+
+
+abbrev MonoOver.tensor {X Y : C} (A : MonoOver X) (B : MonoOver Y) : MonoOver (X ⊗ Y) := MonoOver.mk (A.arrow ⊗ₘ B.arrow)
 
 end mathlib
 

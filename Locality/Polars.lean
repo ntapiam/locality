@@ -11,16 +11,6 @@ open scoped MonoidalCategory
 
 variable {C} [Category C] [MonoidalCategory C]
 
-abbrev Over.tensor {Y Z : C} (A : Over Y) (B : Over Z) : Over (Y ⊗ Z) := Over.mk (A.hom ⊗ₘ B.hom)
-
-@[simp]
-lemma Over.tensor.left {Y Z : C} {A : Over Y} {B : Over Z} :
-    (Over.tensor A B).left = A.left ⊗ B.left := rfl
-
-@[simp]
-lemma Over.tensor.hom {Y Z : C} {A : Over Y} {B : Over Z} :
-    (Over.tensor A B).hom = A.hom ⊗ₘ B.hom := rfl
-
 variable [SymmetricCategory C] {X : Loc C} (A : MonoOver X.obj)
 
 def IsLeftAdmissible : ObjectProperty (Over X.obj) :=
@@ -70,24 +60,22 @@ variable (X)
 
 structure IsRelative (Y : D) : Prop where
   obj_eq : X.obj = G.obj Y
-  property : ∀ A : Subobject X.obj, ∃ B : Subobject Y,
-    (Subobject.map (eqToHom obj_eq)).obj (LeftPolar A) = .mk (G.map B.arrow)
+  property : ∀ A : MonoOver X.obj, ∃ B : MonoOver Y, [Limits.HasTerminal (LeftAdmissible A)] →
+    (Over.map (eqToHom obj_eq)).obj (Polar A).obj = .mk (G.map B.arrow)
 
 structure Relative where
   obj : D
   toLoc : Loc C
-  [complete : CompleteSemilatticeSup (Subobject toLoc.obj)]
   isRelative : IsRelative toLoc G obj
 
-attribute [instance] Relative.complete
-
+omit [G.PreservesMonomorphisms] in
 @[simp]
 lemma Relative.obj_eq {A : Relative G} : A.toLoc.obj = G.obj A.obj := A.isRelative.obj_eq
 
 structure Relative.Hom (A B : Relative G)  where
   hom : A.obj ⟶  B.obj
   locHom : Loc.Hom A.toLoc B.toLoc
-  eq : G.map hom = (eqToHom' A.isRelative.obj_eq) ≫ locHom.hom ≫ (eqToHom B.isRelative.obj_eq)
+  eq : G.map hom = (eqToIso A.isRelative.obj_eq).symm.hom ≫ locHom.hom ≫ (eqToHom B.isRelative.obj_eq)
 
 instance : Category (Relative G) where
   Hom := Relative.Hom G
@@ -104,5 +92,4 @@ instance : Category (Relative G) where
       rw [f.eq, g.eq]
       simp
   }
-
 end Loc
