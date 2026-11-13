@@ -1,12 +1,15 @@
-import Mathlib.CategoryTheory.Monoidal.Braided.Basic
-import Mathlib.CategoryTheory.Monoidal.CoherenceLemmas
-import Mathlib.CategoryTheory.Subobject.Lattice
-import Mathlib.Tactic.CategoryTheory.Monoidal.Basic
-import Mathlib.Tactic.CategoryTheory.Coherence
+module
+public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
+public import Mathlib.CategoryTheory.Monoidal.CoherenceLemmas
+public import Mathlib.CategoryTheory.Subobject.Lattice
+public import Mathlib.Tactic.CategoryTheory.Monoidal.Basic
+public import Mathlib.Tactic.CategoryTheory.Coherence
 
-import Locality.Restricts
+public import Locality.Restricts
 
-open CategoryTheory MonoidalCategory Category MonoOver
+@[expose] public section
+
+open CategoryTheory MonoidalCategory Category MonoOver Over Classical
 open scoped MonoidalCategory
 
 variable (C) [Category C] [MonoidalCategory C] [SymmetricCategory C]

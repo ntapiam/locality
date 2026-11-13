@@ -1,7 +1,10 @@
-import Mathlib.CategoryTheory.Monoidal.Braided.Basic
-import Mathlib.CategoryTheory.MorphismProperty.Comma
-import Locality.Defs
-import Locality.Restricts
+module
+public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
+public import Mathlib.CategoryTheory.MorphismProperty.Comma
+public import Locality.Defs
+public import Locality.Restricts
+
+@[expose] public section
 
 open CategoryTheory MonoidalCategory Category MonoOver
 open scoped MonoidalCategory

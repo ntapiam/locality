@@ -1,4 +1,7 @@
-import Locality.Defs
+module
+public import Locality.Defs
+
+@[expose] public section
 
 namespace Loc
 

@@ -1,6 +1,9 @@
-import Locality.Defs
-import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
-import Mathlib.CategoryTheory.Adjunction.Restrict
+module
+public import Locality.Defs
+public import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
+public import Mathlib.CategoryTheory.Adjunction.Restrict
+
+@[expose] public section
 
 open CategoryTheory ObjectProperty Category
 

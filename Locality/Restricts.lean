@@ -1,6 +1,9 @@
-import Mathlib.CategoryTheory.Monoidal.Braided.Basic
-import Mathlib.CategoryTheory.Subobject.Basic
-import Mathlib.CategoryTheory.Subobject.FactorThru
+module
+public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
+public import Mathlib.CategoryTheory.Subobject.Basic
+public import Mathlib.CategoryTheory.Subobject.FactorThru
+
+@[expose] public section
 
 open CategoryTheory MonoidalCategory MonoOver
 
