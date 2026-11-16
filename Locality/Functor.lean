@@ -16,35 +16,55 @@ def Functorₗ (F : C ⥤ D) [F.Braided] [F.PreservesMonomorphisms] : Loc C ⥤ 
     obj := F.obj X.obj
     rel := .mk (F.map X.rel.arrow ≫ (δ F X.obj X.obj))
     restricts := by
-      obtain ⟨g, hg⟩:= X.restricts
-      use (F.map g)
-      refine ⟨?_⟩
-      simp [← assoc, ← map_comp, ← hg.w]
-      simp [map_comp, assoc, assoc, map_braiding]
+      obtain ⟨g⟩ := X.restricts
+      refine ⟨Over.homMk (F.map g.left) ?_⟩
+      have hg := g.w
+      dsimp at hg ⊢
+      rw [← assoc, ← F.map_comp, hg]
+      simp [map_comp, assoc, map_braiding]
   }
   map f := {
     hom := F.map f
     restricts := by
-      obtain ⟨hom, ⟨g, hg⟩⟩ := f
-      use F.map g
-      refine ⟨?_⟩
-      simp [← assoc, ← map_comp, ← hg.w]
+      obtain ⟨g⟩ := f.restricts
+      refine ⟨Over.homMk (F.map g.left) ?_⟩
+      have hg := g.w
+      dsimp at hg ⊢
+      rw [← assoc, ← F.map_comp, hg]
       simp
   }
   map_id := by simp [CategoryStruct.id]
   map_comp := by simp [CategoryStruct.comp]
 
-noncomputable def Functorᵣ (G : D ⥤ C) [G.LaxMonoidal] [G.PreservesMonomorphisms]
+noncomputable def Functorᵣ (G : D ⥤ C) [G.LaxBraided] [G.PreservesMonomorphisms]
     [HasPullbacks C] : Loc D ⥤ Loc C where
   obj X := 
     {
       obj := G.obj X.obj
       rel := .mk (pullback.snd (G.map X.rel.arrow) (μ G X.obj X.obj))
-      restricts := sorry
+      restricts := by
+        obtain ⟨g⟩ := X.restricts
+        refine ⟨Over.homMk (pullback.lift
+          (pullback.fst _ _ ≫ G.map g.left)
+          (pullback.snd _ _ ≫ (β_ (G.obj X.obj) (G.obj X.obj)).hom) ?_) ?_⟩
+        · have hg := g.w
+          dsimp at hg ⊢
+          rw [assoc, ← G.map_comp, hg, G.map_comp, ← assoc,
+            pullback.condition, assoc, LaxBraided.braided, assoc]
+        · simp
     }
   map f := {
     hom := G.map f
-    restricts := sorry
+    restricts := by
+      obtain ⟨g⟩ := f.restricts
+      refine ⟨Over.homMk (pullback.lift
+        (pullback.fst _ _ ≫ G.map g.left)
+        (pullback.snd _ _ ≫ (G.map f.hom ⊗ₘ G.map f.hom)) ?_) ?_⟩
+      · have hg := g.w
+        dsimp at hg ⊢
+        rw [assoc, ← G.map_comp, hg, G.map_comp, ← assoc,
+          pullback.condition, assoc, ← μ_natural, assoc]
+      · simp
   }
   map_id := by simp [CategoryStruct.id]
   map_comp := by simp [CategoryStruct.comp]
@@ -52,7 +72,7 @@ noncomputable def Functorᵣ (G : D ⥤ C) [G.LaxMonoidal] [G.PreservesMonomorph
 namespace Functor
 
 variable {F : C ⥤ D} [F.Braided] [F.PreservesMonomorphisms]
-variable {G : D ⥤ C} [G.LaxMonoidal] [G.PreservesMonomorphisms]
+variable {G : D ⥤ C} [G.LaxBraided] [G.PreservesMonomorphisms]
 
 @[simp]
 lemma functorₗ_obj {X : Loc C} : ((Functorₗ F).obj X).obj = F.obj X.obj := rfl
@@ -68,32 +88,54 @@ lemma functorᵣ_obj {X : Loc D} : ((Functorᵣ G).obj X).obj = G.obj X.obj := r
 @[simp]
 lemma functorᵣ_map {X Y : Loc D} {f : Hom X Y} : ((Functorᵣ G).map f).hom = G.map f.hom := rfl
 
-noncomputable def adjoint (h : F ⊣ G) : Functorₗ F ⊣ Functorᵣ G :=
+noncomputable def adjoint (h : F ⊣ G) [h.IsMonoidal] : Functorₗ F ⊣ Functorᵣ G :=
   .mkOfHomEquiv {
     homEquiv X Y := {
       toFun f := {
         hom := (h.homEquiv X.obj Y.obj) f.hom
-        restricts := sorry
+        restricts := by
+          obtain ⟨g⟩ := f.restricts
+          refine ⟨Over.homMk (pullback.lift
+            (h.unit.app X.rel.obj.left ≫ G.map g.left)
+            (X.rel.arrow ≫
+              ((h.unit.app X.obj ≫ G.map f.hom) ⊗ₘ (h.unit.app X.obj ≫ G.map f.hom))) ?_) ?_⟩
+          · have hg := g.w
+            dsimp [Functorₗ] at hg ⊢
+            erw [assoc, ← G.map_comp, hg]
+            simp only [map_comp, assoc, ← MonoidalCategory.tensorHom_comp_tensorHom]
+            erw [μ_natural, ← h.unit_app_tensor_comp_map_δ_assoc]
+            erw [← h.unit_naturality_assoc]
+          · dsimp [Functorᵣ]
+            erw [pullback.lift_snd, Adjunction.homEquiv_unit]
       }
       invFun f := {
         hom := (h.homEquiv X.obj Y.obj).symm f.hom
-        restricts := sorry
+        restricts := by
+          obtain ⟨g⟩ := f.restricts
+          refine ⟨Over.homMk
+            (F.map (g.left ≫ pullback.fst _ _) ≫ h.counit.app Y.rel.obj.left) ?_⟩
+          have hg := g.w
+          dsimp [Functorₗ, Functorᵣ] at hg ⊢
+          erw [assoc, ← h.counit_naturality, ← assoc, ← F.map_comp,
+            assoc, pullback.condition, ← assoc, hg]
+          simp only [map_comp, assoc]
+          erw [h.map_μ_comp_counit_app_tensor, ← δ_natural_assoc,
+            MonoidalCategory.tensorHom_comp_tensorHom]
+          simp only [Adjunction.homEquiv_counit]
       }
       left_inv f := by
-        simp [Equiv.symm_apply_apply (h.homEquiv _ _) f.hom]
-        rfl
+        apply Hom.ext
+        exact (h.homEquiv _ _).symm_apply_apply f.hom
       right_inv f := by
-        simp [Equiv.apply_symm_apply (h.homEquiv _ _) f.hom]
-        rfl
+        apply Hom.ext
+        exact (h.homEquiv _ _).apply_symm_apply f.hom
     }
     homEquiv_naturality_left_symm {X X' Y} f g := by
-      simp [CategoryStruct.comp]
       apply Hom.ext
-      simp [h.homEquiv_naturality_left_symm (X' := X.obj) (X := X'.obj) (Y := Y.obj) f.hom g.hom]
+      exact h.homEquiv_naturality_left_symm f.hom g.hom
     homEquiv_naturality_right {X Y Y'} f g := by
-      simp [CategoryStruct.comp]
       apply Hom.ext
-      simp [h.homEquiv_naturality_right (X := X.obj) (Y := Y.obj) (Y' := Y'.obj) f.hom g.hom]
+      exact h.homEquiv_naturality_right f.hom g.hom
   }
 
 end Functor
