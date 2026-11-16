@@ -12,40 +12,39 @@ public import Locality.Restricts
 open CategoryTheory MonoidalCategory Category MonoOver Over Classical
 open scoped MonoidalCategory
 
+
+@[ext]
+structure Locality {C} [Category C] [MonoidalCategory C] [BraidedCategory C] (X : C) where
+  rel : MonoOver (X ⊗ X)
+  restricts : Restricts (β_ X X).hom rel rel
+
 variable (C) [Category C] [MonoidalCategory C] [SymmetricCategory C]
 
 @[ext]
 structure Loc where
   obj : C
-  rel : MonoOver (obj ⊗ obj)
-  restricts : Restricts (β_ obj obj).hom rel rel
+  locality : Locality obj
 
 namespace Loc
 
-variable {C}
+variable {C} (X : Loc C)
 
-noncomputable def restriction (X : Loc C) := Classical.choice X.restricts
+abbrev rel := X.locality.rel
+abbrev restricts := X.locality.restricts
 
-instance {X : Loc C} : IsIso X.restriction.left where
-  out := by
-    use X.restriction.left
-    constructor
-    all_goals
-      apply (cancel_mono X.rel.obj.hom).mp
-      simp [assoc]
-
-noncomputable def restriction_iso {X : Loc C} := Over.isoMk (asIso X.restriction.left)
+variable {X}
 
 @[simp]
-lemma rel_eq {obj : C} {rel : MonoOver (obj ⊗ obj)} {hr : Restricts (β_ obj obj).hom rel rel} :
-    ({obj := obj, rel := rel, restricts := hr} : Loc C).rel = rel := rfl
+lemma mk_rel {X : C} {L : Locality X} : (mk X L).rel = L.rel := rfl
 
 @[ext]
 structure Hom (A B : Loc C) where
   hom : A.obj ⟶  B.obj
   restricts : Restricts (hom ⊗ₘ hom) A.rel B.rel
 
-def IsHom {A B : Loc C} (f : A.obj ⟶  B.obj) : Prop := Restricts (f ⊗ₘ f) A.rel B.rel
+variable {X Y : Loc C}
+
+def IsHom {X Y : Loc C} (f : X.obj ⟶  Y.obj) : Prop := Restricts (f ⊗ₘ f) X.rel Y.rel
 
 instance {X Y : Loc C} : Coe (Hom X Y) (X.obj ⟶  Y.obj) where
   coe f := f.hom
@@ -68,17 +67,19 @@ variable [∀ X : C, (tensorRight X).PreservesMonomorphisms]
 open SymmetricCategory in
 noncomputable def tensorObj (A B : Loc C) : Loc C where
   obj := A.obj ⊗ B.obj
-  rel := (MonoOver.map (tensorμ _ _ _ _)).obj (MonoOver.mk (A.rel.arrow ⊗ₘ B.rel.arrow))
-  restricts := by
-    fconstructor
-    · let u := choice A.restricts
-      let v := choice B.restricts
+  locality := {
+    rel := (MonoOver.map (tensorμ _ _ _ _)).obj (MonoOver.mk (A.rel.arrow ⊗ₘ B.rel.arrow))
+    restricts := by
+      obtain ⟨u⟩ := A.restricts
+      obtain ⟨v⟩ := B.restricts
+      fconstructor
       refine Over.homMk ?f ?w
       · exact u.left ⊗ₘ v.left
       · dsimp
         rw [tensorHom_comp_tensorHom_assoc, u.w, v.w]
         dsimp
         simp only [← tensorHom_comp_tensorHom_assoc, assoc, tensorμ_braid_swap]
+  }
 
 scoped infixr:70 " ⊗ₗ " => tensorObj
 scoped infixr:75 " ⟶ₗ " => Loc.Hom
@@ -97,9 +98,9 @@ noncomputable def tensorHom {A₁ A₂ B₁ B₂ : Loc C} (f : Hom A₁ B₁) (g
     Hom (A₁ ⊗ₗ A₂) (B₁ ⊗ₗ B₂) where
   hom := f.hom ⊗ₘ g.hom
   restricts := by
+    obtain ⟨u⟩ := f.restricts
+    obtain ⟨v⟩ := g.restricts
     fconstructor
-    let u := choice f.restricts
-    let v := choice g.restricts
     refine Over.homMk ?f ?w
     · exact u.left ⊗ₘ v.left
     · dsimp [tensorObj]
@@ -143,8 +144,10 @@ noncomputable def associator (X Y Z : Loc C) : (X ⊗ₗ Y) ⊗ₗ Z ≅ X ⊗�
 
 noncomputable def tensorUnit : Loc C where
   obj := 𝟙_ C
-  rel := ⊤
-  restricts := ⟨Over.homMk (β_ (𝟙_ C) (𝟙_ C)).hom⟩
+  locality := {
+    rel := ⊤
+    restricts := ⟨Over.homMk (β_ (𝟙_ C) (𝟙_ C)).hom⟩
+  }
 
 @[simp]
 lemma tensorUnit_obj : tensorUnit.obj = 𝟙_ C := rfl

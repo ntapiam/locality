@@ -6,24 +6,23 @@ public import Locality.Restricts
 
 @[expose] public section
 
-open CategoryTheory MonoidalCategory Category MonoOver
+open CategoryTheory MonoidalCategory Category MonoOver Limits
 open scoped MonoidalCategory
 
-variable {C} [Category C] [MonoidalCategory C]
+variable {C} [Category C] [MonoidalCategory C] [SymmetricCategory C]
+variable {X : C} (L : Locality X) (A : MonoOver X)
 
-variable [SymmetricCategory C] {X : Loc C} (A : MonoOver X.obj)
+def Locality.IsAdmissible : ObjectProperty (Over X) :=
+  fun j ↦ Nonempty (Over.tensor j A.obj ⟶  L.rel.obj)
 
-def IsLeftAdmissible : ObjectProperty (Over X.obj) :=
-  fun j ↦ Nonempty (Over.tensor j A.obj ⟶  X.rel.obj)
+abbrev Locality.Admissible := (L.IsAdmissible A).FullSubcategory
 
-abbrev LeftAdmissible := (IsLeftAdmissible A).FullSubcategory
+noncomputable abbrev Locality.Polar [HasTerminal (L.Admissible A)] :=
+  ⊤_ (L.Admissible A)
 
-noncomputable abbrev Polar [Limits.HasTerminal (LeftAdmissible A)] :=
-  ⊤_ (LeftAdmissible A)
+variable {A L} (j : L.Admissible A) (f : Over j.obj.left)
 
-variable {A} (j : LeftAdmissible A) (f : Over j.obj.left)
-
-def LeftAdmissible.comp_admissible : LeftAdmissible A := by
+def Locality.Admissible.comp_admissible : L.Admissible A := by
   fconstructor
   · exact .mk (f.hom ≫ j.obj.hom)
   · let ⟨u, _, h⟩ := j.property
@@ -35,61 +34,71 @@ def LeftAdmissible.comp_admissible : LeftAdmissible A := by
     · simp [tensorHom_def, h]
 
 @[simp]
-lemma LeftAdmissible.comp_left : (j.comp_admissible f).obj.left = f.left := rfl
+lemma Admissible.comp_left : (j.comp_admissible f).obj.left = f.left := rfl
 
 @[simp]
-lemma LeftAdmissible.comp_hom  : (j.comp_admissible f).obj.hom = f.hom ≫ j.obj.hom := rfl
+lemma Admissible.comp_hom  : (j.comp_admissible f).obj.hom = f.hom ≫ j.obj.hom := rfl
 
-theorem Polar_mono [Limits.HasTerminal (LeftAdmissible A)] : Mono (Polar A).obj.hom := by
+theorem Polar_mono [HasTerminal (L.Admissible A)] : Mono (L.Polar A).obj.hom := by
   constructor
   intro Z f g h
-  let w : (Polar A).comp_admissible (.mk f) ⟶  Polar A := by
+  let w : (L.Polar A).comp_admissible (.mk f) ⟶  L.Polar A := by
     constructor
     apply Over.homMk f
-  let v : (Polar A).comp_admissible (.mk f) ⟶  Polar A := by
+  let v : (L.Polar A).comp_admissible (.mk f) ⟶  L.Polar A := by
     constructor
     refine Over.homMk g (by simp [← h])
-  cases ObjectProperty.hom_ext_iff.mp (Limits.terminalIsTerminal.hom_ext w v)
+  cases ObjectProperty.hom_ext_iff.mp (terminalIsTerminal.hom_ext w v)
   rfl
 
 namespace Loc
 
 variable {D} [Category D]
-variable (G : D ⥤ C) [G.PreservesMonomorphisms]
-variable (X)
+variable (G : D ⥤ C)
 
-structure IsRelative (Y : D) : Prop where
-  obj_eq : X.obj = G.obj Y
-  property : ∀ A : MonoOver X.obj, ∃ B : MonoOver Y, [Limits.HasTerminal (LeftAdmissible A)] →
-    (Over.map (eqToHom obj_eq)).obj (Polar A).obj = .mk (G.map B.arrow)
+def IsRelative {Y : D} (L : Locality (G.obj Y)) : Prop :=
+  ∀ i : MonoOver (G.obj Y), ∃ j : MonoOver Y, ∃ h : L.IsAdmissible i ((Over.post G).obj j.obj),
+    Nonempty (IsTerminal (⟨_ , h⟩ : L.Admissible i))
 
 structure Relative where
   obj : D
-  toLoc : Loc C
-  isRelative : IsRelative toLoc G obj
+  locality : Locality (G.obj obj)
+  isRelative : IsRelative G locality
 
-omit [G.PreservesMonomorphisms] in
-@[simp]
-lemma Relative.obj_eq {A : Relative G} : A.toLoc.obj = G.obj A.obj := A.isRelative.obj_eq
+namespace Relative 
 
-structure Relative.Hom (A B : Relative G)  where
+abbrev toLoc (R : Relative G) : Loc C := ⟨G.obj R.obj, R.locality⟩
+
+@[ext]
+structure Hom (A B : Relative G)  where
   hom : A.obj ⟶  B.obj
-  locHom : Loc.Hom A.toLoc B.toLoc
-  eq : G.map hom = (eqToIso A.isRelative.obj_eq).symm.hom ≫ locHom.hom ≫ (eqToHom B.isRelative.obj_eq)
+  is_locHom : Loc.IsHom (X := A.toLoc) (Y := B.toLoc) (G.map hom)
+
+abbrev Hom.locHom {A B : Relative G} (f : Hom G A B) : Loc.Hom A.toLoc B.toLoc :=
+  ⟨G.map f.hom, f.is_locHom⟩
 
 instance : Category (Relative G) where
-  Hom := Relative.Hom G
-  id X := {
-    hom := 𝟙 (X.obj)
-    locHom := 𝟙 (X.toLoc)
-    eq := by simp [CategoryStruct.id]
+  Hom := Hom G
+  id A := {
+    hom := 𝟙 A.obj
+    is_locHom := by
+      refine ⟨Over.homMk (𝟙 _) ?_⟩
+      simp
   }
   comp f g := {
     hom := f.hom ≫ g.hom
-    locHom := CategoryStruct.comp (obj := Loc C) f.locHom g.locHom
-    eq := by
-      simp only [CategoryStruct.comp, assoc, G.map_comp]
-      rw [f.eq, g.eq]
-      simp
+    is_locHom := by
+      simpa [Loc.IsHom, CategoryStruct.comp, Hom.locHom] using
+        (CategoryStruct.comp (obj := Loc C) f.locHom g.locHom).restricts
   }
+  id_comp f := by
+    apply Hom.ext
+    exact Category.id_comp f.hom
+  comp_id f := by
+    apply Hom.ext
+    exact Category.comp_id f.hom
+  assoc f g h := by
+    apply Hom.ext
+    exact Category.assoc f.hom g.hom h.hom
+end Relative
 end Loc

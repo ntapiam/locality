@@ -14,14 +14,16 @@ variable [SymmetricCategory C] [SymmetricCategory D]
 def Functorₗ (F : C ⥤ D) [F.Braided] [F.PreservesMonomorphisms] : Loc C ⥤ Loc D where
   obj X := {
     obj := F.obj X.obj
-    rel := .mk (F.map X.rel.arrow ≫ (δ F X.obj X.obj))
-    restricts := by
-      obtain ⟨g⟩ := X.restricts
-      refine ⟨Over.homMk (F.map g.left) ?_⟩
-      have hg := g.w
-      dsimp at hg ⊢
-      rw [← assoc, ← F.map_comp, hg]
-      simp [map_comp, assoc, map_braiding]
+    locality := {
+      rel := .mk (F.map X.rel.arrow ≫ (δ F X.obj X.obj))
+      restricts := by
+        obtain ⟨g⟩ := X.restricts
+        refine ⟨Over.homMk (F.map g.left) ?_⟩
+        have hg := g.w
+        dsimp at hg ⊢
+        rw [← assoc, ← F.map_comp, hg]
+        simp [map_comp, assoc, map_braiding]
+    }
   }
   map f := {
     hom := F.map f
@@ -41,17 +43,19 @@ noncomputable def Functorᵣ (G : D ⥤ C) [G.LaxBraided] [G.PreservesMonomorphi
   obj X := 
     {
       obj := G.obj X.obj
-      rel := .mk (pullback.snd (G.map X.rel.arrow) (μ G X.obj X.obj))
-      restricts := by
-        obtain ⟨g⟩ := X.restricts
-        refine ⟨Over.homMk (pullback.lift
-          (pullback.fst _ _ ≫ G.map g.left)
-          (pullback.snd _ _ ≫ (β_ (G.obj X.obj) (G.obj X.obj)).hom) ?_) ?_⟩
-        · have hg := g.w
-          dsimp at hg ⊢
-          rw [assoc, ← G.map_comp, hg, G.map_comp, ← assoc,
-            pullback.condition, assoc, LaxBraided.braided, assoc]
-        · simp
+      locality := {
+        rel := .mk (pullback.snd (G.map X.rel.arrow) (μ G X.obj X.obj))
+        restricts := by
+          obtain ⟨g⟩ := X.restricts
+          refine ⟨Over.homMk (pullback.lift
+            (pullback.fst _ _ ≫ G.map g.left)
+            (pullback.snd _ _ ≫ (β_ (G.obj X.obj) (G.obj X.obj)).hom) ?_) ?_⟩
+          · have hg := g.w
+            dsimp at hg ⊢
+            rw [assoc, ← G.map_comp, hg, G.map_comp, ← assoc,
+              pullback.condition, assoc, LaxBraided.braided, assoc]
+          · simp
+      }
     }
   map f := {
     hom := G.map f
