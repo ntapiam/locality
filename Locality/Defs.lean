@@ -149,12 +149,18 @@ noncomputable def tensorUnit : Loc C where
     restricts := ⟨Over.homMk (β_ (𝟙_ C) (𝟙_ C)).hom⟩
   }
 
+omit [∀ X : C, (tensorLeft X).PreservesMonomorphisms]
+  [∀ X : C, (tensorRight X).PreservesMonomorphisms] in
 @[simp]
 lemma tensorUnit_obj : tensorUnit.obj = 𝟙_ C := rfl
 
+omit [∀ X : C, (tensorLeft X).PreservesMonomorphisms]
+  [∀ X : C, (tensorRight X).PreservesMonomorphisms] in
 @[simp]
 lemma tensorUnit_rel : tensorUnit.rel.obj.left = 𝟙_ C ⊗ 𝟙_ C := rfl
 
+omit [∀ X : C, (tensorLeft X).PreservesMonomorphisms]
+  [∀ X : C, (tensorRight X).PreservesMonomorphisms] in
 @[simp]
 lemma tensorUnit_arrow : tensorUnit.rel.arrow = 𝟙 (𝟙_ C) ⊗ₘ 𝟙 (𝟙_ C) := by
   simp [tensorUnit]

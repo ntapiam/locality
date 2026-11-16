@@ -38,14 +38,17 @@ abbrev Over.tensor {Y Z : C} (A : Over Y) (B : Over Z) : Over (Y ⊗ Z) := Over.
 abbrev Over.Hom.tensor {Y Z : C} {A A' : Over Y} {B B' : Over Z} (f : A ⟶  A')
   (g : B ⟶  B') : Over.tensor A B ⟶  Over.tensor A' B' := Over.homMk (f.left ⊗ₘ g.left)
 
+omit [∀ X : C, (tensorLeft X).PreservesMonomorphisms]
+  [∀ X : C, (tensorRight X).PreservesMonomorphisms] in
 @[simp]
 lemma Over.tensor.left {Y Z : C} {A : Over Y} {B : Over Z} :
     (Over.tensor A B).left = A.left ⊗ B.left := rfl
 
+omit [∀ X : C, (tensorLeft X).PreservesMonomorphisms]
+  [∀ X : C, (tensorRight X).PreservesMonomorphisms] in
 @[simp]
 lemma Over.tensor.hom {Y Z : C} {A : Over Y} {B : Over Z} :
     (Over.tensor A B).hom = A.hom ⊗ₘ B.hom := rfl
-
 
 abbrev MonoOver.tensor {X Y : C} (A : MonoOver X) (B : MonoOver Y) : MonoOver (X ⊗ Y) := MonoOver.mk (A.arrow ⊗ₘ B.arrow)
 
@@ -57,9 +60,6 @@ abbrev Restricts {X Y : C} (f : X ⟶  Y) (A : MonoOver X) (B : MonoOver Y) :=
 namespace Restricts
 
 variable {X Y Z : C} {R : MonoOver X} {S : MonoOver Y} (f : X ⟶  Y)
-
-theorem target_eq {S' : MonoOver Y} (f : X ⟶  Y) (h : Restricts f R S) 
-    (h_eq : S = S') : Restricts f R S' := by simpa [h_eq] using h
 
 section tensor
 
