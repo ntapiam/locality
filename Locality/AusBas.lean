@@ -47,3 +47,22 @@ def Rᵣ := (AusProp h).lift ((BasProp h).ι ⋙ R) bas_aus
 noncomputable def AusBas.Restrict (h : L ⊣ R) : Lᵣ (h := h) ⊣ Rᵣ :=
     h.restrictFullyFaithful (AusProp h).fullyFaithfulι (BasProp h).fullyFaithfulι comm1 comm2
 
+instance (X : (AusProp h).FullSubcategory) : IsIso ((AusBas.Restrict h).unit.app X) := by
+  apply (isIso_iff_of_reflects_iso _ (AusProp h).ι).mp
+  unfold AusBas.Restrict
+  erw [Adjunction.map_restrictFullyFaithful_unit_app]
+  dsimp [comm1, comm2, ObjectProperty.liftCompιIso,
+    ObjectProperty.lift, ObjectProperty.ι, Lᵣ, Rᵣ]
+  simpa only [AusProp, CategoryTheory.Functor.map_id, comp_id] using X.property
+
+instance (Y : (BasProp h).FullSubcategory) : IsIso ((AusBas.Restrict h).counit.app Y) := by
+  apply (isIso_iff_of_reflects_iso _ (BasProp h).ι).mp
+  unfold AusBas.Restrict
+  erw [Adjunction.map_restrictFullyFaithful_counit_app]
+  dsimp [comm1, comm2, ObjectProperty.liftCompιIso,
+    ObjectProperty.lift, ObjectProperty.ι, Lᵣ, Rᵣ]
+  simpa only [BasProp, CategoryTheory.Functor.map_id, id_comp] using Y.property
+
+noncomputable def AusBas.equivalence (h : L ⊣ R) : Aus h ≌ Bas h :=
+  (AusBas.Restrict h).toEquivalence
+
