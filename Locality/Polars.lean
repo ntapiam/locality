@@ -1,6 +1,7 @@
 module
 public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
 public import Mathlib.CategoryTheory.MorphismProperty.Comma
+public import Mathlib.CategoryTheory.Limits.Shapes.Equivalence
 public import Locality.Defs
 public import Locality.Restricts
 
@@ -12,17 +13,71 @@ open scoped MonoidalCategory
 variable {C} [Category C] [MonoidalCategory C] [SymmetricCategory C]
 variable {X : C} (L : Locality X) (A : MonoOver X)
 
-def Locality.IsAdmissible : ObjectProperty (Over X) :=
+namespace Locality
+
+def IsAdmissible : ObjectProperty (Over X) :=
   fun j ↦ Nonempty (Over.tensor j A.obj ⟶  L.rel.obj)
 
-abbrev Locality.Admissible := (L.IsAdmissible A).FullSubcategory
+def IsRightAdmissible : ObjectProperty (Over X) :=
+  fun j ↦ Nonempty (Over.tensor A.obj j ⟶  L.rel.obj)
 
-noncomputable abbrev Locality.Polar [HasTerminal (L.Admissible A)] :=
+abbrev Admissible := (L.IsAdmissible A).FullSubcategory
+
+abbrev RightAdmissible := (L.IsRightAdmissible A).FullSubcategory
+
+noncomputable abbrev Polar [HasTerminal (L.Admissible A)] :=
   ⊤_ (L.Admissible A)
 
-variable {A L} (j : L.Admissible A) (f : Over j.obj.left)
+noncomputable abbrev RightPolar [HasTerminal (L.RightAdmissible A)]  :=
+  ⊤_ (L.RightAdmissible A)
 
-def Locality.Admissible.comp_admissible : L.Admissible A := by
+variable {A L}
+
+theorem admissible_iff_rightAdmissible (j : Over X) :
+    L.IsAdmissible A j ↔ L.IsRightAdmissible A j := by
+  constructor
+  · intro h
+    obtain ⟨u⟩ := h
+    obtain ⟨v⟩ := L.restricts
+    constructor
+    refine Over.homMk ?_ ?_
+    · exact (β_ A.obj.left j.left).hom ≫ u.left ≫ v.left
+    · simp [assoc, v.w]
+  · intro h
+    obtain ⟨u⟩ := h
+    obtain ⟨v⟩ := L.restricts
+    constructor
+    refine Over.homMk ?_ ?_
+    · exact (β_ j.left A.obj.left).hom ≫ u.left ≫ v.left
+    · simp [assoc, v.w]
+
+def PolarEquiv : CategoryTheory.Equivalence (L.Admissible A) (L.RightAdmissible A) where
+  functor := {
+    obj j := ⟨j.obj, (admissible_iff_rightAdmissible j.obj).mp j.property⟩
+    map f := ⟨f.hom⟩
+  }
+  inverse := {
+    obj j := ⟨j.obj, (admissible_iff_rightAdmissible j.obj).mpr j.property⟩
+    map f := ⟨f.hom⟩
+  }
+  unitIso := Iso.refl _
+  counitIso := Iso.refl _
+
+theorem hasTerminal_admissible_iff_rightAdmissible :
+    HasTerminal (L.Admissible A) ↔ HasTerminal (L.RightAdmissible A) :=
+  (PolarEquiv (L := L) (A := A)).hasTerminal_iff
+
+noncomputable def polarIsoRightPolar
+    [HasTerminal (L.Admissible A)] [HasTerminal (L.RightAdmissible A)] :
+    (L.Polar A).obj ≅ (L.RightPolar A).obj :=
+  (L.IsRightAdmissible A).ι.mapIso
+    (PreservesTerminal.iso (PolarEquiv (L := L) (A := A)).functor)
+
+namespace Admissible
+
+variable (j : L.Admissible A) (f : Over j.obj.left)
+
+def comp_admissible : L.Admissible A := by
   fconstructor
   · exact .mk (f.hom ≫ j.obj.hom)
   · let ⟨u, _, h⟩ := j.property
@@ -34,10 +89,10 @@ def Locality.Admissible.comp_admissible : L.Admissible A := by
     · simp [tensorHom_def, h]
 
 @[simp]
-lemma Admissible.comp_left : (j.comp_admissible f).obj.left = f.left := rfl
+lemma comp_left : (j.comp_admissible f).obj.left = f.left := rfl
 
 @[simp]
-lemma Admissible.comp_hom  : (j.comp_admissible f).obj.hom = f.hom ≫ j.obj.hom := rfl
+lemma comp_hom  : (j.comp_admissible f).obj.hom = f.hom ≫ j.obj.hom := rfl
 
 theorem Polar_mono [HasTerminal (L.Admissible A)] : Mono (L.Polar A).obj.hom := by
   constructor
@@ -50,6 +105,10 @@ theorem Polar_mono [HasTerminal (L.Admissible A)] : Mono (L.Polar A).obj.hom := 
     refine Over.homMk g (by simp [← h])
   cases ObjectProperty.hom_ext_iff.mp (terminalIsTerminal.hom_ext w v)
   rfl
+
+end Admissible
+
+end Locality
 
 namespace Loc
 
