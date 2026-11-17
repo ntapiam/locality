@@ -65,7 +65,7 @@ variable [∀ X : C, (tensorLeft X).PreservesMonomorphisms]
 variable [∀ X : C, (tensorRight X).PreservesMonomorphisms]
 
 open SymmetricCategory in
-noncomputable def tensorObj (A B : Loc C) : Loc C where
+def tensorObj (A B : Loc C) : Loc C where
   obj := A.obj ⊗ B.obj
   locality := {
     rel := (MonoOver.map (tensorμ _ _ _ _)).obj (MonoOver.mk (A.rel.arrow ⊗ₘ B.rel.arrow))
@@ -94,7 +94,7 @@ lemma tensorObj_rel_arrow {A B : Loc C} :
 
 lemma tensorObj_rel_obj (A B : Loc C) : (A ⊗ₗ B).rel.obj.1 = A.rel.obj.1 ⊗ B.rel.obj.1 := rfl
 
-noncomputable def tensorHom {A₁ A₂ B₁ B₂ : Loc C} (f : Hom A₁ B₁) (g : Hom A₂ B₂) :
+def tensorHom {A₁ A₂ B₁ B₂ : Loc C} (f : Hom A₁ B₁) (g : Hom A₂ B₂) :
     Hom (A₁ ⊗ₗ A₂) (B₁ ⊗ₗ B₂) where
   hom := f.hom ⊗ₘ g.hom
   restricts := by
@@ -110,7 +110,7 @@ noncomputable def tensorHom {A₁ A₂ B₁ B₂ : Loc C} (f : Hom A₁ B₁) (g
 
 scoped infixr:75 " ⊗ₘₗ " => tensorHom
 
-noncomputable def associator (X Y Z : Loc C) : (X ⊗ₗ Y) ⊗ₗ Z ≅ X ⊗ₗ Y ⊗ₗ Z where
+def associator (X Y Z : Loc C) : (X ⊗ₗ Y) ⊗ₗ Z ≅ X ⊗ₗ Y ⊗ₗ Z where
   hom := {
     hom := (α_ X.obj Y.obj Z.obj).hom
     restricts := by
@@ -142,7 +142,7 @@ noncomputable def associator (X Y Z : Loc C) : (X ⊗ₗ Y) ⊗ₗ Z ≅ X ⊗�
   inv_hom_id := by
     simp [CategoryStruct.id, CategoryStruct.comp, tensorObj_obj]
 
-noncomputable def tensorUnit : Loc C where
+def tensorUnit : Loc C where
   obj := 𝟙_ C
   locality := {
     rel := ⊤
@@ -165,7 +165,7 @@ omit [∀ X : C, (tensorLeft X).PreservesMonomorphisms]
 lemma tensorUnit_arrow : tensorUnit.rel.arrow = 𝟙 (𝟙_ C) ⊗ₘ 𝟙 (𝟙_ C) := by
   simp [tensorUnit]
 
-noncomputable instance : MonoidalCategoryStruct (Loc C) where
+instance : MonoidalCategoryStruct (Loc C) where
   tensorObj A B := tensorObj A B
   whiskerLeft A {B₁ B₂} f := tensorHom (𝟙 A) f
   whiskerRight A {B₁ f} B₂ := tensorHom f (𝟙 B₂)
@@ -236,7 +236,7 @@ noncomputable instance : MonoidalCategoryStruct (Loc C) where
       simp [CategoryStruct.id, CategoryStruct.comp, tensorObj_obj]
   }
 
-noncomputable instance : MonoidalCategory (Loc C) := by
+instance : MonoidalCategory (Loc C) := by
   constructor
   all_goals
     dsimp only [autoParam]
@@ -248,3 +248,47 @@ noncomputable instance : MonoidalCategory (Loc C) := by
       MonoidalCategoryStruct.rightUnitor, MonoidalCategoryStruct.tensorObj,
       MonoidalCategoryStruct.tensorUnit, tensorHom, associator, tensorObj_obj, tensorUnit_obj]
   all_goals simp [whisker_exchange_assoc, pentagon, triangle]
+
+instance : BraidedCategory (Loc C) := by
+  refine {
+    braiding := fun X Y ↦ {
+      hom := {
+        hom := (β_ X.obj Y.obj).hom
+        restricts := by
+          refine ⟨Over.homMk (β_ X.rel.obj.left Y.rel.obj.left).hom ?_⟩
+          dsimp [MonoidalCategoryStruct.tensorObj, tensorObj]
+          rw [← BraidedCategory.braiding_naturality_assoc, assoc]
+          simp [tensorμ, tensorHom_def,
+            SymmetricCategory.braiding_swap_eq_inv_braiding Y.obj X.obj]
+      }
+      inv := {
+        hom := (β_ X.obj Y.obj).inv
+        restricts := by
+          rw [← SymmetricCategory.braiding_swap_eq_inv_braiding X.obj Y.obj]
+          refine ⟨Over.homMk (β_ Y.rel.obj.left X.rel.obj.left).hom ?_⟩
+          dsimp [MonoidalCategoryStruct.tensorObj, tensorObj]
+          rw [← BraidedCategory.braiding_naturality_assoc, assoc]
+          simp [tensorμ, tensorHom_def,
+            SymmetricCategory.braiding_swap_eq_inv_braiding X.obj Y.obj]
+      }
+      hom_inv_id := ?_
+      inv_hom_id := ?_
+    }
+    braiding_naturality_right := ?_
+    braiding_naturality_left := ?_
+    hexagon_forward := ?_
+    hexagon_reverse := ?_
+  }
+  all_goals
+    intros
+    apply Hom.ext
+    dsimp only [CategoryStruct.comp, CategoryStruct.id, MonoidalCategoryStruct.tensorHom,
+      MonoidalCategoryStruct.whiskerLeft, MonoidalCategoryStruct.whiskerRight,
+      MonoidalCategoryStruct.associator, MonoidalCategoryStruct.tensorObj,
+      tensorHom, associator, tensorObj_obj]
+  all_goals simp
+
+instance : SymmetricCategory (Loc C) where
+  symmetry X Y := by
+    apply Hom.ext
+    exact SymmetricCategory.symmetry X.obj Y.obj
