@@ -40,14 +40,23 @@ lemma mk_rel {X : C} {L : Locality X} : (mk X L).rel = L.rel := rfl
 @[ext]
 structure Hom (A B : Loc C) where
   hom : A.obj ⟶  B.obj
-  restricts : Restricts (hom ⊗ₘ hom) A.rel B.rel
+  restricts : Restricts (hom ⊗ₘ hom) A.rel B.rel := by cat_disch
 
 variable {X Y : Loc C}
 
-def IsHom {X Y : Loc C} (f : X.obj ⟶  Y.obj) : Prop := Restricts (f ⊗ₘ f) X.rel Y.rel
+def IsHom (f : X.obj ⟶  Y.obj) : Prop := Restricts (f ⊗ₘ f) X.rel Y.rel
 
-instance {X Y : Loc C} : Coe (Hom X Y) (X.obj ⟶  Y.obj) where
+instance : Coe (Hom X Y) (X.obj ⟶  Y.obj) where
   coe f := f.hom
+
+theorem Hom.eq_iff {f g : Hom X Y} : f = g ↔ f.hom = g.hom := by
+  constructor
+  · intro h
+    cases h
+    rfl
+  · intro h
+    ext
+    exact h
 
 instance : Category (Loc C) where
   Hom := Hom
