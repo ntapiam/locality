@@ -11,6 +11,13 @@ open scoped MonoidalCategory Loc
 variable {C D} [Category C] [Category D] [MonoidalCategory C] [MonoidalCategory D]
 variable [SymmetricCategory C] [SymmetricCategory D]
 
+def forget : Loc C ⥤ C where
+  obj X := X.obj
+  map f := f.hom
+
+instance : Faithful Loc.forget (C := Loc C) where
+  map_injective h := Loc.Hom.ext h
+
 def Functorₗ (F : C ⥤ D) [F.Braided] [F.PreservesMonomorphisms] : Loc C ⥤ Loc D where
   obj X := {
     obj := F.obj X.obj
