@@ -37,6 +37,15 @@ variable {X}
 @[simp]
 lemma mk_rel {X : C} {L : Locality X} : (mk X L).rel = L.rel := rfl
 
+theorem flip_iso {X : C} {L : Locality X} : IsIso (choice L.restricts) := by
+  obtain u := (Over.map (β_ X X).hom).map (choice L.restricts)
+  simp [← Functor.comp_obj, ← Over.mapComp_eq, Over.mapId_eq] at u
+  use u
+  have : Mono ((Over.map (β_ X X).hom).obj L.rel.obj).hom :=
+    inferInstanceAs (Mono (L.rel.arrow ≫ (β_ X X).hom))
+  constructor <;>
+    exact Over.OverMorphism.ext ((cancel_mono _).1 ((Over.w _).trans (Over.w _).symm))
+
 @[ext]
 structure Hom (A B : Loc C) where
   hom : A.obj ⟶  B.obj
