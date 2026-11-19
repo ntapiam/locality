@@ -8,6 +8,14 @@ public import Mathlib.LinearAlgebra.Basis.VectorSpace
 public import Mathlib.Algebra.Category.ModuleCat.EpiMono
 public import Mathlib.CategoryTheory.Enriched.Basic
 
+/-!
+# Locality enrichment
+
+The hom-spaces of a monoidal linear category carry locality relations defined by factorization.
+These hom-localities enrich the ambient category, and their self-local vectors recover locality
+morphisms.
+-/
+
 @[expose] public section
 
 namespace Loc
@@ -19,6 +27,7 @@ variable {C} [Category C] [MonoidalCategory C] [SymmetricCategory C]
 variable [Preadditive C] [MonoidalPreadditive C]
 variable {𝕜} [Field 𝕜] [Linear 𝕜 C] [MonoidalLinear 𝕜 C]
 
+/-- Linearize tensoring two morphisms and precompose with the source relation. -/
 def Ψ {X Y : Loc C} : (X.obj ⟶  Y.obj) ⊗[𝕜] (X.obj ⟶  Y.obj) →ₗ[𝕜] (X.rel.obj.left ⟶  Y.obj ⊗ Y.obj)
 := by
   refine lift <| LinearMap.mk₂ 𝕜 (fun f g ↦ X.rel.arrow ≫ (f ⊗ₘ g)) ?_ ?_ ?_ ?_
@@ -30,6 +39,7 @@ abbrev ι {X Y : Loc C} :
     (X.rel.obj.left ⟶  Y.rel.obj.left) →ₗ[𝕜] (X.rel.obj.left ⟶  Y.obj ⊗ Y.obj) :=
   Linear.rightComp 𝕜 X.rel.obj.left Y.rel.arrow 
 
+/-- The subspace of tensors whose induced map factors through the target relation. -/
 def homLocRel {X Y : Loc C} : Submodule 𝕜 ((X.obj ⟶  Y.obj) ⊗[𝕜] (X.obj ⟶  Y.obj)) :=
   ι.range.comap Ψ
 
@@ -62,6 +72,7 @@ def homLoc (X Y : Loc C) : Loc (ModuleCat 𝕜) where
   obj := ↧(X.obj ⟶  Y.obj)
   locality := homLocality X Y
 
+/-- A vector is self-local if its tensor square belongs to the relation. -/
 abbrev homLoc.selfLocal {X : Loc (ModuleCat 𝕜)} (v : X.obj) :=
   v ⊗ₜ[𝕜] v ∈ X.rel.arrow.hom.range
 
@@ -76,6 +87,7 @@ section LocAmb
 
 variable (𝕜 C)
 
+/-- The objects of the ambient category enriched in categorical locality vector spaces. -/
 structure LocAmb where
   toLoc : Loc C
 

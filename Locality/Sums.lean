@@ -4,6 +4,13 @@ public import Mathlib.CategoryTheory.Enriched.Ordinary.Basic
 public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Basic
 public import Mathlib.Basic.Real.Basic
 
+/-!
+# Summability of locality morphisms
+
+Summable locality morphisms can be added, and pairwise summability of three morphisms gives
+associativity of their partial sum. Strong locality endomorphisms form a module.
+-/
+
 @[expose] public section
 
 open CategoryTheory Category MonoidalCategory
@@ -14,6 +21,7 @@ variable {𝕜} [Field 𝕜]
 
 namespace Loc.Hom
 
+/-- Two locality morphisms are summable if their mixed tensor restricts to the relations. -/
 abbrev summable {X Y : Loc C} (f g : X ⟶ₗ Y) := Restricts (f ⊗ₘ g) X.rel Y.rel
 
 lemma summable_braiding {X Y : Loc C} {f g : X ⟶ₗ Y} (h : summable f g) :
@@ -26,6 +34,7 @@ lemma summable_braiding {X Y : Loc C} {f g : X ⟶ₗ Y} (h : summable f g) :
 variable [Preadditive C] [MonoidalPreadditive C]
 open MonoidalPreadditive Preadditive
 
+/-- The sum of two summable locality morphisms. -/
 def sum {X Y : Loc C} {f g : X ⟶ₗ Y} (h : summable f g) : X ⟶ₗ Y where
   hom := f.hom + g.hom
   restricts := by
@@ -66,6 +75,7 @@ lemma sum_assoc {X Y : Loc C} {f g h : X ⟶ₗ Y}
   dsimp [sum]
   ac_rfl
 
+/-- The locality endomorphisms that are summable with the identity. -/
 def Strong (X : Loc C) := {f : X ⟶ₗ X | summable f (𝟙 X)}
 
 namespace Strong

@@ -6,6 +6,13 @@ public import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
 public import Mathlib.CategoryTheory.Equivalence
 public import Locality.Defs
 
+/-!
+# The Grothendieck construction for localities
+
+The Grothendieck construction of the slices over tensor squares contains the full subcategory
+of monic, flip-stable relations. This subcategory is equivalent to the category of localities.
+-/
+
 @[expose] public section
 
 open CategoryTheory
@@ -13,15 +20,18 @@ open scoped MonoidalCategory
 
 variable (C) [Category C] [MonoidalCategory C] [SymmetricCategory C]
 
+/-- The slice functor over tensor squares, acting by postcomposition with the tensor square of a map. -/
 abbrev 𝕃 := Functor.diag C ⋙ MonoidalCategory.tensor C ⋙ Over.mapFunctor C
 
 abbrev ℱ := Grothendieck (𝕃 C)
 
+/-- Select the monic relations to which the flip restricts. -/
 abbrev Symm : ObjectProperty (ℱ C) :=
   fun X ↦ ∃ h : Mono X.fiber.hom, Restricts (β_ X.base X.base).hom ⟨X.fiber, h⟩ ⟨X.fiber, h⟩
 
 abbrev L := (Symm C).FullSubcategory
 
+/-- Send a monic, flip-stable relation in the Grothendieck construction to its locality. -/
 def I : (L C) ⥤ (Loc C) where
   obj F := {
     obj := F.obj.base

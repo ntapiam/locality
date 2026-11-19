@@ -1,6 +1,13 @@
 module
 public import Locality.Defs
 
+/-!
+# Functoriality of locality categories
+
+Strong and lax braided functors induce functors on localities using pushforward and pullback.
+A monoidal adjunction lifts to these locality functors.
+-/
+
 @[expose] public section
 
 namespace Loc
@@ -11,6 +18,7 @@ open scoped MonoidalCategory Loc
 variable {C D} [Category C] [Category D] [MonoidalCategory C] [MonoidalCategory D]
 variable [SymmetricCategory C] [SymmetricCategory D]
 
+/-- Forget the locality relation and keep the underlying object and morphisms. -/
 def forget : Loc C ⥤ C where
   obj X := X.obj
   map f := f.hom
@@ -18,6 +26,7 @@ def forget : Loc C ⥤ C where
 instance : Faithful Loc.forget (C := Loc C) where
   map_injective h := Loc.Hom.ext h
 
+/-- Push locality relations forward along a braided functor preserving monomorphisms. -/
 def Functorₗ (F : C ⥤ D) [F.Braided] [F.PreservesMonomorphisms] : Loc C ⥤ Loc D where
   obj X := {
     obj := F.obj X.obj
@@ -45,6 +54,7 @@ def Functorₗ (F : C ⥤ D) [F.Braided] [F.PreservesMonomorphisms] : Loc C ⥤ 
   map_id := by simp [CategoryStruct.id]
   map_comp := by simp [CategoryStruct.comp]
 
+/-- Pull back the image of a locality relation along the lax monoidal structure map. -/
 noncomputable def Functorᵣ (G : D ⥤ C) [G.LaxBraided] [G.PreservesMonomorphisms]
     [HasPullbacks C] : Loc D ⥤ Loc C where
   obj X := 
@@ -99,6 +109,7 @@ lemma functorᵣ_obj {X : Loc D} : ((Functorᵣ G).obj X).obj = G.obj X.obj := r
 @[simp]
 lemma functorᵣ_map {X Y : Loc D} {f : Hom X Y} : ((Functorᵣ G).map f).hom = G.map f.hom := rfl
 
+/-- Lift a monoidal adjunction to the corresponding locality categories. -/
 noncomputable def adjoint (h : F ⊣ G) [h.IsMonoidal] : Functorₗ F ⊣ Functorᵣ G :=
   .mkOfHomEquiv {
     homEquiv X Y := {

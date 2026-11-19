@@ -3,6 +3,13 @@ public import Locality.Defs
 public import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
 public import Mathlib.CategoryTheory.Adjunction.Restrict
 
+/-!
+# Auslander and Bass classes
+
+An adjunction restricts to an equivalence between the objects with invertible unit and the
+objects with invertible counit.
+-/
+
 @[expose] public section
 
 open CategoryTheory ObjectProperty Category
@@ -10,7 +17,9 @@ open CategoryTheory ObjectProperty Category
 variable {C D} [Category C] [Category D]
 variable {L : C ⥤ D} {R : D ⥤ C} (h : L ⊣ R)
 
+/-- The Auslander class consists of objects at which the unit is an isomorphism. -/
 def AusProp : ObjectProperty C := fun X ↦ IsIso (h.unit.app X)
+/-- The Bass class consists of objects at which the counit is an isomorphism. -/
 def BasProp : ObjectProperty D := fun X ↦ IsIso (h.counit.app X)
 def Aus := FullSubcategory (AusProp h)
 def Bas := FullSubcategory (BasProp h)
@@ -63,6 +72,7 @@ instance (Y : (BasProp h).FullSubcategory) : IsIso ((AusBas.Restrict h).counit.a
     ObjectProperty.lift, ObjectProperty.ι, Lᵣ, Rᵣ]
   simpa only [BasProp, CategoryTheory.Functor.map_id, id_comp] using Y.property
 
+/-- The equivalence induced by the adjunction on its Auslander and Bass classes. -/
 noncomputable def AusBas.equivalence (h : L ⊣ R) : Aus h ≌ Bas h :=
   (AusBas.Restrict h).toEquivalence
 

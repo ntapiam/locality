@@ -5,6 +5,14 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Equivalence
 public import Locality.Defs
 public import Locality.Restricts
 
+/-!
+# Polars and relative localities
+
+Polars are terminal objects in the full subcategories of admissible slice arrows. Symmetry
+identifies left and right admissibility. Relative localities require polars to come from a
+second category.
+-/
+
 @[expose] public section
 
 open CategoryTheory MonoidalCategory Category MonoOver Limits
@@ -15,9 +23,11 @@ variable {X : C} (L : Locality X) (A : MonoOver X)
 
 namespace Locality
 
+/-- An arrow is left admissible if its tensor with `A` factors through the locality relation. -/
 def IsAdmissible : ObjectProperty (Over X) :=
   fun j ↦ Nonempty (Over.tensor j A.obj ⟶  L.rel.obj)
 
+/-- An arrow is right admissible if `A` tensored with it factors through the locality relation. -/
 def IsRightAdmissible : ObjectProperty (Over X) :=
   fun j ↦ Nonempty (Over.tensor A.obj j ⟶  L.rel.obj)
 
@@ -25,6 +35,7 @@ abbrev Admissible := (L.IsAdmissible A).FullSubcategory
 
 abbrev RightAdmissible := (L.IsRightAdmissible A).FullSubcategory
 
+/-- The terminal left-admissible arrow, when it exists. -/
 noncomputable abbrev Polar [HasTerminal (L.Admissible A)] :=
   ⊤_ (L.Admissible A)
 
@@ -115,6 +126,8 @@ namespace Loc
 variable {D} [Category D]
 variable (G : D ⥤ C)
 
+/-- Every monomorphism into `G.obj Y` has a polar represented by the image under `G` of a
+monomorphism into `Y`. -/
 def IsRelative {Y : D} (L : Locality (G.obj Y)) : Prop :=
   ∀ i : MonoOver (G.obj Y), ∃ j : MonoOver Y, ∃ h : L.IsAdmissible i ((Over.post G).obj j.obj),
     Nonempty (IsTerminal (⟨_ , h⟩ : L.Admissible i))

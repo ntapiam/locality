@@ -7,12 +7,20 @@ public import Mathlib.Tactic.CategoryTheory.Coherence
 
 public import Locality.Restricts
 
+/-!
+# Categorical localities
+
+Localities are symmetric monomorphisms into tensor squares. When tensoring preserves
+monomorphisms, their category inherits a symmetric monoidal structure.
+-/
+
 @[expose] public section
 
 open CategoryTheory MonoidalCategory Category MonoOver Over Classical
 open scoped MonoidalCategory
 
 
+/-- A monomorphism into the tensor square of an object to which the braiding restricts. -/
 @[ext]
 structure Locality {C} [Category C] [MonoidalCategory C] [BraidedCategory C] (X : C) where
   rel : MonoOver (X ⊗ X)
@@ -20,6 +28,7 @@ structure Locality {C} [Category C] [MonoidalCategory C] [BraidedCategory C] (X 
 
 variable (C) [Category C] [MonoidalCategory C] [SymmetricCategory C]
 
+/-- An object equipped with a categorical locality. -/
 @[ext]
 structure Loc where
   obj : C
@@ -46,6 +55,7 @@ theorem flip_iso {X : C} {L : Locality X} : IsIso (choice L.restricts) := by
   constructor <;>
     exact Over.OverMorphism.ext ((cancel_mono _).1 ((Over.w _).trans (Over.w _).symm))
 
+/-- A morphism whose tensor square restricts to the locality relations. -/
 @[ext]
 structure Hom (A B : Loc C) where
   hom : A.obj ⟶  B.obj
@@ -83,6 +93,7 @@ variable [∀ X : C, (tensorLeft X).PreservesMonomorphisms]
 variable [∀ X : C, (tensorRight X).PreservesMonomorphisms]
 
 open SymmetricCategory in
+/-- The tensor product of localities, using interchange to group the two copies of each factor. -/
 def tensorObj (A B : Loc C) : Loc C where
   obj := A.obj ⊗ B.obj
   locality := {
@@ -160,6 +171,7 @@ def associator (X Y Z : Loc C) : (X ⊗ₗ Y) ⊗ₗ Z ≅ X ⊗ₗ Y ⊗ₗ Z w
   inv_hom_id := by
     simp [CategoryStruct.id, CategoryStruct.comp, tensorObj_obj]
 
+/-- The monoidal unit equipped with the total relation. -/
 def tensorUnit : Loc C where
   obj := 𝟙_ C
   locality := {

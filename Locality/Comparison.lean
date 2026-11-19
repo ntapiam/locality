@@ -4,6 +4,13 @@ public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Symmetric
 public import Mathlib.Algebra.Category.ModuleCat.EpiMono
 public import Mathlib.CategoryTheory.Adjunction.Basic
 
+/-!
+# Comparison of locality vector spaces
+
+Taking the span of the related pure tensors is left adjoint to taking the inverse image of
+a categorical locality relation along the pure tensor map.
+-/
+
 @[expose] public section
 
 open CategoryTheory MonoidalCategory
@@ -21,6 +28,7 @@ namespace SetLocVect
 
 variable {𝕜 : Type u} [Field 𝕜]
 
+/-- The polar of a subset, given by the intersection of its singleton polars. -/
 def polarSet (V : SetLocVect 𝕜) (S : Set V.obj) : Submodule 𝕜 V.obj :=
   ⨅ s : S, V.polar s
 
@@ -52,6 +60,7 @@ private theorem restricts_iff_range {M N : ModuleCat.{u} 𝕜}
 abbrev submoduleRel {M : ModuleCat.{u} 𝕜} (S : Submodule 𝕜 M) : MonoOver M :=
   MonoOver.mk (hf := (ModuleCat.mono_iff_injective _).2 S.subtype_injective) (ModuleCat.ofHom S.subtype)
 
+/-- The submodule spanned by pure tensors of related vectors. -/
 def relSpan (V : SetLocVect 𝕜) : Submodule 𝕜 (V.obj ⊗ V.obj : ModuleCat 𝕜) :=
   Submodule.span 𝕜 {t | ∃ x y : V.obj, y ∈ V.polar x ∧ x ⊗ₜ[𝕜] y = t}
 
@@ -99,6 +108,7 @@ theorem linearize_iff {V : SetLocVect 𝕜} {W : Loc (ModuleCat 𝕜)} (f : V.ob
     erw [ModuleCat.MonoidalCategory.tensorHom_tmul]
     exact h x y hp
 
+/-- Linearize a set-based locality by taking the span of its related pure tensors. -/
 def Lβ : SetLocVect 𝕜 ⥤ Loc (ModuleCat 𝕜) where
   obj := LβObj
   map {V W} f := {
@@ -111,6 +121,7 @@ def Lβ : SetLocVect 𝕜 ⥤ Loc (ModuleCat 𝕜) where
   map_id _ := Loc.Hom.ext rfl
   map_comp _ _ := Loc.Hom.ext rfl
 
+/-- Recover a set-based locality by testing pure tensors against the categorical relation. -/
 def Rβ : Loc (ModuleCat 𝕜) ⥤ SetLocVect 𝕜 where
   obj := RβObj
   map {V W} f := {
@@ -126,6 +137,7 @@ def Rβ : Loc (ModuleCat 𝕜) ⥤ SetLocVect 𝕜 where
   map_id _ := Hom.ext rfl
   map_comp _ _ := Hom.ext rfl
 
+/-- The comparison adjunction, whose hom-set bijection fixes the underlying linear maps. -/
 def betaAdjunction : Lβ (𝕜 := 𝕜) ⊣ Rβ :=
   Adjunction.mkOfHomEquiv {
     homEquiv _ _ := {

@@ -3,6 +3,13 @@ public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
 public import Mathlib.CategoryTheory.Subobject.Basic
 public import Mathlib.CategoryTheory.Subobject.FactorThru
 
+/-!
+# Restriction of morphisms
+
+A morphism restricts between two monomorphisms when its composite with the source
+monomorphism factors through the target monomorphism. These factorizations can be tensored.
+-/
+
 @[expose] public section
 
 open CategoryTheory MonoidalCategory MonoOver
@@ -33,6 +40,7 @@ instance {X₁ X₂ : C} {Y₁ Y₂ : C} (f : X₁ ⟶  Y₁) (g : X₂ ⟶  Y�
   rw [tensorHom_def]
   infer_instance
 
+/-- Tensor two slice arrows to obtain an arrow into the tensor product of their targets. -/
 abbrev Over.tensor {Y Z : C} (A : Over Y) (B : Over Z) : Over (Y ⊗ Z) := Over.mk (A.hom ⊗ₘ B.hom)
 
 abbrev Over.Hom.tensor {Y Z : C} {A A' : Over Y} {B B' : Over Z} (f : A ⟶  A')
@@ -54,6 +62,7 @@ abbrev MonoOver.tensor {X Y : C} (A : MonoOver X) (B : MonoOver Y) : MonoOver (X
 
 end mathlib
 
+/-- The existence of a factorization through `B` after postcomposing `A` with `f`. -/
 abbrev Restricts {X Y : C} (f : X ⟶  Y) (A : MonoOver X) (B : MonoOver Y) :=
   Nonempty ((Over.map f).obj A.obj ⟶  B.obj)
 
