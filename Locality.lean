@@ -1,5 +1,6 @@
 import Locality.AusBas
 import Locality.Basic
+import Locality.Comparison
 import Locality.Defs
 import Locality.Enrichment
 import Locality.Functor
