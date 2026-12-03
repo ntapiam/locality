@@ -23,8 +23,33 @@ def forget : Loc C ⥤ C where
   obj X := X.obj
   map f := f.hom
 
-instance : Faithful Loc.forget (C := Loc C) where
-  map_injective h := Loc.Hom.ext h
+def inject : C ⥤ Loc C where
+  obj X := {
+    obj := X
+    locality := {
+      rel := .mk (𝟙 (X ⊗ X))
+      restricts := ⟨Over.homMk (β_ X X).hom⟩
+    }
+  }
+  map f := {
+    hom := f
+    restricts := ⟨Over.homMk (f ⊗ₘ f)⟩
+  }
+
+instance : Faithful forget (C := Loc C) where
+  map_injective h := Hom.ext h
+
+instance : Faithful inject (C := C) where
+  map_injective h := by
+    cases h
+    rfl
+
+instance : Full inject (C := C) where
+  map_surjective {X Y} f := by
+    let ⟨f, _⟩ := f
+    dsimp [inject] at f
+    use f
+    rfl
 
 /-- Push locality relations forward along a braided functor preserving monomorphisms. -/
 def Functorₗ (F : C ⥤ D) [F.Braided] [F.PreservesMonomorphisms] : Loc C ⥤ Loc D where
