@@ -6,12 +6,6 @@ import Locality.Enrichment
 import Locality.Functor
 import Locality.Grothendieck
 import Locality.Polars
+import Locality.Pullback
 import Locality.Restricts
 import Locality.Sums
-
-/-!
-# Categorical locality
-
-This file collects the library's categorical locality constructions, comparison adjunction,
-and enrichment results.
--/
