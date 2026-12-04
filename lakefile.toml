@@ -7,11 +7,6 @@ defaultTargets = ["Locality"]
 pp.unicode.fun = true # pretty-prints `fun a ↦ b`
 
 [[require]]
-scope = "leanprover"
-name = "doc-gen4"
-rev = "v4.36.0"
-
-[[require]]
 name = "mathlib"
 scope = "leanprover-community"
 rev = "v4.36.0"
