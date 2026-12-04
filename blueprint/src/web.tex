@@ -1,0 +1,32 @@
+% This file makes a web version of the blueprint
+% It should include all the \usepackage needed for this version.
+% The template includes standard AMS packages.
+% It is otherwise a very minimal preamble (you should probably at least
+% add cleveref and tikz-cd).
+
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{hyperref}
+\usepackage{cleveref}
+\usepackage[scr=boondox,cal=boondox]{mathalfa}
+\usepackage{tikz-cd}
+\usepackage{color}
+\definecolor{myblue}{rgb}{0.3,0.3,0.7}
+\usepackage[showmore,dep_graph,thms=definition+lemma+proposition+theorem+corollary+headlinetheorem+liftedadjunctiontheorem]{blueprint}
+
+\input{macros/common}
+\input{macros/web}
+
+\home{https://ntapiam.github.io/locality}
+\github{https://github.com/ntapiam/locality}
+\dochome{https://ntapiam.github.io/locality/docs}
+
+\title{Categorical Localities}
+\author{Estanislao Herscovich \and Sylvie Paycha \and Alexander Schmeding \and Nikolas Tapia}
+
+\begin{document}
+\maketitle
+\input{content}
+\bibliography{localityv2}
+\end{document}

@@ -1,0 +1,71 @@
+\KeyThmsSavedTheorem {theorem}{A}{theorem.\exp _not:n {A}}{2}{ {equation}= {0}}{store=thmA, manual-num=A}{\label {thmA} \lean {Loc.instSymmetricCategory} \leanok Let $\CatC $ be a symmetric monoidal category such that tensor products of monomorphisms are monomorphisms. Then the locality category $\Loc (\CatC )$ carries a canonical symmetric monoidal structure induced by that of $\CatC $.}
+\KeyThmsSavedTheorem {theorem}{B}{theorem.\exp _not:n {B}}{2}{ {equation}= {0}}{store=thmB, note={Functoriality and adjunction lifting}, manual-num=B}{\label {thmB} \lean {Loc.Functorₗ,Loc.Functorᵣ,Loc.Functor.adjoint} \leanok Strong symmetric monoidal functors preserving monomorphisms induce functors between locality categories. Moreover, under appropriate assumptions, symmetric monoidal adjunctions lift to adjunctions between the corresponding locality categories.}
+\KeyThmsSavedTheorem {theorem}{C}{theorem.\exp _not:n {C}}{2}{ {equation}= {0}}{store=thmC, note=Locality-enriched ambient category, manual-num=C}{\label {thmC} \lean {Loc.LocAmb.instEnrichedCategoryModuleCat,Loc.selfLocal_iff_isHom} \leanok Let $\CatC $ be a $\kk $-linear symmetric monoidal category. There exists a category $\Loc _{\mathrm {Amb}}(\CatC )$ whose hom-objects are locality vector spaces and which is enriched in $\Loc (_\kk \Vect )$. The original locality category $\Loc (\CatC )$ is recovered as the category of self-local morphisms.}
+\KeyThmsSavedTheorem {definition}{2.1}{definition.2.1}{4}{}{note=Restriction}{}
+\KeyThmsSavedTheorem {definition}{3.1}{definition.3.1}{6}{}{}{}
+\KeyThmsSavedTheorem {definition}{3.2}{definition.3.2}{6}{}{}{}
+\KeyThmsSavedTheorem {remark}{3.3}{remark.3.3}{6}{}{}{}
+\KeyThmsSavedTheorem {example}{3.4}{example.3.4}{6}{}{}{}
+\KeyThmsSavedTheorem {remark}{3.5}{remark.3.5}{6}{}{}{}
+\KeyThmsSavedTheorem {example}{3.6}{example.3.6}{6}{}{}{}
+\KeyThmsSavedTheorem {example}{3.7}{example.3.7}{6}{}{}{}
+\KeyThmsSavedTheorem {theorem}{3.8}{theorem.3.8}{7}{}{}{}
+\KeyThmsSavedTheorem {remark}{3.9}{remark.3.9}{8}{}{}{}
+\KeyThmsSavedTheorem {example}{3.10}{example.3.10}{8}{}{}{}
+\KeyThmsSavedTheorem {lemma}{3.11}{lemma.3.11}{9}{}{}{}
+\KeyThmsSavedTheorem {definition}{3.12}{definition.3.12}{9}{}{}{}
+\KeyThmsSavedTheorem {lemma}{3.13}{lemma.3.13}{9}{}{}{}
+\KeyThmsSavedTheorem {definition}{3.14}{definition.3.14}{9}{}{}{}
+\KeyThmsSavedTheorem {example}{3.15}{example.3.15}{10}{}{}{}
+\KeyThmsSavedTheorem {example}{3.16}{example.3.16}{10}{}{}{}
+\KeyThmsSavedTheorem {example}{3.17}{example.3.17}{10}{}{}{}
+\KeyThmsSavedTheorem {example}{3.18}{example.3.18}{11}{}{}{}
+\KeyThmsSavedTheorem {definition}{3.19}{definition.3.19}{12}{}{name=Definition Proposition}{}
+\KeyThmsSavedTheorem {lemma}{3.20}{lemma.3.20}{12}{}{}{}
+\KeyThmsSavedTheorem {remark}{3.21}{remark.3.21}{13}{}{}{}
+\KeyThmsSavedTheorem {definition}{3.22}{definition.3.22}{13}{}{}{}
+\KeyThmsSavedTheorem {definition}{3.23}{definition.3.23}{13}{}{}{}
+\KeyThmsSavedTheorem {remark}{3.24}{remark.3.24}{13}{}{}{}
+\KeyThmsSavedTheorem {theorem}{B'}{theorem.\exp _not:n {B'}}{14}{}{manual-num=B'}{}
+\KeyThmsSavedTheorem {example}{3.25}{example.3.25}{14}{}{}{}
+\KeyThmsSavedTheorem {definition}{3.26}{definition.3.26}{15}{}{}{}
+\KeyThmsSavedTheorem {lemma}{3.27}{lemma.3.27}{15}{}{}{}
+\KeyThmsSavedTheorem {example}{3.28}{example.3.28}{15}{}{}{}
+\KeyThmsSavedTheorem {example}{3.29}{example.3.29}{16}{}{}{}
+\KeyThmsSavedTheorem {example}{3.30}{example.3.30}{16}{}{note={Polars may not always exist}}{}
+\KeyThmsSavedTheorem {definition}{3.31}{definition.3.31}{16}{}{}{}
+\KeyThmsSavedTheorem {definition}{3.32}{definition.3.32}{16}{}{}{}
+\KeyThmsSavedTheorem {definition}{3.33}{definition.3.33}{16}{}{}{}
+\KeyThmsSavedTheorem {example}{3.34}{example.3.34}{16}{}{}{}
+\KeyThmsSavedTheorem {lemma}{3.35}{lemma.3.35}{16}{}{}{}
+\KeyThmsSavedTheorem {proposition}{4.1}{proposition.4.1}{17}{}{}{}
+\KeyThmsSavedTheorem {lemma}{4.2}{lemma.4.2}{18}{}{}{}
+\KeyThmsSavedTheorem {example}{4.3}{example.4.3}{18}{}{}{}
+\KeyThmsSavedTheorem {example}{4.4}{example.4.4}{19}{}{}{}
+\KeyThmsSavedTheorem {remark}{4.5}{remark.4.5}{19}{}{}{}
+\KeyThmsSavedTheorem {remark}{4.6}{remark.4.6}{19}{}{}{}
+\KeyThmsSavedTheorem {example}{4.7}{example.4.7}{19}{}{}{}
+\KeyThmsSavedTheorem {example}{4.8}{example.4.8}{20}{}{}{}
+\KeyThmsSavedTheorem {example}{4.9}{example.4.9}{20}{}{}{}
+\KeyThmsSavedTheorem {remark}{4.10}{remark.4.10}{21}{}{}{}
+\KeyThmsSavedTheorem {definition}{5.1}{definition.5.1}{21}{}{}{}
+\KeyThmsSavedTheorem {remark}{5.2}{remark.5.2}{21}{}{}{}
+\KeyThmsSavedTheorem {example}{5.3}{example.5.3}{21}{}{}{}
+\KeyThmsSavedTheorem {definition}{5.4}{definition.5.4}{21}{}{}{}
+\KeyThmsSavedTheorem {lemma}{5.5}{lemma.5.5}{22}{}{}{}
+\KeyThmsSavedTheorem {lemma}{5.6}{lemma.5.6}{22}{}{}{}
+\KeyThmsSavedTheorem {remark}{5.7}{remark.5.7}{22}{}{}{}
+\KeyThmsSavedTheorem {proposition}{5.8}{proposition.5.8}{22}{}{}{}
+\KeyThmsSavedTheorem {proposition}{5.9}{proposition.5.9}{22}{}{}{}
+\KeyThmsSavedTheorem {definition}{5.10}{definition.5.10}{23}{}{note={hom-locality}}{}
+\KeyThmsSavedTheorem {lemma}{5.11}{lemma.5.11}{23}{}{}{}
+\KeyThmsSavedTheorem {definition}{5.12}{definition.5.12}{23}{}{}{}
+\KeyThmsSavedTheorem {remark}{5.13}{remark.5.13}{24}{}{}{}
+\KeyThmsSavedTheorem {definition}{5.14}{definition.5.14}{24}{}{}{}
+\KeyThmsSavedTheorem {definition}{5.15}{definition.5.15}{24}{}{}{}
+\KeyThmsSavedTheorem {proposition}{5.16}{proposition.5.16}{24}{}{}{}
+\KeyThmsSavedTheorem {definition}{6.1}{definition.6.1}{25}{}{}{}
+\KeyThmsSavedTheorem {lemma}{6.2}{lemma.6.2}{25}{}{}{}
+\KeyThmsSavedTheorem {proposition}{6.3}{proposition.6.3}{26}{}{}{}
+\KeyThmsSavedTheorem {remark}{6.4}{remark.6.4}{26}{}{}{}
+\KeyThmsSavedTheorem {corollary}{6.5}{corollary.6.5}{27}{}{note={The commutator need not be a locality morphism}}{}

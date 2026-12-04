@@ -1,0 +1,27 @@
+% In this file you should put macros to be used only by
+% the web version. Of course they should have a corresponding
+% version in macros/print.tex.
+% Typically the printed version could have more fancy decorations.
+% This will probably be a very short file.
+% MathJax equivalents for stmaryrd delimiters and amsthm's proof square.
+\newcommand{\llbracket}{\mathopen{⟦}}
+\newcommand{\rrbracket}{\mathclose{⟧}}
+\newcommand{\webqedhere}{\qquad\square}
+\let\qedhere\webqedhere
+
+\newcommand{\blueprintproofnote}[2]{%
+  \begin{proof}
+    \proves{#1}%
+    \leanok
+    #2
+  \end{proof}%
+}
+
+\newcommand{\blueprintproofref}[2]{%
+  \begin{proof}
+    \proves{#1}%
+    \leanok
+    \uses{#2}%
+    See the detailed proof in \ref{#2}.
+  \end{proof}%
+}

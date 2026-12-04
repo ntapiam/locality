@@ -1,0 +1,1605 @@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dependency graph</title>
+  <meta name="generator" content="plasTeX" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="styles/theme-white.css" />
+  <link rel="stylesheet" href="styles/dep_graph.css" />
+  
+  <script type="text/x-mathjax-config">
+  
+    MathJax.Hub.Config({tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']]}});
+  
+  </script>
+
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js">  </script>
+
+
+<link rel="stylesheet" href="styles/extra_styles.css" />
+
+</head>
+
+<body>
+<header>
+  <a class="toc" href="index.html">Home</a>
+  <h1 id="doc_title">Dependencies</h1>
+</header>
+<div class="wrapper">
+<div class="content">
+  <div id="Legend">
+    <span id="legend_title" class="title">Legend
+    <div class="btn">
+       <div class="bar"></div>
+       <div class="bar"></div>
+       <div class="bar"></div>
+    </div></span> 
+    <dl class="legend">
+      
+      <dt>Boxes</dt><dd>definitions</dd>
+      
+      <dt>Ellipses</dt><dd>theorems and lemmas</dd>
+      
+      <dt>Blue border</dt><dd>the <em>statement</em> of this result is ready to be formalized; all prerequisites are done</dd>
+      
+      <dt>Orange border</dt><dd>the <em>statement</em> of this result is not ready to be formalized; the blueprint needs more work</dd>
+      
+      <dt>Blue background</dt><dd>the <em>proof</em> of this result is ready to be formalized; all prerequisites are done</dd>
+      
+      <dt>Green border</dt><dd>the <em>statement</em> of this result is formalized</dd>
+      
+      <dt>Green background</dt><dd>the <em>proof</em> of this result is formalized</dd>
+      
+      <dt>Dark green background</dt><dd>the <em>proof</em> of this result and all its ancestors are formalized</dd>
+      
+      <dt>Dark green border</dt><dd>this is in Mathlib</dd>
+      
+    </dl>
+  </div>
+    <div id="graph"></div>
+<div id="statements">
+
+    
+    <div class="dep-modal-container" id="def:ambient-locality_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:ambient-locality" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">5.15</span></div>
+    <div class="thm_thmcontent"><p>   Let \({\mathscr {C}}\) be a \({\Bbbk }\)-linear symmetric monoidal category. We define the <b class="bfseries"><span style="color:#4C4CB2">ambient locality category</span></b> \(\operatorname{Loc}_{\mathrm{Amb}} ({\mathscr {C}})\) as the category whose objects are the objects in \(\operatorname{Loc}({\mathscr {C}})\). For the hom-objects we take </p>
+<div class="displaymath" id="a0000000145">
+    \[ \underline{\operatorname{Hom}}_{\mathrm{Amb}}(\mathbf{X},\mathbf{Y})= (\operatorname{Hom}_{\mathscr {C}}(X,Y),T_{X,Y}) \in \operatorname{Loc}(_{\Bbbk }\operatorname{{{\bf \operatorname {\mathbf{Vect}}}}}). \]
+</div>
+<p> Composition is given by the usual composition in \({\mathscr {C}}\). </p>
+</div>
+
+    <a class="latex_link" href="sect-summability.html#def:ambient-locality">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Loc.LocAmb" class="lean_decl">Loc.LocAmb</a></li>
+        
+           <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Loc.homLoc" class="lean_decl">Loc.homLoc</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:left.adm_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:left.adm" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">3.26</span></div>
+    <div class="thm_thmcontent"><p>   Let \((X,T_X,i_X)\) be in \(\operatorname{Loc}({\mathscr {C}})\) and \(i\colon Y\hookrightarrow X\) be a fixed monomorphism into \(X\). </p>
+<ul class="itemize">
+  <li><p>We say that \(j\in {\mathscr {C}}/X\) is <b class="bfseries"><span style="color:#4C4CB2">admissible</span></b> relative to \(i\) if \(j\otimes _{\mathscr {C}}i\) factors through \(i_X\). We denote by \(\operatorname {Adm}_{i_X}(i)\) the full subcategory of admissible arrows. </p>
+</li>
+  <li>
+<p>The <b class="bfseries"><span style="color:#4C4CB2">polar</span></b> \(i^\circ \colon Y^\circ \to X\) of \(i\) is the terminal object in \(\operatorname {Adm}_{i_X}(i)\) whenever it exists. </p>
+</li>
+</ul>
+</div>
+
+    <a class="latex_link" href="sect-cat-locality.html#def:left.adm">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Locality.IsAdmissible" class="lean_decl">Locality.IsAdmissible</a></li>
+        
+           <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Locality.Admissible" class="lean_decl">Locality.Admissible</a></li>
+        
+           <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Locality.Polar" class="lean_decl">Locality.Polar</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:locality-enriched-ambient_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:locality-enriched-ambient" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">5.14</span></div>
+    <div class="thm_thmcontent"><p> Let \({\mathscr {C}}\) be a \({\Bbbk }\)-linear symmetric monoidal category. A <b class="bfseries"><span style="color:#4C4CB2">locality-enriched ambient category</span></b> for \(\operatorname{Loc}({\mathscr {C}})\) consists of a \(\operatorname{Loc}(_{\Bbbk }\operatorname{{{\bf \operatorname {\mathbf{Vect}}}}})\)-enriched category \(\mathcal{E}\) (cf. <span class="cite">
+	[
+	<a href="sect0002.html#Kelly82" >15</a>
+	]
+</span>) whose objects coincide with those of \(\operatorname{Loc}({\mathscr {C}})\) and the morphisms in \(\operatorname{Loc}({\mathscr {C}})\) are the self-local elements in the enriched hom-objects of \(\mathcal{E}\). </p>
+</div>
+
+    <a class="latex_link" href="sect-summability.html#def:locality-enriched-ambient">LaTeX</a>
+    
+    
+  
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:locality-pushforward_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:locality-pushforward" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">3.22</span></div>
+    <div class="thm_thmcontent"><p>   Let \({\mathscr {C}}\) and \({\mathscr {D}}\) be two symmetric monoidal categories and let \(F \colon {\mathscr {C}}\to {\mathscr {D}}\) be a strong symmetric monoidal functor preserving monomorphisms. Define the functor \(\operatorname{Loc}_{\mathcal{l}}(F) : \operatorname{Loc}({\mathscr {C}}) \to \operatorname{Loc}({\mathscr {D}})\) sending the triple \((X,T_{X},i_{X})\) to \((F(X), T_{F(X)}, i_{F(X)})\), where the categorical locality \((T_{F(X)}, i_{F(X)})\) is given as the morphism </p>
+<div class="displaymath" id="a0000000071">
+         <img src="images/img-0009.png" class="tikzcd-bitmap" alt="Commutative diagram">
+ </div>
+<p> in \({\mathscr {D}}\), and sending a morphism \(f : (X,T_{X},i_{X}) \to (X',T_{X'},i_{X'})\) to \(F(f)\). </p>
+</div>
+
+    <a class="latex_link" href="sect-cat-locality.html#def:locality-pushforward">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://ntapiam.github.io/locality/docs/find/#doc/Loc.Functorₗ">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:loccat_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:loccat" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">3.2</span></div>
+    <div class="thm_thmcontent"><p>   Let \({\mathscr {C}}\) be a symmetric monoidal category. Define the category \(\operatorname{Loc}({\mathscr {C}})\) whose objects are all triples \(\mathbf{X}=(X,T_{X},i_{X})\) with \(X\) an object of \({\mathscr {C}}\) and \((T_{X},i_{X})\) a categorical locality on \(X\), and whose space of morphisms from \(\mathbf{X}\) to \(\mathbf{Y}\) is formed by the set of all morphisms \(f \colon X \to Y\) in \({\mathscr {C}}\) such that \((f \otimes _{{\mathscr {C}}} f)\) restricts to \(T_{X}\) and \(T_{Y}\), <i class="itshape">i.e.</i> there exists a morphism \(f^{\otimes _{{\mathscr {C}}} 2}|_{T_{X}}^{T_{Y}} \colon T_{X} \to T_{Y}\) (necessarily unique) in \({\mathscr {C}}\) such that the diagram </p>
+<div class="equation" id="<plasTeX.TeXFragment object at 0x10a886f90>">
+  <div class="equation_content">
+           <img src="images/img-0006.png" class="tikzcd-bitmap" alt="Commutative diagram">
+   </div>
+  <span class="equation_label">3.1</span>
+</div>
+<p> commutes. The composition of morphisms of \(\operatorname{Loc}({\mathscr {C}})\) is induced by the composition of \({\mathscr {C}}\). </p>
+</div>
+
+    <a class="latex_link" href="sect-cat-locality.html#def:loccat">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Loc" class="lean_decl">Loc</a></li>
+        
+           <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Loc.Hom" class="lean_decl">Loc.Hom</a></li>
+        
+           <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Loc.instCategory" class="lean_decl">Loc.instCategory</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:restr_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:restr" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">2.1</span><span class="definition_thmtitle">Restriction</span></div>
+    <div class="thm_thmcontent"><p>  Given a morphism \(f \colon X \to Y\) and subobjects \(i\in \operatorname {Sub}(X)\), \(j\in \operatorname {Sub}(Y)\) we say that <b class="bfseries"><span style="color:#4C4CB2">\(f\) restricts to \(i\) and \(j\)</span></b> if there exists a (necessarily unique) morphism \(f_!(i)\longrightarrow j\). In the situation when \(Y=X\) and \(j=i\) we simply say that \(f\) restricts to \(i\). </p>
+</div>
+
+    <a class="latex_link" href="section-preliminaries.html#def:restr">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://ntapiam.github.io/locality/docs/find/#doc/Restricts">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:self-local_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:self-local" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">5.12</span></div>
+    <div class="thm_thmcontent"><p>   Let \((V,T_V)\) be an object of \(\operatorname{Loc}(_{\Bbbk }\operatorname{{{\bf \operatorname {\mathbf{Vect}}}}})\). An element \(v\in V\) is called <b class="bfseries"><span style="color:#4C4CB2">self-local</span></b> if \(v\otimes v\) lies in \( T_V\). </p>
+</div>
+
+    <a class="latex_link" href="sect-summability.html#def:self-local">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://ntapiam.github.io/locality/docs/find/#doc/Loc.homLoc.selfLocal">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:set-loc-vect_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:set-loc-vect" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">3.33</span></div>
+    <div class="thm_thmcontent"><p>  The category \({}_{\Bbbk }\mathbf{LocVect}\) of set-based locality vector spaces<a class="footnote" href="#a0000000091">
+  <sup class="footnotemark">1</sup>
+</a> formed by all pairs \((V,\tau _{V})\) where \(V\) is a \(\Bbbk \)-vector space and \(\tau _{V} \subseteq V \times V\) is a locality on the underlying set of \(V\) (see <a href="sect-cat-locality.html#example:set">Example 3.4</a>) satisfying that the polar set \(W^{\circ }\) with respect to \(\tau _{V}\) is a vector subspace of \(V\) for all subsets \(W \subseteq V\). </p>
+</div>
+
+    <a class="latex_link" href="sect-cat-locality.html#def:set-loc-vect">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/SetLocVect" class="lean_decl">SetLocVect</a></li>
+        
+           <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/SetLocVect.polarSet" class="lean_decl">SetLocVect.polarSet</a></li>
+        
+           <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/SetLocVect.instCategory" class="lean_decl">SetLocVect.instCategory</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="definition:f-loc_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="definition:f-loc" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">3.31</span></div>
+    <div class="thm_thmcontent"><p>   Let \({\mathscr {C}}\) be a symmetric monoidal category, let \({\mathscr {D}}\) be a category, and let \(G \colon {\mathscr {D}}\to {\mathscr {C}}\) be a functor. Define a <b class="bfseries"><span style="color:#4C4CB2">relative categorical locality</span></b> (or more simply, a <b class="bfseries"><span style="color:#4C4CB2">\(G\)-locality</span></b>) on an object \(Y\) of \({\mathscr {D}}\) as a locality \((T_{G(Y)},i_{G(Y)})\) of \(G(Y)\) in \({\mathscr {C}}\) such that, for every monomorphism \(i\in {\mathscr {C}}/G(Y)\), there is a monomorphism \(j\in {\mathscr {D}}/Y\) such that the polar \(i^\circ \) is isomorphic to \(G(j)\). </p>
+</div>
+
+    <a class="latex_link" href="sect-cat-locality.html#definition:f-loc">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://ntapiam.github.io/locality/docs/find/#doc/Loc.IsRelative">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="definition:f-loc-cat_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="definition:f-loc-cat" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">3.32</span></div>
+    <div class="thm_thmcontent"><p>   Let \({\mathscr {C}}\) be a symmetric monoidal category, let \({\mathscr {D}}\) be a category, and let \(G : {\mathscr {D}}\to {\mathscr {C}}\) be a functor. Define the category \(\operatorname{Loc}_{G}({\mathscr {D}})\) whose objects are all triples \((Y,T_{G(Y)},i_{G(Y)})\) with \(Y\) an object of \({\mathscr {D}}\) and \((T_{G(Y)},i_{G(Y)})\) a \(G\)-locality on \(Y\), and whose space of morphisms from a triple \((Y,T_{G(Y)},i_{G(Y)})\) to \((Y',T_{G(Y')},i_{G(Y')})\) is formed by the set of all morphisms \(g : Y \to Y'\) in \({\mathscr {D}}\) such that \(G(g)\) is a morphism from \((G(Y),T_{G(Y)},i_{G(Y)})\) to \((G(Y'),T_{G(Y')},i_{G(Y')})\) in \(\operatorname{Loc}({\mathscr {C}})\). The composition of morphisms of \(\operatorname{Loc}_{G}({\mathscr {D}})\) is induced by the composition of \({\mathscr {D}}\). </p>
+</div>
+
+    <a class="latex_link" href="sect-cat-locality.html#definition:f-loc-cat">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Loc.Relative" class="lean_decl">Loc.Relative</a></li>
+        
+           <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Loc.Relative.Hom" class="lean_decl">Loc.Relative.Hom</a></li>
+        
+           <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Loc.Relative.instCategory" class="lean_decl">Loc.Relative.instCategory</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="definition:gen-pull-back_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="definition:gen-pull-back" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">3.12</span></div>
+    <div class="thm_thmcontent"><p>   Let \({\mathscr {C}}\) be a symmetric monoidal category with pull-backs. Let \(X\) and \(Y\) be two objects in \({\mathscr {C}}\) and let \(g : X^{\otimes _{{\mathscr {C}}} 2} \to Y\) be a morphism. Given a fixed subobject \(i' : Y' \to Y\), consider the pull-back diagram </p>
+<div class="equation" id="diag:pb">
+  <div class="equation_content">
+           <img src="images/img-0008.png" class="tikzcd-bitmap" alt="Commutative diagram">
+   </div>
+  <span class="equation_label">3.4</span>
+</div>
+<p> If \(\tau _{X,X}\) restricts to \(T_{X}\) and itself, then \((X, T_{X}, i_{X})\) is a categorical locality on \(X\), that we call the <b class="bfseries"><span style="color:#4C4CB2">generalized pull-back categorical locality associated with \(g \colon X^{\otimes _{{\mathscr {C}}} 2} \to Y\) and the subobject \(i' \colon Y' \to Y\)</span></b>. </p>
+</div>
+
+    <a class="latex_link" href="sect-cat-locality.html#definition:gen-pull-back">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://ntapiam.github.io/locality/docs/find/#doc/Loc.GenPullback">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="definition:locr_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="definition:locr" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">3.23</span></div>
+    <div class="thm_thmcontent"><p>   Let \({\mathscr {C}}\) and \({\mathscr {D}}\) be two symmetric monoidal categories with \({\mathscr {C}}\) finitely complete, and let \(G\colon {\mathscr {D}}\to {\mathscr {C}}\) be a lax symmetric monoidal functor preserving monomorphisms. Define the functor \(\operatorname{Loc}_{\mathcal{r}}(G)\colon \operatorname{Loc}({\mathscr {D}}) \to \operatorname{Loc}({\mathscr {C}})\) sending \((Y,T_{Y},i_{Y})\) to \((G(Y), T_{G(Y)}, i_{G(Y)})\), where \((T_{G(Y)}, i_{G(Y)})\) is given by the pull-back </p>
+<div class="displaymath" id="a0000000074">
+         <img src="images/img-0010.png" class="tikzcd-bitmap" alt="Commutative diagram">
+ </div>
+<p> in \({\mathscr {C}}\), and sending a morphism \(g \colon (Y,T_{Y},i_{Y}) \to (Y',T_{Y'},i_{Y'})\) to \(G(g)\). </p>
+</div>
+
+    <a class="latex_link" href="sect-cat-locality.html#definition:locr">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://ntapiam.github.io/locality/docs/find/#doc/Loc.Functorᵣ">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="defn:cat_locality_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="defn:cat_locality" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">3.1</span></div>
+    <div class="thm_thmcontent"><p>   Given an object \(X\) in \({\mathscr {C}}\), a <b class="bfseries"><span style="color:#4C4CB2">categorical locality</span></b> on \(X\) is a subobject \(i_X\in \operatorname {Sub}(X\otimes X)\) such that \(\tau _{X,X}\) restricts to \(i_X\). Calling \(T_X\) the source of \(i_X\), there exists a morphism \(\tau _{X,X}|_{T_{X}}^{T_{X}} \colon T_{X} \to T_{X}\) such that \(\tau _{X,X} \circ i_{X} = i_{X} \circ \tau _{X,X}|_{T_{X}}^{T_{X}}\). </p>
+</div>
+
+    <a class="latex_link" href="sect-cat-locality.html#defn:cat_locality">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://ntapiam.github.io/locality/docs/find/#doc/Locality">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="defn:depspace_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="defn:depspace" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">3.19</span><span class="definition_thmtitle">Definition Proposition</span></div>
+    <div class="thm_thmcontent"><p> Let \(f\) be a meromorphic function defined on an open connected subset \(U\) of \({\mathbb C}^k\) for a fixed \(k\in \mathbb {N}\). If there are linear forms \(L_1, \ldots , L_n\) on \({\mathbb C}^k\) and a meromorphic function \(g\) on an open connected subset \(W\) of \({\mathbb C}^n\), such that \(f=g\circ \phi \) on \(U\cap \phi ^{-1}(W)\), where \(\phi =(L_1, \cdots , L_n)\colon {\mathbb C}^k \to {\mathbb C}^n\), We then say that </p>
+<ul class="itemize">
+  <li><p>\(f\) <b class="bfseries"><span style="color:#4C4CB2">depends</span></b> on the linear subspace \(\mathrm{span}(L_1, \cdots , L_n)\). </p>
+</li>
+  <li><p>One can show that there is a smallest subspace with this property generated by some linear forms \(L_1,\cdots , L_n\). We call the smallest linear subspace on which \(f\) depends, \(\mathrm{Dep} (f) = \mathrm{span}(L_1, \cdots , L_n) \subseteq ({\mathbb C}^k)^*\), the <b class="bfseries"><span style="color:#4C4CB2">dependence subspace</span></b> of \(f\) <span class="cite">
+	[
+	<a href="sect0002.html#CGPZ" >3</a>
+	, 
+	Definitions 2.9 and 2.13
+	]
+</span>. </p>
+</li>
+</ul>
+</div>
+
+    <a class="latex_link" href="sect-cat-locality.html#defn:depspace">LaTeX</a>
+    
+    
+  
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="defn:linear_smc_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="defn:linear_smc" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">5.1</span></div>
+    <div class="thm_thmcontent"><p>  A <b class="bfseries"><span style="color:#4C4CB2">\({\Bbbk }\)-linear symmetric monoidal category</span></b> is a symmetric monoidal category \({\mathscr {C}}\) whose hom-sets are \({\Bbbk }\)-vector spaces such that composition and the tensor product of morphisms \(\operatorname{Hom}_{\mathscr {C}}(X,Y)\times \operatorname{Hom}_{\mathscr {C}}(X',Y')\to \operatorname{Hom}_{\mathscr {C}}(X\otimes _{\mathscr {C}}X',Y\otimes _{\mathscr {C}}Y')\) are \({\Bbbk }\)-bilinear, i.e. \({\mathscr {C}}\) is a symmetric monoidal \({}_{\Bbbk }\operatorname{{{\bf \operatorname {\mathbf{Vect}}}}}\)-enriched category in the sense of <span class="cite">
+	[
+	<a href="sect0002.html#Kelly82" >15</a>
+	]
+</span>. </p>
+</div>
+
+    <a class="latex_link" href="sect-summability.html#defn:linear_smc">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://ntapiam.github.io/locality/docs/find/#doc/CategoryTheory.MonoidalLinear">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="defn:loclie_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="defn:loclie" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">6.1</span></div>
+    <div class="thm_thmcontent"><p> Let \(\mathbf{L}=(L,T_L) \in \operatorname{Loc}(_{\Bbbk }\operatorname{{{\bf \operatorname {\mathbf{Vect}}}}})\). A <b class="bfseries"><span style="color:#4C4CB2">locality Lie algebra</span></b> is a pair \((\mathbf{L},[\hspace{1pt} \cdot \hspace{1pt} , \cdot  \hspace{1pt} ])\) consisting of a categorical locality \(\mathbf{L}\) and a locality morphism \([\hspace{1pt} \cdot \hspace{1pt} , \cdot  \hspace{1pt} ]\colon \mathbf{L}\otimes \mathbf{L} \to \mathbf{L}\) such that the underlying linear map \([\hspace{1pt} \cdot \hspace{1pt} , \cdot  \hspace{1pt} ]\colon L\otimes L\to L\) defines a Lie algebra structure on \(L\). A morphism of locality Lie algebras \(f\colon (\mathbf{L},[\hspace{1pt} \cdot \hspace{1pt} , \cdot  \hspace{1pt} ]_L) \to (\mathbf{M},[\hspace{1pt} \cdot \hspace{1pt} , \cdot  \hspace{1pt} ]_M)\) is a locality morphism \(f\colon \mathbf{L}\to \mathbf{M}\) whose underlying linear map is a Lie algebra morphism. </p>
+</div>
+
+    <a class="latex_link" href="sect-obstruction.html#defn:loclie">LaTeX</a>
+    
+    
+  
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="defn:pull-back_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="defn:pull-back" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">3.14</span></div>
+    <div class="thm_thmcontent"><p>   Given a categorical locality \((Y,T_{Y},i_{Y})\) on the object \(Y\) of \({\mathscr {C}}\) as well as a morphism \(f \colon X \to Y\) in \({\mathscr {C}}\), we define the <b class="bfseries"><span style="color:#4C4CB2">pull-back categorical locality</span></b> \((X,T_{X},i_{X})\) on \(X\) as the generalized pull-back categorical locality associated with the morphism \(f \otimes _{{\mathscr {C}}} f\) and the subobject \(i_{Y} : T_{Y} \to Y \otimes _{{\mathscr {C}}} Y\). It is direct that the conditions of <a href="sect-cat-locality.html#lemma:gpb">Lemma 3.13</a> are verified for \(t = \tau (Y,Y)\). </p>
+</div>
+
+    <a class="latex_link" href="sect-cat-locality.html#defn:pull-back">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://ntapiam.github.io/locality/docs/find/#doc/Loc.Pullback">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="defn:summability_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="defn:summability" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">5.4</span></div>
+    <div class="thm_thmcontent"><p>   Let \({\mathscr {C}}\) be a \({\Bbbk }\)-linear symmetric monoidal category. We say that a pair of locality morphisms \(f,g\in \operatorname{Hom}_{\operatorname{Loc}({\mathscr {C}})}(\mathbf{X},\mathbf{Y})\) is <b class="bfseries"><span style="color:#4C4CB2">summable</span></b> if \(f\otimes _{\mathscr {C}}g\) restricts to \(T_X\) and \(T_Y\). In other words, this corresponds to the existence of a morphism \(\left.f\otimes _{\mathscr {C}}g\right|_{T_X}^{T_Y}\colon T_X\to T_Y\) such that the following diagram commutes: </p>
+<div class="equation" id="diag:sum">
+  <div class="equation_content">
+           <img src="images/img-0013.png" class="tikzcd-bitmap" alt="Commutative diagram">
+.   </div>
+  <span class="equation_label">5.1</span>
+</div>
+</div>
+
+    <a class="latex_link" href="sect-summability.html#defn:summability">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Loc.Hom.summable" class="lean_decl">Loc.Hom.summable</a></li>
+        
+           <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Loc.Hom.summable_braiding" class="lean_decl">Loc.Hom.summable_braiding</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="defn_homloc_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="defn_homloc" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">5.10</span><span class="definition_thmtitle">hom-locality</span></div>
+    <div class="thm_thmcontent"><p>   Given objects \(X,Y\) of \( \text{Ob} {\mathscr {C}}\) and objects \(\mathbf{X}=(X,T_X),\mathbf{Y}=(Y,T_Y)\) of \(\operatorname{Loc}({\mathscr {C}})\). we define two linear maps </p>
+<div class="displaymath" id="a0000000137">
+    \[ \Psi _{X,Y} \colon \operatorname{Hom}_{\mathscr {C}}(X,Y)\otimes _{\Bbbk }\operatorname{Hom}_{\mathscr {C}}(X,Y) \to \operatorname{Hom}_{\mathscr {C}}(T_X,Y\otimes Y), \Psi _{X,Y} (f\otimes g) = (f\otimes g) \circ i_X, \]
+</div>
+<p> and the postcomposition with \(i_Y\) (which is linear as \({\mathscr {C}}\) is a \({\Bbbk }\)-linear symmetric monoidal category) </p>
+<div class="displaymath" id="a0000000138">
+    \[ (i_Y)_*\colon \operatorname{Hom}_{\mathscr {C}}(T_X,T_Y)\to \operatorname{Hom}_{\mathscr {C}}(T_X,Y\otimes Y). h \mapsto i_Y \circ h. \]
+</div>
+<p> Let us now define a linear subspace </p>
+<div class="displaymath" id="a0000000139">
+    \[  T_{X,Y}:=\Psi _{X,Y}^{-1}\bigl(\mathrm{im}(i_Y)_*\bigr)\subseteq \operatorname{Hom}_{\mathscr {C}}(X,Y)\otimes _{\Bbbk }\operatorname{Hom}_{\mathscr {C}}(X,Y)  \]
+</div>
+</div>
+
+    <a class="latex_link" href="sect-summability.html#defn_homloc">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Loc.Ψ" class="lean_decl">Loc.Ψ</a></li>
+        
+           <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Loc.ι" class="lean_decl">Loc.ι</a></li>
+        
+           <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Loc.homLocRel" class="lean_decl">Loc.homLocRel</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="la:new_adjunction_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="la:new_adjunction" style="display: none">
+    <div class="thm_thmheading">
+      <span class="proposition_thmcaption">
+      Proposition
+      </span>
+      <span class="proposition_thmlabel">4.1</span></div>
+    <div class="thm_thmcontent"><p>   For a vector space \(V \in {}_{\Bbbk }\operatorname{{{\bf \operatorname {\mathbf{Vect}}}}}\), let \(\beta _V\colon V\times V\to V\otimes _{\Bbbk }V, \beta _V (v,w)= v\otimes w\) be the canonical bilinear map. Define two functors on objects via </p>
+<div class="displaymath" id="a0000000096">
+    \begin{align*}  L_\beta \colon {}_{\Bbbk }\mathbf{LocVect}& \to \operatorname{Loc}(_{\Bbbk }\operatorname{{{\bf \operatorname {\mathbf{Vect}}}}}) , L_\beta (V,\tau _V) := \left( V,\operatorname {span}_{\Bbbk }\langle \beta _V(\tau _V)\rangle \right),\\ R_\beta \colon \operatorname{Loc}(_{\Bbbk }\operatorname{{{\bf \operatorname {\mathbf{Vect}}}}})& \to {}_{\Bbbk }\mathbf{LocVect}, \  R_\beta (V,T_V) := \left( V,\beta _V^{-1}(T_V)\right). \end{align*}
+</div>
+<p> and on morphisms as the identity. Then \(L_\beta \) is left adjoint to \(R_\beta \). </p>
+</div>
+
+    <a class="latex_link" href="sect-locvect_comparisom.html#la:new_adjunction">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/SetLocVect.Lβ" class="lean_decl">SetLocVect.Lβ</a></li>
+        
+           <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/SetLocVect.Rβ" class="lean_decl">SetLocVect.Rβ</a></li>
+        
+           <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/SetLocVect.betaAdjunction" class="lean_decl">SetLocVect.betaAdjunction</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:grothendieck-localities_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:grothendieck-localities" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">3.11</span></div>
+    <div class="thm_thmcontent"><p>   The category \(\mathbf{L}\) is equivalent to \(\operatorname{Loc}({\mathscr {C}})\). </p>
+</div>
+
+    <a class="latex_link" href="sect-cat-locality.html#lem:grothendieck-localities">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://ntapiam.github.io/locality/docs/find/#doc/grothendieckEquivalence">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:hom-locality_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:hom-locality" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">5.11</span></div>
+    <div class="thm_thmcontent"><p>   For every \(\mathbf{X},\mathbf{Y}\in \operatorname{Loc}({\mathscr {C}})\) with underlying objects \(X,Y\in {\mathscr {C}}\), the pair \((\operatorname{Hom}_{\mathscr {C}}(X,Y), T_{X,Y})\) lies in \(\operatorname{Loc}(_{\Bbbk }\operatorname{{{\bf \operatorname {\mathbf{Vect}}}}})\). </p>
+</div>
+
+    <a class="latex_link" href="sect-summability.html#lem:hom-locality">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Loc.homLocality" class="lean_decl">Loc.homLocality</a></li>
+        
+           <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Loc.homLoc" class="lean_decl">Loc.homLoc</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:leftrightpolar_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:leftrightpolar" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">3.27</span></div>
+    <div class="thm_thmcontent"><p>   Let \(i \colon Y \to X\) be a monomorphism into \(X\) in a symmetric monoidal category \({\mathscr {C}}\), where \(X\) is endowed with a categorical locality \(i_X\colon T_X\to X\otimes X\). Then the left and right polar objects of \(Y\), whenever they exist, are isomorphic. In particular, the left polar exists if and only if the right polar exists. </p>
+</div>
+
+    <a class="latex_link" href="sect-cat-locality.html#lem:leftrightpolar">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Locality.admissible_iff_rightAdmissible" class="lean_decl">Locality.admissible_iff_rightAdmissible</a></li>
+        
+           <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Locality.hasTerminal_admissible_iff_rightAdmissible" class="lean_decl">Locality.hasTerminal_admissible_iff_rightAdmissible</a></li>
+        
+           <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Locality.polarIsoRightPolar" class="lean_decl">Locality.polarIsoRightPolar</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:mero-loc-vect_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:mero-loc-vect" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">3.35</span></div>
+    <div class="thm_thmcontent"><p> Let \(\mathcal{M}_{\mathcal{L}}({\mathbb C}^k)\) be the real vector space of meromorphic germs with linear poles and the locality relation from <a href="sect-cat-locality.html#lem:mero_ste_loc">Lemma 3.20</a>. Then the pair \((\mathcal{M}_{\mathcal{L}}({\mathbb C}^k),\perp ^Q) \in {}_\mathbb {R}\mathbf{LocVect}\) i.e. it is a set-based locality vector space. </p>
+</div>
+
+    <a class="latex_link" href="sect-cat-locality.html#lem:mero-loc-vect">LaTeX</a>
+    
+    
+  
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:mero_ste_loc_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:mero_ste_loc" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">3.20</span></div>
+    <div class="thm_thmcontent"><p> For \(f_1,f_2\in \mathcal{M}_{\mathbf{\mathcal{L}}}^{{\mathbb C}}({\mathbb C}^\mathbb {N})\) choose \(k\) such that both are represented by germs in \(\mathcal{M}_{\mathcal{L}}^{{\mathbb C}}({\mathbb C}^k)\) and set </p>
+<div class="displaymath" id="a0000000061">
+    \[ f_1\perp _Q f_2:\Longleftrightarrow \mathrm{Dep}(f_1) \perp ^Q \mathrm{Dep}(f_2) \text{ in } ({\mathbb C}^k)^*. \]
+</div>
+<p> This does not depend on the choice of \(k\), and it is a symmetric relation. Hence \((\mathcal{M}_{\mathbf{\mathcal{L}}}^{{\mathbb C}}({\mathbb C}^\mathbb {N}),\perp ^Q)\) is a set-based locality. </p>
+</div>
+
+    <a class="latex_link" href="sect-cat-locality.html#lem:mero_ste_loc">LaTeX</a>
+    
+    
+  
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:minimal-locality_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:minimal-locality" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">6.2</span></div>
+    <div class="thm_thmcontent"><p> Let \(T\subseteq H\otimes H\) be a \(\tau _{H,H}\)-invariant subspace with \(\operatorname {im}\Delta \subseteq T\) that is closed under the product of the algebra \(H\otimes H\). Then </p>
+<div class="displaymath" id="a0000000157">
+    \[  T\cap (H^+\otimes H^+)=\{ 0\}  \iff T=\operatorname {im}\Delta .  \]
+</div>
+</div>
+
+    <a class="latex_link" href="sect-obstruction.html#lem:minimal-locality">LaTeX</a>
+    
+    
+  
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:sum_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:sum" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">5.5</span></div>
+    <div class="thm_thmcontent"><p>   Let \(({\mathscr {C}},+_{\mathscr {C}})\) be a \({\Bbbk }\)-linear monoidal category. If the morphisms \(f,g\in \operatorname{Hom}_{\operatorname{Loc}({\mathscr {C}})}(\mathbf{X},\mathbf{Y})\) are summable then \(f+g\) lies in \(\operatorname{Hom}_{\operatorname{Loc}({\mathscr {C}})}(\mathbf{X},\mathbf{Y})\). </p>
+</div>
+
+    <a class="latex_link" href="sect-summability.html#lem:sum">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://ntapiam.github.io/locality/docs/find/#doc/Loc.Hom.sum">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:summability_more_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:summability_more" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">5.6</span></div>
+    <div class="thm_thmcontent"><p>   Let \({\mathscr {C}}\) be a \({\Bbbk }\)-linear symmetric monoidal category and \(f,g,h \in \operatorname{Hom}_{\operatorname{Loc}({\mathscr {C}}}(\mathbf{X},\mathbf{Y})\). If the pairs \((f,g), (g,h), (f,h)\) are summable then \((f+_{\mathscr {C}}g, h)\) and \((f,g+_{\mathscr {C}}h)\) are summable. Moreover, in this case \((f+_{\mathscr {C}}g)+_{\mathscr {C}}h=f+_{\mathscr {C}}(g+_{\mathscr {C}}h)\). </p>
+</div>
+
+    <a class="latex_link" href="sect-summability.html#lem:summability_more">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Loc.Hom.sum_summable" class="lean_decl">Loc.Hom.sum_summable</a></li>
+        
+           <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Loc.Hom.sum_summable'" class="lean_decl">Loc.Hom.sum_summable'</a></li>
+        
+           <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Loc.Hom.sum_assoc" class="lean_decl">Loc.Hom.sum_assoc</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lemma:adjoints_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lemma:adjoints" style="display: none">
+    <div class="thm_thmheading">
+      <span class="liftedadjunctiontheorem_thmcaption">
+      Theorem
+      </span>
+      <span class="liftedadjunctiontheorem_thmlabel">B'</span></div>
+    <div class="thm_thmcontent"><p>   Let \({\mathscr {C}}\) and \({\mathscr {D}}\) be symmetric monoidal categories, with \({\mathscr {C}}\) finitely complete. Let \(F\colon {\mathscr {C}}\to {\mathscr {D}}\) and \(G\colon {\mathscr {D}}\to {\mathscr {C}}\) be a monoidal adjoint pair \(F\dashv G\), where \(F\) is strong symmetric monoidal, \(G\) is lax symmetric monoidal, and \(F\) preserves monomorphisms. Then the induced functors </p>
+<div class="displaymath" id="a0000000079">
+    \[  \operatorname{Loc}_{\ell }(F)\colon \operatorname{Loc}({\mathscr {C}})\to \operatorname{Loc}({\mathscr {D}}) \text{ and } \operatorname{Loc}_{r}(G)\colon \operatorname{Loc}({\mathscr {D}})\to \operatorname{Loc}({\mathscr {C}})  \]
+</div>
+<p> form an adjoint pair \( \operatorname{Loc}_{\ell }(F) \dashv \operatorname{Loc}_{r}(G)\). </p>
+</div>
+
+    <a class="latex_link" href="sect-cat-locality.html#lemma:adjoints">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://ntapiam.github.io/locality/docs/find/#doc/Loc.Functor.adjoint">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lemma:gpb_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lemma:gpb" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">3.13</span></div>
+    <div class="thm_thmcontent"><p>   Let \({\mathscr {C}}\) be a symmetric monoidal category with pull-backs. Let \(X, Y \in \text{Ob} {\mathscr {C}}\), \(g \colon X^{\otimes _{{\mathscr {C}}} 2} \to Y\) be a morphism and let \(i' \colon Y' \to Y\) be a subobject of \(Y\). Assume that there is an isomorphism \(t \colon Y \to Y\) restricting to an isomorphism between \(Y'\) and itself (<i class="itshape">i.e.</i> there is an isomorphism \(t' \colon Y' \to Y'\) such that \(i' \circ t' = t \circ i'\)) satisfying that \(g \circ \tau _{X,X} = t \circ g\). Then \(\tau _{X,X}\) restricts to an isomorphism between \(T_{X}\) and itself for the morphism \(i_{X}\) described in <a href="sect-cat-locality.html#definition:gen-pull-back">Definition 3.12</a> and, in particular, \((X, T_{X}, i_{X})\) is a categorical locality on \(X\). </p>
+</div>
+
+    <a class="latex_link" href="sect-cat-locality.html#lemma:gpb">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://ntapiam.github.io/locality/docs/find/#doc/Loc.GenPullback.ofHom">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="prop:ambient_locality_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="prop:ambient_locality" style="display: none">
+    <div class="thm_thmheading">
+      <span class="proposition_thmcaption">
+      Proposition
+      </span>
+      <span class="proposition_thmlabel">5.16</span></div>
+    <div class="thm_thmcontent"><p>   The category \(\operatorname{Loc}_{\mathrm{Amb}}({\mathscr {C}})\) is a locality-enriched ambient category for \(\operatorname{Loc}({\mathscr {C}})\). The set of self-local morphisms between two objects recovers the morphism set of the category \(\operatorname{Loc}({\mathscr {C}})\). </p>
+</div>
+
+    <a class="latex_link" href="sect-summability.html#prop:ambient_locality">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Loc.LocAmb.instEnrichedCategoryModuleCat" class="lean_decl">Loc.LocAmb.instEnrichedCategoryModuleCat</a></li>
+        
+           <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Loc.selfLocal_iff_isHom" class="lean_decl">Loc.selfLocal_iff_isHom</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="prop:commutator-forces-abelian_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="prop:commutator-forces-abelian" style="display: none">
+    <div class="thm_thmheading">
+      <span class="proposition_thmcaption">
+      Proposition
+      </span>
+      <span class="proposition_thmlabel">6.3</span></div>
+    <div class="thm_thmcontent"><p> Let \(\mathbf H=(H,T)\) be an associative algebra object in \(\operatorname{Loc}({}_{\Bbbk }\operatorname{{{\bf \operatorname {\mathbf{Vect}}}}})\) with \(\operatorname {im}\Delta \subseteq T\), and let \(\beta :=m-m\circ \tau _{H,H}\), so that \(\beta (a\otimes b)=[a,b]\). </p>
+<ol class="enumerate">
+  <li id="a0000000161"><p>If \(\beta \) is a locality morphism, then \([\hspace{1pt} x,y \hspace{1pt} ]\otimes [\hspace{1pt} x,y \hspace{1pt} ]\in T\cap (H^+\otimes H^+)\) for all \(x,y\in \mathfrak g\). </p>
+</li>
+  <li id="a0000000162"><p>If \(T\cap (H^+\otimes H^+)=\{ 0\} \), which by Lemma&#160;<a href="sect-obstruction.html#lem:minimal-locality">6.2</a> is equivalent to \(T=\operatorname {im}\Delta \), then \(\beta \) is a locality morphism if and only if \(\mathfrak g\) is abelian. </p>
+</li>
+
+</div>
+
+    <a class="latex_link" href="sect-obstruction.html#prop:commutator-forces-abelian">LaTeX</a>
+    
+    
+  
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="prop:strong-locality_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="prop:strong-locality" style="display: none">
+    <div class="thm_thmheading">
+      <span class="proposition_thmcaption">
+      Proposition
+      </span>
+      <span class="proposition_thmlabel">5.8</span></div>
+    <div class="thm_thmcontent"><p>   Let \(({\mathscr {C}},+_{\mathscr {C}})\) be a \({\Bbbk }\)-linear category. The set </p>
+<div class="displaymath" id="a0000000131">
+    \[ \mathrm{End}_{s\operatorname{Loc}({\mathscr {C}})}(\mathbf{X}):=\{ f\in \operatorname{Hom}_{\operatorname{Loc}({\mathscr {C}})}(\mathbf{X},\mathbf{X}) \colon (f, \mathrm{id}_X) \text{is summable}\} , \]
+</div>
+<p> of locality endomorphisms of \(\mathbf{X}\) which are summable with the identity morphism forms a vector space. We call these morphisms <span style="color:#4C4CB2"><b class="bf">strong locality morphisms</b></span> of \(\mathbf{X}\). </p>
+</div>
+
+    <a class="latex_link" href="sect-summability.html#prop:strong-locality">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Loc.Hom.Strong" class="lean_decl">Loc.Hom.Strong</a></li>
+        
+           <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Loc.Hom.Strong.instModuleElem" class="lean_decl">Loc.Hom.Strong.instModuleElem</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="prop:strong-locality-hilbert_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="prop:strong-locality-hilbert" style="display: none">
+    <div class="thm_thmheading">
+      <span class="proposition_thmcaption">
+      Proposition
+      </span>
+      <span class="proposition_thmlabel">5.9</span></div>
+    <div class="thm_thmcontent"><p> Let \(V\) be a finite-dimensional real Hilbert space with categorical locality \(T_V=\ker (\bar\gamma )\), cf. <a href="sect-locvect_comparisom.html#findim_HS">Example 4.9</a>. Then </p>
+<div class="displaymath" id="a0000000134">
+    \[  \operatorname {End}_{s\operatorname{Loc}(_\mathbb {R}\operatorname{{{\bf \operatorname {\mathbf{Vect}}}}})}(V,T_V) = \mathbb R\, \mathinner {\mathrm{id}}_V.  \]
+</div>
+</div>
+
+    <a class="latex_link" href="sect-summability.html#prop:strong-locality-hilbert">LaTeX</a>
+    
+    
+  
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="prop:tensor_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="prop:tensor" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3.8</span></div>
+    <div class="thm_thmcontent"><p>   Let \(({\mathscr {C}}, \otimes _{{\mathscr {C}}}, I_{{\mathscr {C}}}, a^{{\mathscr {C}}}, l^{{\mathscr {C}}}, r^{{\mathscr {C}}}, \tau ^{{\mathscr {C}}})\) be a symmetric monoidal category such that the tensor product of any two monomorphisms is a monomorphism. Then \(\operatorname{Loc}({\mathscr {C}})\) carries a canonical symmetric monoidal structure. More precisely, for objects \(\mathbf{X}=(X,T_X,i_X)\), and \(\mathbf{Y}=(Y,T_Y,i_Y)\) of \(\operatorname{Loc}({\mathscr {C}})\), define the tensor product \(\mathbf{X}\otimes \mathbf{Y} := \bigl( X\otimes _{{\mathscr {C}}}Y,\,  T_X\otimes _{{\mathscr {C}}}T_Y,\,  i_{X\otimes Y} \bigr)\), where </p>
+<div class="displaymath" id="a0000000037">
+    \[  i_{X\otimes Y} := \chi _{X,Y}\circ (i_X\otimes _{{\mathscr {C}}}i_Y) \colon T_X\otimes _{{\mathscr {C}}}T_Y \longrightarrow (X\otimes _{{\mathscr {C}}}Y) \otimes _{{\mathscr {C}}} (X\otimes _{{\mathscr {C}}}Y),  \]
+</div>
+<p> and \(\chi _{X,Y}\colon (X\otimes _{{\mathscr {C}}}X) \otimes _{{\mathscr {C}}} (Y\otimes _{{\mathscr {C}}}Y) \xrightarrow {\  \cong \  } (X\otimes _{{\mathscr {C}}}Y) \otimes _{{\mathscr {C}}} (X\otimes _{{\mathscr {C}}}Y)\) is the canonical interchange isomorphism obtained by exchanging the two middle tensor factors. For morphisms \(f\colon \mathbf{X}\rightarrow \mathbf{X}', g\colon \mathbf{Y}\rightarrow \mathbf{Y}'\) in \(\operatorname{Loc}({\mathscr {C}})\), define \(f\otimes g := f\otimes _{{\mathscr {C}}}g\). The tensor unit is \(\mathbf{I}_{\operatorname{Loc}} := \bigl( I_{{\mathscr {C}}}, I_{{\mathscr {C}}}, (l^{{\mathscr {C}}}_{I_{{\mathscr {C}}}})^{-1} \bigr)\). The associator, the left and right unit constraints, and the symmetry of \(\operatorname{Loc}({\mathscr {C}})\) are induced by the corresponding constraints of \({\mathscr {C}}\). In particular, for all \(\mathbf{X},\mathbf Y\in \operatorname{Loc}({\mathscr {C}})\), the braiding \( \tau ^{{\mathscr {C}}}_{X,Y}\colon \mathbf{X}\otimes _{\operatorname{Loc}}\mathbf Y \longrightarrow \mathbf Y\otimes _{\operatorname{Loc}}\mathbf{X}\) is an isomorphism in \(\operatorname{Loc}({\mathscr {C}})\). </p>
+</div>
+
+    <a class="latex_link" href="sect-cat-locality.html#prop:tensor">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Loc.tensorObj" class="lean_decl">Loc.tensorObj</a></li>
+        
+           <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Loc.tensorHom" class="lean_decl">Loc.tensorHom</a></li>
+        
+           <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Loc.tensorUnit" class="lean_decl">Loc.tensorUnit</a></li>
+        
+           <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Loc.instMonoidalCategory" class="lean_decl">Loc.instMonoidalCategory</a></li>
+        
+           <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Loc.instBraidedCategory" class="lean_decl">Loc.instBraidedCategory</a></li>
+        
+           <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Loc.instSymmetricCategory" class="lean_decl">Loc.instSymmetricCategory</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:adjoints_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:adjoints" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">4.2</span></div>
+    <div class="thm_thmcontent"><p>  Let \({\mathscr {A}}\) and \({\mathscr {B}}\) be two categories, and \(L \colon {\mathscr {A}}\to {\mathscr {B}}\) and \(R :{\mathscr {B}}\to {\mathscr {A}}\) two functors. Assume that \(L\) is left adjoint to \(R\). Let \(\operatorname{{{\bf \operatorname {\mathbf{Aus}}}}}(L,R)\) (resp., \(\operatorname{{{\bf \operatorname {\mathbf{Bas}}}}}(L,R)\)) be the full subcategory of \({\mathscr {A}}\) (resp., \({\mathscr {B}}\)) formed by all objects \(X\) (resp., \(Y\)) satisfying that the natural morphism \(X \to R(L(X))\) (resp., \(L(R(Y)) \to Y\)) induced from the adjunction is an isomorphism. Then \(L\) and \(R\) restrict to quasi-inverse functors \(L|_{\operatorname{{{\bf \operatorname {\mathbf{Aus}}}}}(L,R)} \colon \operatorname{{{\bf \operatorname {\mathbf{Aus}}}}}(L,R) \to \operatorname{{{\bf \operatorname {\mathbf{Bas}}}}}(L,R)\) and \(R|_{\operatorname{{{\bf \operatorname {\mathbf{Bas}}}}}(L,R)} \colon \operatorname{{{\bf \operatorname {\mathbf{Bas}}}}}(L,R) \to \operatorname{{{\bf \operatorname {\mathbf{Aus}}}}}(L,R)\), respectively. </p>
+</div>
+
+    <a class="latex_link" href="sect-locvect_comparisom.html#thm:adjoints">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Aus" class="lean_decl">Aus</a></li>
+        
+           <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Bas" class="lean_decl">Bas</a></li>
+        
+           <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/AusBas.equivalence" class="lean_decl">AusBas.equivalence</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:commutator-does-not-lift_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:commutator-does-not-lift" style="display: none">
+    <div class="thm_thmheading">
+      <span class="corollary_thmcaption">
+      Corollary
+      </span>
+      <span class="corollary_thmlabel">6.5</span><span class="corollary_thmtitle">The commutator need not be a locality morphism</span></div>
+    <div class="thm_thmcontent"><p>  The ordinary commutator construction \((A,m)\mapsto \bigl(A,m-m\circ \tau _{A,A}\bigr)\) does not, in general, define a functor from associative algebra objects in \(\operatorname{Loc}({}_{\Bbbk }\operatorname{{{\bf \operatorname {\mathbf{Vect}}}}})\) to locality Lie algebras. </p>
+</div>
+
+    <a class="latex_link" href="sect-obstruction.html#thm:commutator-does-not-lift">LaTeX</a>
+    
+    
+  
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thmA_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thmA" style="display: none">
+    <div class="thm_thmheading">
+      <span class="headlinetheorem_thmcaption">
+      Theorem
+      </span>
+      <span class="headlinetheorem_thmlabel">A</span></div>
+    <div class="thm_thmcontent"><p>  Let \({\mathscr {C}}\) be a symmetric monoidal category such that tensor products of monomorphisms are monomorphisms. Then the locality category \(\operatorname{Loc}({\mathscr {C}})\) carries a canonical symmetric monoidal structure induced by that of \({\mathscr {C}}\). </p>
+</div>
+
+    <a class="latex_link" href="sect0001.html#thmA">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://ntapiam.github.io/locality/docs/find/#doc/Loc.instSymmetricCategory">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thmB_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thmB" style="display: none">
+    <div class="thm_thmheading">
+      <span class="headlinetheorem_thmcaption">
+      Theorem
+      </span>
+      <span class="headlinetheorem_thmlabel">B</span><span class="headlinetheorem_thmtitle">Functoriality and adjunction lifting</span></div>
+    <div class="thm_thmcontent"><p>   Strong symmetric monoidal functors preserving monomorphisms induce functors between locality categories. Moreover, under appropriate assumptions, symmetric monoidal adjunctions lift to adjunctions between the corresponding locality categories.</p>
+</div>
+
+    <a class="latex_link" href="sect0001.html#thmB">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Loc.Functorₗ" class="lean_decl">Loc.Functorₗ</a></li>
+        
+           <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Loc.Functorᵣ" class="lean_decl">Loc.Functorᵣ</a></li>
+        
+           <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Loc.Functor.adjoint" class="lean_decl">Loc.Functor.adjoint</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thmC_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thmC" style="display: none">
+    <div class="thm_thmheading">
+      <span class="headlinetheorem_thmcaption">
+      Theorem
+      </span>
+      <span class="headlinetheorem_thmlabel">C</span><span class="headlinetheorem_thmtitle">Locality-enriched ambient category</span></div>
+    <div class="thm_thmcontent"><p>   Let \({\mathscr {C}}\) be a \({\Bbbk }\)-linear symmetric monoidal category. There exists a category \(\operatorname{Loc}_{\mathrm{Amb}}({\mathscr {C}})\) whose hom-objects are locality vector spaces and which is enriched in \(\operatorname{Loc}(_{\Bbbk }\operatorname{{{\bf \operatorname {\mathbf{Vect}}}}})\). The original locality category \(\operatorname{Loc}({\mathscr {C}})\) is recovered as the category of self-local morphisms. </p>
+</div>
+
+    <a class="latex_link" href="sect0001.html#thmC">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Loc.LocAmb.instEnrichedCategoryModuleCat" class="lean_decl">Loc.LocAmb.instEnrichedCategoryModuleCat</a></li>
+        
+           <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Loc.selfLocal_iff_isHom" class="lean_decl">Loc.selfLocal_iff_isHom</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+</div>
+</div> <!-- content -->
+</div> <!-- wrapper -->
+<script src="js/jquery.min.js" type="text/javascript"></script>
+
+<script src="js/d3.min.js"></script>
+<script src="js/hpcc.min.js"></script>
+<script src="js/d3-graphviz.js"></script>
+
+<script type="text/javascript">
+const graphContainer = d3.select("#graph");
+const width = graphContainer.node().clientWidth;
+const height = graphContainer.node().clientHeight;
+
+
+graphContainer.graphviz({useWorker: true})
+    .width(width)
+    .height(height)
+    .fit(true)
+    .renderDot(`strict digraph "" {	graph [bgcolor=transparent];	node [label="\N",		penwidth=1.8	];	edge [arrowhead=vee];	"def:restr"	[color=green,		fillcolor="#B0ECA3",		label=restr,		shape=box,		style=filled];	"defn:cat_locality"	[color=green,		fillcolor="#B0ECA3",		label=cat_locality,		shape=box,		style=filled];	"def:restr" -> "defn:cat_locality"	[style=dashed];	"def:left.adm"	[color=green,		fillcolor="#B0ECA3",		label="left.adm",		shape=box,		style=filled];	"defn:cat_locality" -> "def:left.adm"	[style=dashed];	"def:loccat"	[color=green,		fillcolor="#B0ECA3",		label=loccat,		shape=box,		style=filled];	"defn:cat_locality" -> "def:loccat"	[style=dashed];	"definition:gen-pull-back"	[color=green,		fillcolor="#B0ECA3",		label="gen-pull-back",		shape=box,		style=filled];	"defn:cat_locality" -> "definition:gen-pull-back"	[style=dashed];	"lemma:gpb"	[color=green,		fillcolor="#1CAC78",		label=gpb,		shape=ellipse,		style=filled];	"lemma:adjoints"	[color=green,		fillcolor="#1CAC78",		label=adjoints,		shape=ellipse,		style=filled];	thmB	[color=green,		fillcolor="#1CAC78",		label=thmB,		shape=ellipse,		style=filled];	"lemma:adjoints" -> thmB;	"la:new_adjunction"	[color=green,		fillcolor="#1CAC78",		label=new_adjunction,		shape=ellipse,		style=filled];	"lem:sum"	[color=green,		fillcolor="#1CAC78",		label=sum,		shape=ellipse,		style=filled];	"lem:summability_more"	[color=green,		fillcolor="#1CAC78",		label=summability_more,		shape=ellipse,		style=filled];	"lem:sum" -> "lem:summability_more"	[style=dashed];	"prop:strong-locality"	[color=green,		fillcolor="#1CAC78",		label="strong-locality",		shape=ellipse,		style=filled];	"lem:sum" -> "prop:strong-locality";	"definition:f-loc"	[color=green,		fillcolor="#B0ECA3",		label="f-loc",		shape=box,		style=filled];	"def:left.adm" -> "definition:f-loc"	[style=dashed];	"lem:leftrightpolar"	[color=green,		fillcolor="#1CAC78",		label=leftrightpolar,		shape=ellipse,		style=filled];	"def:left.adm" -> "lem:leftrightpolar"	[style=dashed];	"def:loccat" -> "la:new_adjunction"	[style=dashed];	"lem:grothendieck-localities"	[color=green,		fillcolor="#1CAC78",		label="grothendieck-localities",		shape=ellipse,		style=filled];	"def:loccat" -> "lem:grothendieck-localities"	[style=dashed];	"defn:summability"	[color=green,		fillcolor="#B0ECA3",		label=summability,		shape=box,		style=filled];	"def:loccat" -> "defn:summability"	[style=dashed];	"def:self-local"	[color=green,		fillcolor="#B0ECA3",		label="self-local",		shape=box,		style=filled];	"def:loccat" -> "def:self-local"	[style=dashed];	"prop:tensor"	[color=green,		fillcolor="#1CAC78",		label=tensor,		shape=ellipse,		style=filled];	"def:loccat" -> "prop:tensor"	[style=dashed];	"definition:f-loc-cat"	[color=green,		fillcolor="#B0ECA3",		label="f-loc-cat",		shape=box,		style=filled];	"def:loccat" -> "definition:f-loc-cat"	[style=dashed];	"def:locality-pushforward"	[color=green,		fillcolor="#B0ECA3",		label="locality-pushforward",		shape=box,		style=filled];	"def:loccat" -> "def:locality-pushforward"	[style=dashed];	defn_homloc	[color=green,		fillcolor="#B0ECA3",		label=defn_homloc,		shape=box,		style=filled];	"def:loccat" -> defn_homloc	[style=dashed];	"definition:locr"	[color=green,		fillcolor="#B0ECA3",		label=locr,		shape=box,		style=filled];	"def:loccat" -> "definition:locr"	[style=dashed];	"definition:gen-pull-back" -> "lemma:gpb"	[style=dashed];	"defn:pull-back"	[color=green,		fillcolor="#B0ECA3",		label="pull-back",		shape=box,		style=filled];	"definition:gen-pull-back" -> "defn:pull-back"	[style=dashed];	"defn:summability" -> "lem:sum"	[style=dashed];	"prop:ambient_locality"	[color=green,		fillcolor="#1CAC78",		label=ambient_locality,		shape=ellipse,		style=filled];	"def:self-local" -> "prop:ambient_locality"	[style=dashed];	thmC	[color=green,		fillcolor="#1CAC78",		label=thmC,		shape=ellipse,		style=filled];	"prop:ambient_locality" -> thmC;	"prop:tensor" -> "prop:ambient_locality";	thmA	[color=green,		fillcolor="#1CAC78",		label=thmA,		shape=ellipse,		style=filled];	"prop:tensor" -> thmA;	"definition:f-loc" -> "definition:f-loc-cat"	[style=dashed];	"def:ambient-locality"	[color=green,		fillcolor="#B0ECA3",		label="ambient-locality",		shape=box,		style=filled];	"def:ambient-locality" -> "prop:ambient_locality"	[style=dashed];	"defn:loclie"	[color=blue,		fillcolor="#A3D6FF",		label=loclie,		shape=box,		style=filled];	"lem:mero_ste_loc"	[color=blue,		fillcolor="#A3D6FF",		label=mero_ste_loc,		shape=ellipse,		style=filled];	"defn:depspace"	[color=blue,		fillcolor="#A3D6FF",		label=depspace,		shape=box,		style=filled];	"def:locality-pushforward" -> "lemma:adjoints"	[style=dashed];	"defn:linear_smc"	[color=green,		fillcolor="#B0ECA3",		label=linear_smc,		shape=box,		style=filled];	"defn:linear_smc" -> "lem:sum"	[style=dashed];	"defn:linear_smc" -> defn_homloc	[style=dashed];	"lem:hom-locality"	[color=green,		fillcolor="#1CAC78",		label="hom-locality",		shape=ellipse,		style=filled];	defn_homloc -> "lem:hom-locality"	[style=dashed];	"lem:hom-locality" -> "def:ambient-locality"	[style=dashed];	"definition:locr" -> "lemma:adjoints"	[style=dashed];	"thm:adjoints"	[color=green,		fillcolor="#1CAC78",		label=adjoints,		shape=ellipse,		style=filled];	"lem:minimal-locality"	[color=blue,		fillcolor="#A3D6FF",		label="minimal-locality",		shape=ellipse,		style=filled];	"prop:strong-locality-hilbert"	[color=blue,		fillcolor="#A3D6FF",		label="strong-locality-hilbert",		shape=ellipse,		style=filled];	"thm:commutator-does-not-lift"	[color=blue,		fillcolor="#A3D6FF",		label="commutator-does-not-lift",		shape=ellipse,		style=filled];	"def:set-loc-vect"	[color=green,		fillcolor="#B0ECA3",		label="set-loc-vect",		shape=box,		style=filled];	"def:set-loc-vect" -> "la:new_adjunction"	[style=dashed];	"def:locality-enriched-ambient"	[color=blue,		fillcolor="#A3D6FF",		label="locality-enriched-ambient",		shape=box,		style=filled];	"lem:mero-loc-vect"	[color=blue,		fillcolor="#A3D6FF",		label="mero-loc-vect",		shape=ellipse,		style=filled];	"prop:commutator-forces-abelian"	[color=blue,		fillcolor="#A3D6FF",		label="commutator-forces-abelian",		shape=ellipse,		style=filled];}`)
+    .on("end", interactive);
+
+latexLabelEscaper = function(label) {
+  return label.replace(/\./g, '\\.').replace(/:/g, '\\:')
+}
+
+clickNode = function() {
+  $("#statements div").hide()
+  var node_id = $('text', this).text();
+  $('.thm').hide();
+  $('#'+latexLabelEscaper(node_id)).show().children().show();
+}
+function interactive() {
+    $("span#legend_title").on("click", function () {
+           $(this).siblings('dl').toggle();
+        })
+
+    d3.selectAll('.node')
+        .attr('pointer-events', 'fill')
+        .on('click', function () {
+           var title = d3.select(this).selectAll('title').text().trim();
+           $('#statements > div').hide()
+           $('.thm').hide();
+           $('#'+latexLabelEscaper(title)+'_modal').show().children().show().children().show();
+           $('#statements').show()
+        });
+
+    d3.selectAll('.dep-closebtn').on('click', function() {
+        var modal =
+            d3.select(this).node().parentNode.parentNode.parentNode ;
+        d3.select(modal).style('display', 'none');
+    });
+}
+
+</script>
+
+</body>
+</html>

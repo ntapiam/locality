@@ -1,0 +1,5 @@
+name: enumerate
+<ol class="enumerate">
+{% for item in obj %}
+  <li id="{{ item.id }}">{{ item }}</li>
+{% endfor %}

@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  MathJax = { 
+    tex: {
+		    inlineMath: [['$','$'], ['\\(','\\)']]
+	} }
+</script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js">
+</script>
+<meta name="generator" content="plasTeX" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Categorical Localities: An obstruction to antisymmetrisation</title>
+<link rel="next" href="sect0002.html" title="Bibliography" />
+<link rel="prev" href="sect-summability.html" title="Summability of locality morphisms" />
+<link rel="up" href="index.html" title="Categorical Localities" />
+<link rel="stylesheet" href="styles/theme-white.css" />
+<link rel="stylesheet" href="styles/amsthm.css" />
+<link rel="stylesheet" href="styles/showmore.css" />
+<link rel="stylesheet" href="styles/blueprint.css" />
+<link rel="stylesheet" href="styles/extra_styles.css" />
+</head>
+
+<body>
+<header>
+<svg  id="toc-toggle" class="icon icon-list-numbered "><use xlink:href="symbol-defs.svg#icon-list-numbered"></use></svg>
+<h1 id="doc_title"><a href="index.html">Categorical Localities</a></h1>
+</header>
+
+<div class="wrapper">
+<nav class="toc">
+<ul class="sub-toc-0">
+<li class="">
+  <a href="sect0001.html"><span class="toc_ref">1</span> <span class="toc_entry">Introduction</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0001.html#a0000000009"><span class="toc_ref"></span> <span class="toc_entry">Acknowledgements:</span></a>
+ </li>
+<li class="">
+  <a href="sect0001.html#a0000000010"><span class="toc_ref"></span> <span class="toc_entry">Tool and computational resource disclosure:</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="section-preliminaries.html"><span class="toc_ref">2</span> <span class="toc_entry">Preliminaries</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="section-preliminaries.html#a0000000011"><span class="toc_ref">2.1</span> <span class="toc_entry">Notation</span></a>
+ </li>
+<li class="">
+  <a href="section-preliminaries.html#subsection:recall"><span class="toc_ref">2.2</span> <span class="toc_entry">Monoidal categories</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-2">
+     <li class="">
+  <a href="section-preliminaries.html#a0000000012"><span class="toc_ref"></span> <span class="toc_entry">Basic category theory</span></a>
+ </li>
+<li class="">
+  <a href="section-preliminaries.html#a0000000013"><span class="toc_ref"></span> <span class="toc_entry">Intersections and unions of subobjects.</span></a>
+ </li>
+<li class="">
+  <a href="section-preliminaries.html#a0000000014"><span class="toc_ref"></span> <span class="toc_entry">Monoidal categories</span></a>
+ </li>
+<li class="">
+  <a href="section-preliminaries.html#a0000000015"><span class="toc_ref"></span> <span class="toc_entry">Symmetric monoidal category</span></a>
+ </li>
+<li class="">
+  <a href="section-preliminaries.html#a0000000016"><span class="toc_ref"></span> <span class="toc_entry">Monoidal functors</span></a>
+ </li>
+
+  </ul>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect-cat-locality.html"><span class="toc_ref">3</span> <span class="toc_entry">Categorical locality</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect-cat-locality.html#sect:symm_mon"><span class="toc_ref">3.1</span> <span class="toc_entry">Symmetric monoidal structure on the category of categorical localities</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-2">
+     <li class="">
+  <a href="sect-cat-locality.html#a0000000017"><span class="toc_ref"></span> <span class="toc_entry">Step 1: The tensor product of two categorical localities is a categorical locality.</span></a>
+ </li>
+<li class="">
+  <a href="sect-cat-locality.html#a0000000018"><span class="toc_ref"></span> <span class="toc_entry">Step 2: The tensor product is well defined on morphisms.</span></a>
+ </li>
+<li class="">
+  <a href="sect-cat-locality.html#a0000000019"><span class="toc_ref"></span> <span class="toc_entry">Step 3: The tensor unit is a categorical locality.</span></a>
+ </li>
+<li class="">
+  <a href="sect-cat-locality.html#a0000000020"><span class="toc_ref"></span> <span class="toc_entry">Step 4: The associator, unit constraints and symmetry are locality morphisms.</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect-cat-locality.html#Sec:gpull-back_v2CAT"><span class="toc_ref">3.2</span> <span class="toc_entry">Localities, slice categories and the Grothendieck construction</span></a>
+ </li>
+<li class="">
+  <a href="sect-cat-locality.html#a0000000021"><span class="toc_ref">3.3</span> <span class="toc_entry">Examples of categorical localities</span></a>
+ </li>
+<li class="">
+  <a href="sect-cat-locality.html#a0000000022"><span class="toc_ref"></span> <span class="toc_entry">Basic examples</span></a>
+ </li>
+<li class="">
+  <a href="sect-cat-locality.html#sect:mero"><span class="toc_ref">3.4</span> <span class="toc_entry">Pull-back locality on the germs of meromorphic functions with linear poles</span></a>
+ </li>
+<li class="">
+  <a href="sect-cat-locality.html#sect:nice_prop"><span class="toc_ref">3.5</span> <span class="toc_entry">Induced functors between categories of categorical localities</span></a>
+ </li>
+<li class="">
+  <a href="sect-cat-locality.html#sect:rel_polar"><span class="toc_ref">3.6</span> <span class="toc_entry">Polar objects</span></a>
+ </li>
+<li class="">
+  <a href="sect-cat-locality.html#sect:rel_cat_loc"><span class="toc_ref">3.7</span> <span class="toc_entry">Relative categorical localities</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect-locvect_comparisom.html"><span class="toc_ref">4</span> <span class="toc_entry">Two categories of locality vector spaces</span></a>
+ </li>
+<li class="">
+  <a href="sect-summability.html"><span class="toc_ref">5</span> <span class="toc_entry">Summability of locality morphisms</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect-summability.html#a0000000023"><span class="toc_ref">5.1</span> <span class="toc_entry">Locality-enriched categories</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class=" active current">
+  <a href="sect-obstruction.html"><span class="toc_ref">6</span> <span class="toc_entry">An obstruction to antisymmetrisation</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html"><span class="toc_ref">7</span> <span class="toc_entry">Bibliography</span></a>
+ </li>
+<li ><a href="dep_graph_document.html">Dependency graph</a></li>
+</ul>
+</nav>
+
+<div class="content">
+<div class="content-wrapper">
+
+
+<div class="main-text">
+<h1 id="sect:obstruction">6 An obstruction to antisymmetrisation</h1>
+<p>  Let \({\mathscr {C}}\) be a \({\Bbbk }\)-linear symmetric monoidal category. It is well known that in any \({\Bbbk }\)-linear symmetric monoidal category the antisymmetrisation of an associative algebra object defines a Lie algebra object (see e.g. <span class="cite">
+	[
+	<a href="sect0002.html#EaGaNaO15" >6</a>
+	, 
+	<a href="sect0002.html#MR1712872" >16</a>
+	]
+</span>). More concretely, for an associative algebra object \((A,m,\eta )\) in \({\mathscr {C}}\), the antisymmetrisation of the multiplication, </p>
+<div class="displaymath" id="a0000000150">
+    \[  \beta := m-m\circ \tau _{A,A},  \]
+</div>
+<p> defines a Lie bracket on \(A\). It is therefore natural to ask whether an associative algebra object in \(\operatorname{Loc}({}_{\Bbbk }\operatorname{{{\bf \operatorname {\mathbf{Vect}}}}})\) gives rise to a locality Lie algebra by this construction. </p>
+<p>The obstruction to this construction being possible in the locality category comes from the failure of locality morphisms to be closed under addition. If \(m\) is a locality morphism, then \(m\circ \tau _{A,A}\) is also a locality morphism. Nevertheless, their difference need not preserve locality, since the mixed terms arising from </p>
+<div class="displaymath" id="a0000000151">
+    \[  \beta \otimes \beta = (m-m\circ \tau _{A,A}) \otimes (m-m\circ \tau _{A,A})  \]
+</div>
+<p> need not restrict to the prescribed locality. In particular, <a href="sect-summability.html#lem:sum">Lemma 5.5</a> shows that summability of \(m\) and \(-m\circ \tau _{A,A}\) is sufficient for \(\beta \) to be a locality morphism, but such summability does not hold in general. The purpose of this section is to give an explicit counterexample, based on the universal enveloping algebra of a non-abelian Lie algebra. It shows that the classical commutator construction does not in general define a functor from associative algebra objects in \(\operatorname{Loc}({}_{\Bbbk }\operatorname{{{\bf \operatorname {\mathbf{Vect}}}}})\) to Lie algebra objects in \(\operatorname{Loc}({}_{\Bbbk }\operatorname{{{\bf \operatorname {\mathbf{Vect}}}}})\). </p>
+<div class="definition_thmwrapper theorem-style-definition" id="defn:loclie">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">6.1</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect-obstruction.html#defn:loclie">#</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p> Let \(\mathbf{L}=(L,T_L) \in \operatorname{Loc}(_{\Bbbk }\operatorname{{{\bf \operatorname {\mathbf{Vect}}}}})\). A <b class="bfseries"><span style="color:#4C4CB2">locality Lie algebra</span></b> is a pair \((\mathbf{L},[\hspace{1pt} \cdot \hspace{1pt} , \cdot  \hspace{1pt} ])\) consisting of a categorical locality \(\mathbf{L}\) and a locality morphism \([\hspace{1pt} \cdot \hspace{1pt} , \cdot  \hspace{1pt} ]\colon \mathbf{L}\otimes \mathbf{L} \to \mathbf{L}\) such that the underlying linear map \([\hspace{1pt} \cdot \hspace{1pt} , \cdot  \hspace{1pt} ]\colon L\otimes L\to L\) defines a Lie algebra structure on \(L\). A morphism of locality Lie algebras \(f\colon (\mathbf{L},[\hspace{1pt} \cdot \hspace{1pt} , \cdot  \hspace{1pt} ]_L) \to (\mathbf{M},[\hspace{1pt} \cdot \hspace{1pt} , \cdot  \hspace{1pt} ]_M)\) is a locality morphism \(f\colon \mathbf{L}\to \mathbf{M}\) whose underlying linear map is a Lie algebra morphism. </p>
+
+  </div>
+</div>
+<p>The term “locality Lie algebra” is not intended to mean an internal Lie algebra object in \(\operatorname{Loc}(_{\Bbbk }\operatorname{{{\bf \operatorname {\mathbf{Vect}}}}})\) (note also that it is different from the one used in <span class="cite">
+	[
+	<a href="sect0002.html#CFLP25" >4</a>
+	]
+</span>). The latter category is not additive in general, so the usual Jacobi identity, written as a sum of three morphisms, need not be internally meaningful. In <a href="sect-obstruction.html#defn:loclie">Definition 6.1</a>, locality compatibility is imposed categorically on the bracket, whereas antisymmetry and the Jacobi identity are required of the underlying linear map in \(_{\Bbbk }\operatorname{{{\bf \operatorname {\mathbf{Vect}}}}}\). </p>
+<p>In what follows, \({\Bbbk }\) is a field with \(\operatorname {char}({\Bbbk })\neq 2\), \(\mathfrak g\) is a Lie algebra over \({\Bbbk }\), and \(H:=U(\mathfrak g)\) is its universal enveloping algebra, with product \(m\), unit \(\eta \), counit \(\varepsilon \) and coproduct \(\Delta \) determined by </p>
+<div class="displaymath" id="a0000000152">
+    \[  \Delta (x)=x\otimes 1+1\otimes x,\qquad \varepsilon (x)=0,\qquad x\in \mathfrak g .  \]
+</div>
+<p> Recall that \(H\) is a cocommutative Hopf algebra. We put \(H^+:=\ker \varepsilon \). Since \(\varepsilon \) is an algebra morphism, \(H^+\) is a two-sided ideal of \(H\), and \(\mathfrak g\subseteq H^+\). For \(a,b\in H\) we write \([a,b]:=ab-ba\); for \(x,y\in \mathfrak g\) this is the Lie bracket \([\hspace{1pt} x,y \hspace{1pt} ]\). Let </p>
+<div class="displaymath" id="a0000000153">
+    \[  \varsigma \colon (H\otimes H)\otimes (H\otimes H)\to (H\otimes H)\otimes (H\otimes H),\qquad \varsigma (a\otimes b\otimes c\otimes d)=a\otimes c\otimes b\otimes d,  \]
+</div>
+<p> be the interchange isomorphism. </p>
+<p>If \(\mathbf H=(H,T)\) is an object of \(\operatorname{Loc}({}_{\Bbbk }\operatorname{{{\bf \operatorname {\mathbf{Vect}}}}})\), i.e. \(T\subseteq H\otimes H\) is a \(\tau _{H,H}\)-invariant linear subspace, then \(\mathbf H\otimes \mathbf H=(H\otimes H,T_{H\otimes H})\) with </p>
+<div class="displaymath" id="a0000000154">
+    \[  T_{H\otimes H}:=\varsigma (T\otimes T)\subseteq (H\otimes H)\otimes (H\otimes H),  \]
+</div>
+<p> and a linear map \(f\colon H\otimes H\to H\) is a locality morphism \(\mathbf H\otimes \mathbf H\to \mathbf H\) if and only if \((f\otimes f)(T_{H\otimes H})\subseteq T\). </p>
+<p>For \(t=\sum t'\otimes t''\) and \(s=\sum s'\otimes s''\) in \(T\) we have </p>
+<div class="displaymath" id="a0000000155">
+    \[  (m\otimes m)\varsigma (t\otimes s)=\sum t's'\otimes t''s''=ts ,  \]
+</div>
+<p> the product of \(t\) and \(s\) in the algebra \(H\otimes H\). Hence \(m\) is a locality morphism if and only if \(T\) is closed under the product of \(H\otimes H\). </p>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:minimal-locality">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">6.2</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect-obstruction.html#lem:minimal-locality">#</a>
+    
+    <a class="icon proof" href="sect-obstruction.html#a0000000156"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p> Let \(T\subseteq H\otimes H\) be a \(\tau _{H,H}\)-invariant subspace with \(\operatorname {im}\Delta \subseteq T\) that is closed under the product of the algebra \(H\otimes H\). Then </p>
+<div class="displaymath" id="a0000000157">
+    \[  T\cap (H^+\otimes H^+)=\{ 0\}  \iff T=\operatorname {im}\Delta .  \]
+</div>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000156">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>We use two facts. </p>
+<ol class="enumerate">
+  <li id="a0000000158"><p>\(\ker (\mathinner {\mathrm{id}}_H\otimes \varepsilon )=H\otimes H^+\). Indeed, \(H={\Bbbk }1\oplus H^+\) gives \(H\otimes H=(H\otimes {\Bbbk }1)\oplus (H\otimes H^+)\), and \(\mathinner {\mathrm{id}}_H\otimes \varepsilon \) kills the second summand and maps \(a\otimes 1\mapsto a\) injectively on the first. </p>
+</li>
+  <li id="a0000000159"><p>\(H\otimes H\) has no zero divisors. Indeed, \(H\otimes H\cong U(\mathfrak g\oplus \mathfrak g)\) as algebras, and by the Poincaré–Birkhoff–Witt theorem a universal enveloping algebra over a field has no zero divisors (its associated graded algebra is a polynomial ring). </p>
+</li>
+
+<p>“\(\Leftarrow \)”: If \(\Delta (h)\in H^+\otimes H^+\), then by the counit axiom and (a), \(h=(\mathinner {\mathrm{id}}_H\otimes \varepsilon )\Delta (h)=0\). Hence \(\operatorname {im}\Delta \cap (H^+\otimes H^+)=\{ 0\} \). </p>
+<p>“\(\Rightarrow \)”: Assume \(T\cap (H^+\otimes H^+)=\{ 0\} \) and let \(t\in T\). We show \(t\in \operatorname {im}\Delta \). Put \(h:=(\mathinner {\mathrm{id}}_H\otimes \varepsilon )(t)\) and \(w:=t-\Delta (h)\). Since \(T\) is a subspace and \(\Delta (h)\in \operatorname {im}\Delta \subseteq T\), we have \(w\in T\). By the counit axiom, \((\mathinner {\mathrm{id}}_H\otimes \varepsilon )(w)=h-h=0\), so \(w\in H\otimes H^+\) by (a). Applying the flip, \(\tau _{H,H}(w)\in T\) by flip-invariance, and \(\tau _{H,H}(w)\in H^+\otimes H\). </p>
+<p>Now consider the product \(w\, \tau _{H,H}(w)\) in \(H\otimes H\): </p>
+<ul class="itemize">
+  <li><p>it lies in \(T\), because \(T\) is closed under multiplication; </p>
+</li>
+  <li><p>it lies in \(H^+\otimes H^+\), because a product of an element of \(H\otimes H^+\) and an element of \(H^+\otimes H\) has both tensor factors in the two-sided ideal \(H^+\). </p>
+</li>
+</ul>
+<p> Hence \(w\, \tau _{H,H}(w)\in T\cap (H^+\otimes H^+)=\{ 0\} \). By (b), \(w=0\) or \(\tau _{H,H}(w)=0\), and since \(\tau _{H,H}\) is bijective, \(w=0\) in either case. Thus \(t=\Delta (h)\in \operatorname {im}\Delta \), so \(T\subseteq \operatorname {im}\Delta \). The reverse inclusion holds by assumption. </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="prop:commutator-forces-abelian">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">6.3</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect-obstruction.html#prop:commutator-forces-abelian">#</a>
+    
+    <a class="icon proof" href="sect-obstruction.html#a0000000160"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p> Let \(\mathbf H=(H,T)\) be an associative algebra object in \(\operatorname{Loc}({}_{\Bbbk }\operatorname{{{\bf \operatorname {\mathbf{Vect}}}}})\) with \(\operatorname {im}\Delta \subseteq T\), and let \(\beta :=m-m\circ \tau _{H,H}\), so that \(\beta (a\otimes b)=[a,b]\). </p>
+<ol class="enumerate">
+  <li id="a0000000161"><p>If \(\beta \) is a locality morphism, then \([\hspace{1pt} x,y \hspace{1pt} ]\otimes [\hspace{1pt} x,y \hspace{1pt} ]\in T\cap (H^+\otimes H^+)\) for all \(x,y\in \mathfrak g\). </p>
+</li>
+  <li id="a0000000162"><p>If \(T\cap (H^+\otimes H^+)=\{ 0\} \), which by Lemma&#160;<a href="sect-obstruction.html#lem:minimal-locality">6.2</a> is equivalent to \(T=\operatorname {im}\Delta \), then \(\beta \) is a locality morphism if and only if \(\mathfrak g\) is abelian. </p>
+</li>
+
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000160">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Since \(\mathbf H\) is an object of \(\operatorname{Loc}({}_{\Bbbk }\operatorname{{{\bf \operatorname {\mathbf{Vect}}}}})\) and \(m\) is a locality morphism, \(T\) is a \(\tau _{H,H}\)-invariant subspace closed under the product of \(H\otimes H\). So Lemma&#160;<a href="sect-obstruction.html#lem:minimal-locality">6.2</a> applies, which justifies the equivalence stated in (2). </p>
+<p>(1) Let \(x,y\in \mathfrak g\) and \(z:=[\hspace{1pt} x,y \hspace{1pt} ]\). Since \(x\) and \(y\) are primitive and \(\Delta \) is an algebra morphism, </p>
+<div class="equation" id="x2y2bis">
+  <div class="equation_content">
+      \begin{equation} \label{x2y2bis} \Delta (x^2)=x^2\otimes 1+2\, x\otimes x+1\otimes x^2,\qquad \Delta (y^2)=y^2\otimes 1+2\, y\otimes y+1\otimes y^2 . \end{equation}
+  </div>
+  <span class="equation_label">6.1</span>
+</div>
+<p> Both elements lie in \(\operatorname {im}\Delta \subseteq T\), hence \(u:=\varsigma \bigl(\Delta (x^2)\otimes \Delta (y^2)\bigr)\in T_{H\otimes H}\). Using Sweedler notation <span class="cite">
+	[
+	<a href="sect0002.html#MR1321145" >14</a>
+	, 
+	Section 3
+	]
+</span>, we obtain </p>
+<div class="displaymath" id="a0000000163">
+    \[  (\beta \otimes \beta )(u) =\sum \, [x^2_{(1)},y^2_{(1)}]\otimes [x^2_{(2)},y^2_{(2)}] .  \]
+</div>
+<p> By <a href="sect-obstruction.html#x2y2bis" class="eqref">6.1</a>, this is a sum of nine terms \([a,b]\otimes [a',b']\), where \(a\otimes a'\) runs through the three summands of \(\Delta (x^2)\) and \(b\otimes b'\) through those of \(\Delta (y^2)\). Since \([c,1]=0=[1,c]\) for all \(c\in H\), a term vanishes as soon as one of \(a,a',b,b'\) equals \(1\). The only remaining term comes from \(a\otimes a'=2\, x\otimes x\) and \(b\otimes b'=2\, y\otimes y\), so </p>
+<div class="displaymath" id="a0000000164">
+    \[  (\beta \otimes \beta )(u)=4\, [x,y]\otimes [x,y]=4\, z\otimes z .  \]
+</div>
+<p> If \(\beta \) is a locality morphism, then \((\beta \otimes \beta )(T_{H\otimes H})\subseteq T\), so \(4\, z\otimes z\in T\). Since \(\operatorname {char}({\Bbbk })\neq 2\) and \(T\) is a subspace, \(z\otimes z\in T\). Moreover \(z\in \mathfrak g\subseteq H^+\), so \(z\otimes z\in H^+\otimes H^+\). </p>
+<p>(2) If \(\mathfrak g\) is abelian, then \(H\), being generated by \(\mathfrak g\), is commutative. Hence \(\beta =0\), and \((\beta \otimes \beta )(T_{H\otimes H})=\{ 0\} \subseteq T\). Conversely, assume that \(\beta \) is a locality morphism and that \(T\cap (H^+\otimes H^+)=\{ 0\} \). By (1), \(z\otimes z=0\) for \(z=[\hspace{1pt} x,y \hspace{1pt} ]\) with arbitrary \(x,y\in \mathfrak g\). Since the tensor product is taken over a field, \(z=0\). Hence \(\mathfrak g\) is abelian. </p>
+
+  </div>
+</div>
+<div class="remark_thmwrapper theorem-style-definition" id="a0000000165">
+  <div class="remark_thmheading">
+    <span class="remark_thmcaption">
+    Remark
+    </span>
+    <span class="remark_thmlabel">6.4</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect-obstruction.html#a0000000165">#</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="remark_thmcontent">
+  <p>The assumption \(T\cap (H^+\otimes H^+)=\{ 0\} \) in (2) cannot be dropped. Let \(T_\varepsilon :=\ker (\mathinner {\mathrm{id}}_H\otimes \varepsilon -\varepsilon \otimes \mathinner {\mathrm{id}}_H)\). It contains \(\operatorname {im}\Delta \) by the counit axiom and \(1\otimes 1=\Delta (1)\). It is \(\tau _{H,H}\)-invariant, since the flip interchanges the two maps \(\mathinner {\mathrm{id}}_H\otimes \varepsilon \) and \(\varepsilon \otimes \mathinner {\mathrm{id}}_H\). It is closed under the product of \(H\otimes H\), since both maps are algebra morphisms \(H\otimes H\to H\). Thus \((H,T_\varepsilon )\) is an associative algebra object in \(\operatorname{Loc}({}_{\Bbbk }\operatorname{{{\bf \operatorname {\mathbf{Vect}}}}})\). Moreover \(\varepsilon \circ \beta =0\), so \((\beta \otimes \beta )(T_{H\otimes H})\subseteq H^+\otimes H^+\subseteq T_\varepsilon \). Hence \(\beta \) is a locality morphism for every \(\mathfrak g\). By part (1), for non-abelian \(\mathfrak g\) any such \(T\) must meet \(H^+\otimes H^+\) nontrivially; \(T_\varepsilon \) shows that this indeed happens. </p>
+
+  </div>
+</div>
+<div class="corollary_thmwrapper theorem-style-plain" id="thm:commutator-does-not-lift">
+  <div class="corollary_thmheading">
+    <span class="corollary_thmcaption">
+    Corollary
+    </span>
+    <span class="corollary_thmlabel">6.5</span>
+    <span class="corollary_thmtitle">The commutator need not be a locality morphism</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect-obstruction.html#thm:commutator-does-not-lift">#</a>
+    
+    <a class="icon proof" href="sect-obstruction.html#a0000000166"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="corollary_thmcontent">
+  <p>  The ordinary commutator construction \((A,m)\mapsto \bigl(A,m-m\circ \tau _{A,A}\bigr)\) does not, in general, define a functor from associative algebra objects in \(\operatorname{Loc}({}_{\Bbbk }\operatorname{{{\bf \operatorname {\mathbf{Vect}}}}})\) to locality Lie algebras. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000166">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Let \(\mathfrak g\) be non-abelian, for instance the \(2\)-dimensional Lie algebra with basis \(x,y\) and bracket \([\hspace{1pt} x,y \hspace{1pt} ]=y\), and put \(T:=\operatorname {im}\Delta \). Then \(\mathbf H=(H,T)\) is an associative algebra object in \(\operatorname{Loc}({}_{\Bbbk }\operatorname{{{\bf \operatorname {\mathbf{Vect}}}}})\): </p>
+<ul class="itemize">
+  <li><p>\(T\) is a subspace, since \(\Delta \) is linear; </p>
+</li>
+  <li><p>\(T\) is \(\tau _{H,H}\)-invariant, since \(H\) is cocommutative; </p>
+</li>
+  <li><p>\(T\) is closed under the product of \(H\otimes H\), since \(\Delta (a)\Delta (b)=\Delta (ab)\), so \(m\) is a locality morphism; </p>
+</li>
+  <li><p>\(\eta \) is a locality morphism, since \(\eta (1)\otimes \eta (1)=1\otimes 1=\Delta (1)\). </p>
+</li>
+</ul>
+<p> By <a href="sect-obstruction.html#prop:commutator-forces-abelian">Proposition 6.3</a> (2), applied with \(T=\operatorname {im}\Delta \), the commutator \(\beta \) is not a locality morphism. So it does not define a locality Lie algebra structure on \(\mathbf H\). </p>
+
+  </div>
+</div>
+
+</div> <!--main-text -->
+</div> <!-- content-wrapper -->
+</div> <!-- content -->
+</div> <!-- wrapper -->
+
+<nav class="prev_up_next">
+  <svg  id="showmore-minus" class="icon icon-eye-minus showmore"><use xlink:href="symbol-defs.svg#icon-eye-minus"></use></svg>
+
+  <svg  id="showmore-plus" class="icon icon-eye-plus showmore"><use xlink:href="symbol-defs.svg#icon-eye-plus"></use></svg>
+
+  <a href="sect-summability.html" title="Summability of locality morphisms"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
+</a>
+  <a href="index.html" title="Categorical Localities"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
+</a>
+  <a href="sect0002.html" title="Bibliography"><svg  class="icon icon-arrow-right "><use xlink:href="symbol-defs.svg#icon-arrow-right"></use></svg>
+</a>
+</nav>
+
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<script type="text/javascript" src="js/plastex.js"></script>
+<script type="text/javascript" src="js/svgxuse.js"></script>
+<script type="text/javascript" src="js/js.cookie.min.js"></script>
+<script type="text/javascript" src="js/showmore.js"></script>
+</body>
+</html>

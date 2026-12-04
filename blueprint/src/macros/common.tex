@@ -1,0 +1,100 @@
+% In this file you should put all LaTeX macros and settings to be used both by
+% the pdf version and the web version.
+% This should be most of your macros.
+
+% The theorem-like environments defined below are those that appear by default
+% in the dependency graph. See the README of leanblueprint if you need help to
+% customize this. 
+% The configuration below use the theorem counter for all those environments
+% (this is what the [theorem] arguments mean) and never resets it.
+% If you want for instance to number them within chapters then you can add
+% [chapter] at the end of the next line.
+\def\cl#1{{\langle #1 \rangle}}
+\def\qed{\hfill \mbox{$\square$}}
+\def\place{{-}} 
+\DeclareMathOperator{\Aus}{{{\bf \operatorname{\mathbf{Aus}}}}}
+\DeclareMathOperator{\Bas}{{{\bf \operatorname{\mathbf{Bas}}}}}
+\DeclareMathOperator{\Set}{{{\bf \operatorname{\mathbf{Set}}}}}
+\DeclareMathOperator{\Cat}{{{\bf \operatorname{\mathbf{Cat}}}}}
+\DeclareMathOperator{\Vect}{{{\bf \operatorname{\mathbf{Vect}}}}}
+\DeclareMathOperator{\lcs}{{{\bf \operatorname{\mathbf{LCS}}}}}
+\DeclareMathOperator{\Nuc}{{{\bf \operatorname{\mathbf{N}}}}}
+\DeclareMathOperator{\Silva}{{{\bf \operatorname{\mathbf{LS}}}}}
+\DeclareMathOperator{\Fin}{{\operatorname{\mathbf{FinSet}}}}
+\DeclareMathOperator{\Fine}{{\operatorname{\mathbf{FinSet}}^{\operatorname{\mathbf{eq}}}}}
+\def\CatA{{\mathscr{A}}}
+\def\CatB{{\mathscr{B}}}
+\def\CatC{{\mathscr{C}}}
+\def\CatD{{\mathscr{D}}}
+\def\CatAA{{\mathcal{A}}}
+\def\CatCC{{\mathcal{C}}}
+\def\CatM{{\mathscr{M}}}
+\def\CatMM{{\mathcal{M}}}
+\def\CatF{{\mathscr{F}}}
+%\def\CatF{{\Fin}}
+\def\Alg{{\operatorname{\mathbf{Alg}}}}
+\def\coAlg{{\operatorname{\mathbf{coAlg}}}}
+\def\Mod{{\operatorname{\mathbf{Mod}}}}
+\def\coMod{{\operatorname{\mathbf{coMod}}}}
+\def\Fun{{\operatorname{\mathbf{Fun}}}}
+\def\Nat{{\operatorname{\mathbf{Trans_{st}}}}}
+\def\Funi{{\operatorname{\mathbf{Funi}}}}
+\def\Modt{{\operatorname{\mathbf{Modt}}}}
+\def\Mods{{\operatorname{\mathbf{Mods}}}}
+\def\coMod{{\operatorname{\mathbf{coMod}}}}
+\def\ExMod{{\operatorname{\mathbf{ExMod}}}}
+\def\ExModt{{\operatorname{\mathbf{ExModt}}}}
+
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Loc}{Loc}
+\newcommand{\id}{\mathinner{\mathrm{id}}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand\ttt{{\mathfrak{t}}}
+\newcommand\ZZ{{\mathbb{Z}}}
+\newcommand\NN{{\mathbb{N}}}
+\newcommand\RR{{\mathbb{R}}}
+\newcommand\CC{{\mathbb{C}}}
+\newcommand\SSSS{{\mathbb{S}}}
+\newcommand\YY{{\operatorname{Y}}}
+\newcommand\C{{\operatorname{C}}}
+\newcommand\HH{{\operatorname{H}}}
+\newcommand\CH{{\operatorname{CH}}}
+\newcommand{\kk}{{\Bbbk}} 
+
+\newlength{\dhatheight}
+\newcommand{\hathat}[1]{%
+     \settoheight{\dhatheight}{\ensuremath{\hat{#1}}}%
+     \addtolength{\dhatheight}{-0.35ex}%
+     \hat{\vphantom{\rule{1pt}{\dhatheight}}%
+     \smash{\hat{#1}}}}
+
+
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\LB}[1][\cdot \hspace{1pt} , \cdot]{[\hspace{1pt} #1 \hspace{1pt} ]}
+\numberwithin{equation}{section}
+
+\newtheoremstyle{plain}{1ex}{1ex}{\itshape}{0pt}{\bfseries}{.}{.5em}{}
+\newtheoremstyle{definition}{1ex}{1ex}{\normalfont}{0pt}{\bfseries}{.}{.5em}{}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\newtheorem{headlinetheorem}{Theorem}
+\renewcommand{\theheadlinetheorem}{\Alph{headlinetheorem}}
+\newtheorem{liftedadjunctiontheorem}{Theorem}
+\renewcommand{\theliftedadjunctiontheorem}{B'}
+\newtheorem*{restatedtheoremb}{Theorem B}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{counterexample}[theorem]{Counterexample}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{fact}[theorem]{Fact}
+\newtheorem{claim}[theorem]{Claim}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  MathJax = { 
+    tex: {
+		    inlineMath: [['$','$'], ['\\(','\\)']]
+	} }
+</script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js">
+</script>
+<meta name="generator" content="plasTeX" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Categorical Localities: Summability of locality morphisms</title>
+<link rel="next" href="sect-obstruction.html" title="An obstruction to antisymmetrisation" />
+<link rel="prev" href="sect-locvect_comparisom.html" title="Two categories of locality vector spaces" />
+<link rel="up" href="index.html" title="Categorical Localities" />
+<link rel="stylesheet" href="styles/theme-white.css" />
+<link rel="stylesheet" href="styles/amsthm.css" />
+<link rel="stylesheet" href="styles/showmore.css" />
+<link rel="stylesheet" href="styles/blueprint.css" />
+<link rel="stylesheet" href="styles/extra_styles.css" />
+</head>
+
+<body>
+<header>
+<svg  id="toc-toggle" class="icon icon-list-numbered "><use xlink:href="symbol-defs.svg#icon-list-numbered"></use></svg>
+<h1 id="doc_title"><a href="index.html">Categorical Localities</a></h1>
+</header>
+
+<div class="wrapper">
+<nav class="toc">
+<ul class="sub-toc-0">
+<li class="">
+  <a href="sect0001.html"><span class="toc_ref">1</span> <span class="toc_entry">Introduction</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0001.html#a0000000009"><span class="toc_ref"></span> <span class="toc_entry">Acknowledgements:</span></a>
+ </li>
+<li class="">
+  <a href="sect0001.html#a0000000010"><span class="toc_ref"></span> <span class="toc_entry">Tool and computational resource disclosure:</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="section-preliminaries.html"><span class="toc_ref">2</span> <span class="toc_entry">Preliminaries</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="section-preliminaries.html#a0000000011"><span class="toc_ref">2.1</span> <span class="toc_entry">Notation</span></a>
+ </li>
+<li class="">
+  <a href="section-preliminaries.html#subsection:recall"><span class="toc_ref">2.2</span> <span class="toc_entry">Monoidal categories</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-2">
+     <li class="">
+  <a href="section-preliminaries.html#a0000000012"><span class="toc_ref"></span> <span class="toc_entry">Basic category theory</span></a>
+ </li>
+<li class="">
+  <a href="section-preliminaries.html#a0000000013"><span class="toc_ref"></span> <span class="toc_entry">Intersections and unions of subobjects.</span></a>
+ </li>
+<li class="">
+  <a href="section-preliminaries.html#a0000000014"><span class="toc_ref"></span> <span class="toc_entry">Monoidal categories</span></a>
+ </li>
+<li class="">
+  <a href="section-preliminaries.html#a0000000015"><span class="toc_ref"></span> <span class="toc_entry">Symmetric monoidal category</span></a>
+ </li>
+<li class="">
+  <a href="section-preliminaries.html#a0000000016"><span class="toc_ref"></span> <span class="toc_entry">Monoidal functors</span></a>
+ </li>
+
+  </ul>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect-cat-locality.html"><span class="toc_ref">3</span> <span class="toc_entry">Categorical locality</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect-cat-locality.html#sect:symm_mon"><span class="toc_ref">3.1</span> <span class="toc_entry">Symmetric monoidal structure on the category of categorical localities</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-2">
+     <li class="">
+  <a href="sect-cat-locality.html#a0000000017"><span class="toc_ref"></span> <span class="toc_entry">Step 1: The tensor product of two categorical localities is a categorical locality.</span></a>
+ </li>
+<li class="">
+  <a href="sect-cat-locality.html#a0000000018"><span class="toc_ref"></span> <span class="toc_entry">Step 2: The tensor product is well defined on morphisms.</span></a>
+ </li>
+<li class="">
+  <a href="sect-cat-locality.html#a0000000019"><span class="toc_ref"></span> <span class="toc_entry">Step 3: The tensor unit is a categorical locality.</span></a>
+ </li>
+<li class="">
+  <a href="sect-cat-locality.html#a0000000020"><span class="toc_ref"></span> <span class="toc_entry">Step 4: The associator, unit constraints and symmetry are locality morphisms.</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect-cat-locality.html#Sec:gpull-back_v2CAT"><span class="toc_ref">3.2</span> <span class="toc_entry">Localities, slice categories and the Grothendieck construction</span></a>
+ </li>
+<li class="">
+  <a href="sect-cat-locality.html#a0000000021"><span class="toc_ref">3.3</span> <span class="toc_entry">Examples of categorical localities</span></a>
+ </li>
+<li class="">
+  <a href="sect-cat-locality.html#a0000000022"><span class="toc_ref"></span> <span class="toc_entry">Basic examples</span></a>
+ </li>
+<li class="">
+  <a href="sect-cat-locality.html#sect:mero"><span class="toc_ref">3.4</span> <span class="toc_entry">Pull-back locality on the germs of meromorphic functions with linear poles</span></a>
+ </li>
+<li class="">
+  <a href="sect-cat-locality.html#sect:nice_prop"><span class="toc_ref">3.5</span> <span class="toc_entry">Induced functors between categories of categorical localities</span></a>
+ </li>
+<li class="">
+  <a href="sect-cat-locality.html#sect:rel_polar"><span class="toc_ref">3.6</span> <span class="toc_entry">Polar objects</span></a>
+ </li>
+<li class="">
+  <a href="sect-cat-locality.html#sect:rel_cat_loc"><span class="toc_ref">3.7</span> <span class="toc_entry">Relative categorical localities</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect-locvect_comparisom.html"><span class="toc_ref">4</span> <span class="toc_entry">Two categories of locality vector spaces</span></a>
+ </li>
+<li class=" active current">
+  <a href="sect-summability.html"><span class="toc_ref">5</span> <span class="toc_entry">Summability of locality morphisms</span></a>
+  <span class="expand-toc">▼</span>
+  <ul class="sub-toc-1 active">
+     <li class="">
+  <a href="sect-summability.html#a0000000023"><span class="toc_ref">5.1</span> <span class="toc_entry">Locality-enriched categories</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect-obstruction.html"><span class="toc_ref">6</span> <span class="toc_entry">An obstruction to antisymmetrisation</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html"><span class="toc_ref">7</span> <span class="toc_entry">Bibliography</span></a>
+ </li>
+<li ><a href="dep_graph_document.html">Dependency graph</a></li>
+</ul>
+</nav>
+
+<div class="content">
+<div class="content-wrapper">
+
+
+<div class="main-text">
+<h1 id="sect:summability">5 Summability of locality morphisms</h1>
+<p>  In this section we investigate the consequences of constructing categorical localities for categories equipped with more structure. Namely, we are interested in the case where linear and algebraic structures such as (Lie) algebras can be defined for the underlying categories. In this section we shall always make the following assumptions on \({\mathscr {C}}\): </p>
+<div class="definition_thmwrapper theorem-style-definition" id="defn:linear_smc">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">5.1</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect-summability.html#defn:linear_smc">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/CategoryTheory.MonoidalLinear" class="lean_decl">CategoryTheory.MonoidalLinear</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>  A <b class="bfseries"><span style="color:#4C4CB2">\({\Bbbk }\)-linear symmetric monoidal category</span></b> is a symmetric monoidal category \({\mathscr {C}}\) whose hom-sets are \({\Bbbk }\)-vector spaces such that composition and the tensor product of morphisms \(\operatorname{Hom}_{\mathscr {C}}(X,Y)\times \operatorname{Hom}_{\mathscr {C}}(X',Y')\to \operatorname{Hom}_{\mathscr {C}}(X\otimes _{\mathscr {C}}X',Y\otimes _{\mathscr {C}}Y')\) are \({\Bbbk }\)-bilinear, i.e. \({\mathscr {C}}\) is a symmetric monoidal \({}_{\Bbbk }\operatorname{{{\bf \operatorname {\mathbf{Vect}}}}}\)-enriched category in the sense of <span class="cite">
+	[
+	<a href="sect0002.html#Kelly82" >15</a>
+	]
+</span>. </p>
+
+  </div>
+</div>
+<div class="remark_thmwrapper theorem-style-definition" id="a0000000122">
+  <div class="remark_thmheading">
+    <span class="remark_thmcaption">
+    Remark
+    </span>
+    <span class="remark_thmlabel">5.2</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect-summability.html#a0000000122">#</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="remark_thmcontent">
+  <p>Bilinearity of \(\otimes _{\mathscr {C}}\) on morphisms is not automatic: \(({}_{\Bbbk }\operatorname{{{\bf \operatorname {\mathbf{Vect}}}}},\oplus ,0)\) is symmetric monoidal with linear hom-spaces, but \(\oplus \) is not bilinear on morphisms. Every symmetric tensor category in the sense of <span class="cite">
+	[
+	<a href="sect0002.html#EaGaNaO15" >6</a>
+	, 
+	Section 4.1
+	]
+</span> is \({\Bbbk }\)-linear symmetric monoidal, but not conversely: \({}_{\Bbbk }\operatorname{{{\bf \operatorname {\mathbf{Vect}}}}}\) (including infinite-dimensional spaces), our main example, is neither locally finite nor rigid, i.e. not a tensor category in the sense of loc.cit. </p>
+
+  </div>
+</div>
+<p> A morphism \((X, T_X)\to (Y,T_Y)\) in \(\operatorname{Loc}({\mathscr {C}})\) is a morphism \(f \in \operatorname{Hom}_{{\mathscr {C}}}( X, Y)\) such that \(f\otimes _{{\mathscr {C}}}f\) restricts to the localities \(T_X,T_Y\). The condition on locality morphisms is not linear and in particular does not generate a linear structure on the hom-sets of the locality category as the next example shows. </p>
+<div class="example_thmwrapper theorem-style-definition" id="ex:loc_not_linear">
+  <div class="example_thmheading">
+    <span class="example_thmcaption">
+    Example
+    </span>
+    <span class="example_thmlabel">5.3</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect-summability.html#ex:loc_not_linear">#</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="example_thmcontent">
+  <p> Consider the locality discussed in <a href="sect-locvect_comparisom.html#findim_HS">Example 4.9</a> for a finite dimensional Hilbert space, now specialised to \((V=\mathbb {R}^2,\gamma )\) with orthonormal base \(e_1,e_2\). We have </p>
+<div class="displaymath" id="a0000000123">
+    \[ T_V=\mathrm{ker}(\overline{\gamma })=\text{span }\{ e_1\otimes e_2,e_2\otimes e_1, e_1\otimes e_1 -e_2 \otimes e_2\}  \]
+</div>
+<p> We consider \(f=\mathinner {\mathrm{id}}_{\mathbb {R}^2}\) and let \(g\colon \mathbb {R}^2\to \mathbb {R}^2\) be the reflection \(g(e_1)=e_2,g(e_2)=e_1\). Both maps are isometries and as \(T_V\) is symmetric they restrict to the locality and thus are locality morphisms. We now compute </p>
+<div class="displaymath" id="a0000000124">
+    \begin{align*}  (f+g)\otimes (f+g)(e_1\otimes e_2)=e_1\otimes e_2 + e_2\otimes e_2 + e_1\otimes e_1 + e_2\otimes e_1 =(e_1+e_2)\otimes (e_1+e_2) \end{align*}
+</div>
+<p> but the inner product yields \(\overline{\gamma }((e_1+e_2)\otimes (e_1+e_2))=\gamma (e_1+e_2,e_1+e_2)=2\neq 0\), i.e. \((e_1+e_2)\otimes (e_1+e_2)\not\in T_V\). Hence, \(f+g\) is not a locality morphism as the contribution of the cross terms \(f \otimes g\) are not controlled by orthogonality. </p>
+
+  </div>
+</div>
+<p> Thus, the locality category of a linear and symmetric monoidal category \({\mathscr {C}}\) is not expected to be a linear category. In general there is no canonical way to "linearise" a locality category. In particular, this means that the category \(\operatorname{Loc}({\mathscr {C}})\) is <b class="bfseries">NOT</b> canonically enriched in \(\operatorname{Loc}(\operatorname{{{\bf \operatorname {\mathbf{Vect}}}}})\). </p>
+<div class="definition_thmwrapper theorem-style-definition" id="defn:summability">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">5.4</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect-summability.html#defn:summability">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="section-preliminaries.html#def:restr">Definition 2.1</a></li>
+          
+          <li><a href="sect-cat-locality.html#def:loccat">Definition 3.2</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Loc.Hom.summable" class="lean_decl">Loc.Hom.summable</a></li>
+          
+          <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Loc.Hom.summable_braiding" class="lean_decl">Loc.Hom.summable_braiding</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   Let \({\mathscr {C}}\) be a \({\Bbbk }\)-linear symmetric monoidal category. We say that a pair of locality morphisms \(f,g\in \operatorname{Hom}_{\operatorname{Loc}({\mathscr {C}})}(\mathbf{X},\mathbf{Y})\) is <b class="bfseries"><span style="color:#4C4CB2">summable</span></b> if \(f\otimes _{\mathscr {C}}g\) restricts to \(T_X\) and \(T_Y\). In other words, this corresponds to the existence of a morphism \(\left.f\otimes _{\mathscr {C}}g\right|_{T_X}^{T_Y}\colon T_X\to T_Y\) such that the following diagram commutes: </p>
+<div class="equation" id="diag:sum">
+  <div class="equation_content">
+           <img src="images/img-0013.png" class="tikzcd-bitmap" alt="Commutative diagram">
+.   </div>
+  <span class="equation_label">5.1</span>
+</div>
+
+  </div>
+</div>
+<p> At first sight there is an asymmetry in this definition, since we only require that \(f\otimes _{\mathscr {C}}g\) restricts and not \(g\otimes _{\mathscr {C}}f\). The latter is however automatic, given that \(\tau _{X,X}\) always restrict to \(T_X\) and itself and \(g\otimes _{\mathscr {C}}f = \tau _{Y,Y}\circ (f\otimes _{\mathscr {C}}g)\circ \tau _{X,X}\). </p>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:sum">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">5.5</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect-summability.html#lem:sum">#</a>
+    
+    <a class="icon proof" href="sect-summability.html#a0000000125"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect-summability.html#defn:summability">Definition 5.4</a></li>
+          
+          <li><a href="sect-summability.html#defn:linear_smc">Definition 5.1</a></li>
+          
+          <li><a href="section-preliminaries.html#def:restr">Definition 2.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Loc.Hom.sum" class="lean_decl">Loc.Hom.sum</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>   Let \(({\mathscr {C}},+_{\mathscr {C}})\) be a \({\Bbbk }\)-linear monoidal category. If the morphisms \(f,g\in \operatorname{Hom}_{\operatorname{Loc}({\mathscr {C}})}(\mathbf{X},\mathbf{Y})\) are summable then \(f+g\) lies in \(\operatorname{Hom}_{\operatorname{Loc}({\mathscr {C}})}(\mathbf{X},\mathbf{Y})\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000125">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Assuming that \(f,g\in \operatorname{Hom}_{\operatorname{Loc}({\mathscr {C}})}(\mathbf{X},\mathbf{Y})\) are summable, then the morphisms \(f\otimes _{\mathscr {C}}f,g\otimes _{\mathscr {C}}g,f\otimes _{\mathscr {C}}g\) and \(g\otimes _{\mathscr {C}}f\) restrict to \(T_X\) and \(T_Y\). Thus, by bilinearity of composition with respect to \(+_{\mathscr {C}}\) the tensor square of the sum \(f+_{\mathscr {C}}g\) restricts to \(T_X\) and \(T_Y\) via </p>
+<div class="displaymath" id="a0000000126">
+    \[  \left.f\otimes _{\mathscr {C}}f\right|_{T_X}^{T_Y}+_{\mathscr {C}}\left.g\otimes _{\mathscr {C}}g\right|_{T_X}^{T_Y}+_{\mathscr {C}}\left.f\otimes _{\mathscr {C}}g\right|_{T_X}^{T_Y}+_{\mathscr {C}}\left.g\otimes _{\mathscr {C}}f\right|_{T_X}^{T_Y}.\qquad \square  \]
+</div>
+
+  </div>
+</div>
+<p> As we saw in <a href="sect-summability.html#ex:loc_not_linear">Example 5.3</a>, the morphisms in the pair \((\mathinner {\mathrm{id}}_{\mathbb {R}^2}, g)\) in the example are not summable (where \(\mathbb {R}^2\) is endowed with the locality induced by the orthogonality relation) and consequently their sum is not in \(\operatorname{Loc}(\operatorname{{{\bf \operatorname {\mathbf{Vect}}}}})\). </p>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:summability_more">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">5.6</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect-summability.html#lem:summability_more">#</a>
+    
+    <a class="icon proof" href="sect-summability.html#a0000000127"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect-summability.html#lem:sum">Lemma 5.5</a></li>
+          
+          <li><a href="sect-summability.html#defn:summability">Definition 5.4</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Loc.Hom.sum_summable" class="lean_decl">Loc.Hom.sum_summable</a></li>
+          
+          <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Loc.Hom.sum_summable'" class="lean_decl">Loc.Hom.sum_summable'</a></li>
+          
+          <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Loc.Hom.sum_assoc" class="lean_decl">Loc.Hom.sum_assoc</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>   Let \({\mathscr {C}}\) be a \({\Bbbk }\)-linear symmetric monoidal category and \(f,g,h \in \operatorname{Hom}_{\operatorname{Loc}({\mathscr {C}}}(\mathbf{X},\mathbf{Y})\). If the pairs \((f,g), (g,h), (f,h)\) are summable then \((f+_{\mathscr {C}}g, h)\) and \((f,g+_{\mathscr {C}}h)\) are summable. Moreover, in this case \((f+_{\mathscr {C}}g)+_{\mathscr {C}}h=f+_{\mathscr {C}}(g+_{\mathscr {C}}h)\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000127">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Note first that associativity of the addition follows directly from associativity of the addition in the linear category \({\mathscr {C}}\) as long as the sums make sense as locality morphisms. Hence, it suffices to check that under the hypotheses, \(f+_{\mathscr {C}}g\) and \(h\) are summable. Note that by bilinearity </p>
+<div class="displaymath" id="a0000000128">
+    \[  ((f+_{\mathscr {C}}g)\otimes _{\mathscr {C}}h)\circ i_X = (f\otimes _{\mathscr {C}}h)\circ i_X +_{\mathscr {C}}(g\otimes _{\mathscr {C}}h)\circ i_X  \]
+</div>
+<p> hence \(f+_{\mathscr {C}}g\) and \(h\) are summable. </p>
+
+  </div>
+</div>
+<div class="remark_thmwrapper theorem-style-definition" id="a0000000129">
+  <div class="remark_thmheading">
+    <span class="remark_thmcaption">
+    Remark
+    </span>
+    <span class="remark_thmlabel">5.7</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect-summability.html#a0000000129">#</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="remark_thmcontent">
+  <p>Note that in general, if \(f_1,\dotsc ,f_n\) are locality morphisms, requiring that all \(\tfrac {n(n-1)}{2}\) pairs \((f_i,f_j)\) for \(1\le i{\lt}j\le n\) are summable implies that the sum \(\sum _{i=1}^nf_i\) is a locality morphism. This therefore is a meaningful restriction as it gives a sufficient summability condition and none of them is automatic in general. Depending on the morphisms involved, due to cancellation of cross terms, the condition might not be necessary. </p>
+
+  </div>
+</div>
+<p>The following definition and proposition emanates from discussions between the second author and Ko Sanders whom we would like to thank. </p>
+<div class="proposition_thmwrapper theorem-style-plain" id="prop:strong-locality">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">5.8</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect-summability.html#prop:strong-locality">#</a>
+    
+    <a class="icon proof" href="sect-summability.html#a0000000130"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect-summability.html#defn:summability">Definition 5.4</a></li>
+          
+          <li><a href="sect-summability.html#lem:sum">Lemma 5.5</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Loc.Hom.Strong" class="lean_decl">Loc.Hom.Strong</a></li>
+          
+          <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Loc.Hom.Strong.instModuleElem" class="lean_decl">Loc.Hom.Strong.instModuleElem</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>   Let \(({\mathscr {C}},+_{\mathscr {C}})\) be a \({\Bbbk }\)-linear category. The set </p>
+<div class="displaymath" id="a0000000131">
+    \[ \mathrm{End}_{s\operatorname{Loc}({\mathscr {C}})}(\mathbf{X}):=\{ f\in \operatorname{Hom}_{\operatorname{Loc}({\mathscr {C}})}(\mathbf{X},\mathbf{X}) \colon (f, \mathrm{id}_X) \text{is summable}\} , \]
+</div>
+<p> of locality endomorphisms of \(\mathbf{X}\) which are summable with the identity morphism forms a vector space. We call these morphisms <span style="color:#4C4CB2"><b class="bf">strong locality morphisms</b></span> of \(\mathbf{X}\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000130">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Let \(f,g\in \operatorname {End}_{\mathrm{sLoc}({\mathscr {C}})}(\mathbf{X})\). By definition, \(f\otimes \mathinner {\mathrm{id}}_X\) and \(g\otimes \mathinner {\mathrm{id}}_X\) restrict to \(T_X\). Since the locality \(T_X\) is symmetric, also \(\mathinner {\mathrm{id}}_X\otimes f\) and \(\mathinner {\mathrm{id}}_X\otimes g\) restrict to \(T_X\). Now \(f\otimes g = (f\otimes \mathinner {\mathrm{id}}_X) \circ (\mathinner {\mathrm{id}}_X\otimes g)\). Hence \(f\otimes g\) restricts to \(T_X\), so the pair \((f,g)\) is summable. By <a href="sect-summability.html#lem:sum">Lemma 5.5</a>, every linear combination \(\lambda f+\mu g\) is therefore a locality morphism. Furthermore, </p>
+<div class="displaymath" id="a0000000132">
+    \[  (\lambda f+\mu g)\otimes \mathinner {\mathrm{id}}_X = \lambda (f\otimes \mathinner {\mathrm{id}}_X) + \mu (g\otimes \mathinner {\mathrm{id}}_X)  \]
+</div>
+<p> restricts to \(T_X\), since both summands do. Thus \(\lambda f+\mu g\) belongs to \(\operatorname {End}_{\mathrm{sLoc}({\mathscr {C}})}(\mathbf{X})\). The zero endomorphism is clearly summable with \(\mathinner {\mathrm{id}}_X\). Hence \(\operatorname {End}_{\mathrm{sLoc}({\mathscr {C}})}(\mathbf{X})\) is a vector space. </p>
+
+  </div>
+</div>
+<p>The following result shows that strong locality severely restricts the type of morphisms under consideration. </p>
+<div class="proposition_thmwrapper theorem-style-plain" id="prop:strong-locality-hilbert">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">5.9</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect-summability.html#prop:strong-locality-hilbert">#</a>
+    
+    <a class="icon proof" href="sect-summability.html#a0000000133"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p> Let \(V\) be a finite-dimensional real Hilbert space with categorical locality \(T_V=\ker (\bar\gamma )\), cf. <a href="sect-locvect_comparisom.html#findim_HS">Example 4.9</a>. Then </p>
+<div class="displaymath" id="a0000000134">
+    \[  \operatorname {End}_{s\operatorname{Loc}(_\mathbb {R}\operatorname{{{\bf \operatorname {\mathbf{Vect}}}}})}(V,T_V) = \mathbb R\, \mathinner {\mathrm{id}}_V.  \]
+</div>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000133">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Recall from <a href="sect-locvect_comparisom.html#findim_HS">Example 4.9</a> that the categorical locality is a Bass class object given by </p>
+<div class="displaymath" id="a0000000135">
+    \[  T_V=\ker (\bar\gamma ) \subseteq V\otimes V, \text{ where } \bar\gamma (v\otimes w)=\gamma (v,w).  \]
+</div>
+<p> The corresponding set-based locality under the adjunction \(L_\beta \dashv R_\beta \) is in the Auslander class and given by the orthogonality relation. Consider now a strong locality morphism \(f\). Then \((f\otimes \mathinner {\mathrm{id}}_V)(T_V)\subseteq T_V\). Hence </p>
+<div class="displaymath" id="a0000000136">
+    \[  \gamma (v,w)=0 \Rightarrow \gamma (f(v),w)=0. \Rightarrow v^\perp \subseteq f(v)^\perp  \]
+</div>
+<p> Taking orthogonal complements yields \(f(v)\in (v^\perp )^\perp = \operatorname {span}(v)\). Thus every nonzero vector is an eigenvector of \(f\). Since \(f\) is linear, the corresponding eigenvalue is constant, and therefore \(f=\lambda \mathinner {\mathrm{id}}_V\) is a homothety for some scalar \(\lambda \). Conversely, every homothety clearly preserves \(\ker (\bar\gamma )\) and is strong. </p>
+
+  </div>
+</div>
+<h2 id="a0000000023">5.1 Locality-enriched categories</h2>
+<p>The failure of \(\operatorname{Loc}({\mathscr {C}})\) to inherit the linear enrichment of \({\mathscr {C}}\) suggests that the appropriate replacement is to extend the category \(\operatorname{Loc}({\mathscr {C}})\) to achieve an enrichment over a category of locality vector spaces. We now indicate such a framework following the notion of enriched categories (in the language of <span class="cite">
+	[
+	<a href="sect0002.html#Kelly82" >15</a>
+	]
+</span>, a \(\mathcal{V}\)-category for a suitable monoidal category \(\mathcal{V}\)). For our purposes we will work with \({\mathscr {C}}\), a \({\Bbbk }\)-linear symmetric monoidal caegory. </p>
+<div class="definition_thmwrapper theorem-style-definition" id="defn_homloc">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">5.10</span>
+    <span class="definition_thmtitle">hom-locality</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect-summability.html#defn_homloc">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect-cat-locality.html#def:loccat">Definition 3.2</a></li>
+          
+          <li><a href="sect-summability.html#defn:linear_smc">Definition 5.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Loc.Ψ" class="lean_decl">Loc.Ψ</a></li>
+          
+          <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Loc.ι" class="lean_decl">Loc.ι</a></li>
+          
+          <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Loc.homLocRel" class="lean_decl">Loc.homLocRel</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   Given objects \(X,Y\) of \( \text{Ob} {\mathscr {C}}\) and objects \(\mathbf{X}=(X,T_X),\mathbf{Y}=(Y,T_Y)\) of \(\operatorname{Loc}({\mathscr {C}})\). we define two linear maps </p>
+<div class="displaymath" id="a0000000137">
+    \[ \Psi _{X,Y} \colon \operatorname{Hom}_{\mathscr {C}}(X,Y)\otimes _{\Bbbk }\operatorname{Hom}_{\mathscr {C}}(X,Y) \to \operatorname{Hom}_{\mathscr {C}}(T_X,Y\otimes Y), \Psi _{X,Y} (f\otimes g) = (f\otimes g) \circ i_X, \]
+</div>
+<p> and the postcomposition with \(i_Y\) (which is linear as \({\mathscr {C}}\) is a \({\Bbbk }\)-linear symmetric monoidal category) </p>
+<div class="displaymath" id="a0000000138">
+    \[ (i_Y)_*\colon \operatorname{Hom}_{\mathscr {C}}(T_X,T_Y)\to \operatorname{Hom}_{\mathscr {C}}(T_X,Y\otimes Y). h \mapsto i_Y \circ h. \]
+</div>
+<p> Let us now define a linear subspace </p>
+<div class="displaymath" id="a0000000139">
+    \[  T_{X,Y}:=\Psi _{X,Y}^{-1}\bigl(\mathrm{im}(i_Y)_*\bigr)\subseteq \operatorname{Hom}_{\mathscr {C}}(X,Y)\otimes _{\Bbbk }\operatorname{Hom}_{\mathscr {C}}(X,Y)  \]
+</div>
+
+  </div>
+</div>
+<p>Note that every tensor and in particular every simple tensor in \(T_{X,Y}\) factors through a morphism in \(\operatorname{Hom}_{{\mathscr {C}}} (T_X,T_Y)\) by construction. </p>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:hom-locality">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">5.11</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect-summability.html#lem:hom-locality">#</a>
+    
+    <a class="icon proof" href="sect-summability.html#a0000000140"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect-summability.html#defn_homloc">Definition 5.10</a></li>
+          
+          <li><a href="sect-cat-locality.html#defn:cat_locality">Definition 3.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Loc.homLocality" class="lean_decl">Loc.homLocality</a></li>
+          
+          <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Loc.homLoc" class="lean_decl">Loc.homLoc</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>   For every \(\mathbf{X},\mathbf{Y}\in \operatorname{Loc}({\mathscr {C}})\) with underlying objects \(X,Y\in {\mathscr {C}}\), the pair \((\operatorname{Hom}_{\mathscr {C}}(X,Y), T_{X,Y})\) lies in \(\operatorname{Loc}(_{\Bbbk }\operatorname{{{\bf \operatorname {\mathbf{Vect}}}}})\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000140">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Since \(T_{X,Y}\) is defined as the inverse image of a linear subspace under a linear map, it is a \({\Bbbk }\)-linear subspace of the tensor square. It remains to prove invariance under the tensor flip \(\sigma _{X,Y}\). </p>
+<p>By definition of localities, the braidings restrict to isomorphisms \(\tau _{X} \colon T_X\to T_X, \tau _Y\colon T_Y\to T_Y\), satisfying \(i_Z\circ \tau _Z=\tau _{Z,Z}\circ i_Z,\  Z \in \{ X,Y\} \). Pick \(u \) in \(T_{X,Y}\). By definition, there exists a morphism \(h\colon T_X\to T_Y\) such that \(\Psi _{X,Y}(u)=i_Y\circ h\). Writing \(u=\sum _i f_i\otimes g_i\), we have \(\sigma (u)=\sum _i g_i\otimes f_i\). Using naturality of the braiding, we compute that: </p>
+<div class="displaymath" id="a0000000141">
+    \begin{align*}  \Psi _{X,Y}(\sigma (u)) & = \sum _i (g_i\otimes f_i)\circ i_X = \sum _i (g_i\otimes f_i)\circ \tau _{X,X} \circ i_X \circ \tau _X = \tau _{Y,Y}\circ \left(\sum _i (f_i\otimes g_i) \circ i_X \right) \circ \tau _X \\ & = \tau _{Y,Y} \circ \Psi _{X,Y}(u)\circ \tau _X = \tau _{Y,Y} \circ i_Y \circ h \circ \tau _X = i_Y \circ \tau _Y \circ h \circ \tau _X. \end{align*}
+</div>
+<p> Thus \(\Psi _{X,Y}(\sigma (u))\) factors through \(i_Y\). Hence \(\sigma (u)\) lies in \(T_{X,Y}\) and the object is stable under the flip. Since the flip is involutive, this gives the reverse inclusion, whence \(\sigma _(T_{X,Y})=T_{X,Y}\). This finishes the proof. </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:self-local">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">5.12</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect-summability.html#def:self-local">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect-cat-locality.html#def:loccat">Definition 3.2</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Loc.homLoc.selfLocal" class="lean_decl">Loc.homLoc.selfLocal</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   Let \((V,T_V)\) be an object of \(\operatorname{Loc}(_{\Bbbk }\operatorname{{{\bf \operatorname {\mathbf{Vect}}}}})\). An element \(v\in V\) is called <b class="bfseries"><span style="color:#4C4CB2">self-local</span></b> if \(v\otimes v\) lies in \( T_V\). </p>
+
+  </div>
+</div>
+<p> Notice that the self-local elements of the hom-locality \(( \operatorname{Hom}_{{\mathscr {C}}}(X,Y), T_{X,Y})\) are precisely the locality morphisms. Indeed, </p>
+<div class="displaymath" id="a0000000142">
+    \[  f\in \operatorname{Hom}_{\operatorname{Loc}({\mathscr {C}})}(X,Y) \iff f\otimes f\in T_{X,Y}.  \]
+</div>
+<p> Thus the hom-object of \(\operatorname{Loc}({\mathscr {C}})\) is recovered as the self-local elements of the locality vector space </p>
+<div class="displaymath" id="a0000000143">
+    \[  \underline{\operatorname{Hom}}(X,Y) := \bigl( \operatorname{Hom}_{{\mathscr {C}}}(X,Y), T_{X,Y} \bigr).  \]
+</div>
+<div class="remark_thmwrapper theorem-style-definition" id="a0000000144">
+  <div class="remark_thmheading">
+    <span class="remark_thmcaption">
+    Remark
+    </span>
+    <span class="remark_thmlabel">5.13</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect-summability.html#a0000000144">#</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="remark_thmcontent">
+  <p>Note that if \((f_1\otimes g),(f_2\otimes g)\in T_{X,Y}\), then for all scalars \(\lambda _1,\lambda _2 \in {\Bbbk }\) one has \((\lambda _1 f_1+\lambda _2 f_2)\otimes g\in T_{X,Y}\), and similarly in the second variable. This follows from bilinearity of the tensor product on hom-spaces and from the fact that the relevant restriction condition is expressed by factorisation through the subobject \(T_Y\hookrightarrow Y\otimes Y\). Consequently, we could pull back \(T_{X,Y}\) via the canonical mapping \(\beta _{X,Y} \colon \operatorname{Hom}_{{\mathscr {C}}} (X,Y) \times \operatorname{Hom}_{{\mathscr {C}}} (X,Y) \to \operatorname{Hom}_{{\mathscr {C}}} (X,Y) \otimes _{\Bbbk }\operatorname{Hom}_{{\mathscr {C}}} (X,Y)\) to obtain a relation on the cartesian product. This makes \(\underline{\operatorname{Hom}}(X,Y)\) into a locality vector space in the sense that polars of subsets are vector subspaces, cf. <span class="cite">
+	[
+	<a href="sect0002.html#CGPZ" >3</a>
+	]
+</span>. </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:locality-enriched-ambient">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">5.14</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect-summability.html#def:locality-enriched-ambient">#</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p> Let \({\mathscr {C}}\) be a \({\Bbbk }\)-linear symmetric monoidal category. A <b class="bfseries"><span style="color:#4C4CB2">locality-enriched ambient category</span></b> for \(\operatorname{Loc}({\mathscr {C}})\) consists of a \(\operatorname{Loc}(_{\Bbbk }\operatorname{{{\bf \operatorname {\mathbf{Vect}}}}})\)-enriched category \(\mathcal{E}\) (cf. <span class="cite">
+	[
+	<a href="sect0002.html#Kelly82" >15</a>
+	]
+</span>) whose objects coincide with those of \(\operatorname{Loc}({\mathscr {C}})\) and the morphisms in \(\operatorname{Loc}({\mathscr {C}})\) are the self-local elements in the enriched hom-objects of \(\mathcal{E}\). </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:ambient-locality">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">5.15</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect-summability.html#def:ambient-locality">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect-summability.html#lem:hom-locality">Lemma 5.11</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Loc.LocAmb" class="lean_decl">Loc.LocAmb</a></li>
+          
+          <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Loc.homLoc" class="lean_decl">Loc.homLoc</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   Let \({\mathscr {C}}\) be a \({\Bbbk }\)-linear symmetric monoidal category. We define the <b class="bfseries"><span style="color:#4C4CB2">ambient locality category</span></b> \(\operatorname{Loc}_{\mathrm{Amb}} ({\mathscr {C}})\) as the category whose objects are the objects in \(\operatorname{Loc}({\mathscr {C}})\). For the hom-objects we take </p>
+<div class="displaymath" id="a0000000145">
+    \[ \underline{\operatorname{Hom}}_{\mathrm{Amb}}(\mathbf{X},\mathbf{Y})= (\operatorname{Hom}_{\mathscr {C}}(X,Y),T_{X,Y}) \in \operatorname{Loc}(_{\Bbbk }\operatorname{{{\bf \operatorname {\mathbf{Vect}}}}}). \]
+</div>
+<p> Composition is given by the usual composition in \({\mathscr {C}}\). </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="prop:ambient_locality">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">5.16</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect-summability.html#prop:ambient_locality">#</a>
+    
+    <a class="icon proof" href="sect-summability.html#a0000000146"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect-summability.html#def:ambient-locality">Definition 5.15</a></li>
+          
+          <li><a href="sect-summability.html#def:self-local">Definition 5.12</a></li>
+          
+          <li><a href="sect-cat-locality.html#prop:tensor">Theorem 3.8</a></li>
+          
+          <li><a href="sect-summability.html#lem:hom-locality">Lemma 5.11</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Loc.LocAmb.instEnrichedCategoryModuleCat" class="lean_decl">Loc.LocAmb.instEnrichedCategoryModuleCat</a></li>
+          
+          <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Loc.selfLocal_iff_isHom" class="lean_decl">Loc.selfLocal_iff_isHom</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>   The category \(\operatorname{Loc}_{\mathrm{Amb}}({\mathscr {C}})\) is a locality-enriched ambient category for \(\operatorname{Loc}({\mathscr {C}})\). The set of self-local morphisms between two objects recovers the morphism set of the category \(\operatorname{Loc}({\mathscr {C}})\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000146">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> The identity morphism is self-local since \((\mathinner {\mathrm{id}}_X\otimes \mathinner {\mathrm{id}}_X)\circ i_X=i_X\) factors through \(i_X\). </p>
+<p>It remains to prove that composition is a morphism of hom-localities. Let </p>
+<div class="displaymath" id="a0000000147">
+    \[  u=\sum _i f_i\otimes f_i'\in T_{Y,Z}, \qquad v=\sum _j g_j\otimes g_j'\in T_{X,Y}.  \]
+</div>
+<p> By definition of the hom-localities, there are morphisms \(h_u\colon T_Y\to T_Z, h_v\colon T_X\to T_Y \) such that </p>
+<div class="displaymath" id="a0000000148">
+    \[  \sum _i(f_i\otimes f_i')\circ i_Y=i_Z\circ h_u \text{ and } \sum _j(g_j\otimes g_j')\circ i_X=i_Y\circ h_v.  \]
+</div>
+<p> The compatibility of composition with the hom-localities follows essentially from the interchange law in the monoidal category \({\mathscr {C}}\), see <span class="cite">
+	[
+	<a href="sect0002.html#MR1712872" >16</a>
+	, 
+	VII.1
+	]
+</span>, i.e. we obtain </p>
+<div class="displaymath" id="a0000000149">
+    \begin{align*}  \sum _{i,j} ((f_i\circ g_j)\otimes (f_i’\circ g_j’))\circ i_X & = \sum _i(f_i\otimes f_i’) \circ \left(\sum _j(g_j\otimes g_j’)\circ i_X\right) \\ & = \sum _i(f_i\otimes f_i’)\circ i_Y\circ h_v = i_Z\circ h_u\circ h_v. \end{align*}
+</div>
+<p> Hence the image factors through \(T_Z\), and therefore composition sends \(T_{Y,Z}\otimes T_{X,Y}\) into \(T_{X,Z}\). Thus composition is a locality morphism. </p>
+<p>The enriched unit at \(\mathbf{X}=(X,T_X,i_X)\) is \(\eta _{\mathbf{X}}\colon {\Bbbk }\rightarrow \operatorname{Hom}_{{\mathscr {C}}}(X,X), \lambda \mapsto \lambda \mathinner {\mathrm{id}}_X\). It is a locality morphism because \(\mathinner {\mathrm{id}}_X\otimes \mathinner {\mathrm{id}}_X\in T_{X,X}\). Now \(T_{X,X}\) is a vector subspace, whence \( \lambda (\mathinner {\mathrm{id}}_X \otimes \mathinner {\mathrm{id}}_X)\in T_{X,X}\) for every \(\lambda \) and thus \(\eta _X\) is a locality morphism. </p>
+<p>The enriched associativity and unit axioms follow from the corresponding axioms for ordinary composition in \({\mathscr {C}}\) and the faithfulness of the forgetful functor \( \operatorname{Loc}(_{\Bbbk }\operatorname{{{\bf \operatorname {\mathbf{Vect}}}}}) \to {}_{\Bbbk }\operatorname{{{\bf \operatorname {\mathbf{Vect}}}}}\). Thus \(\operatorname{Loc}_{\mathrm{Amb}}({\mathscr {C}})\) is enriched in \(\operatorname{Loc}(_{\Bbbk }\operatorname{{{\bf \operatorname {\mathbf{Vect}}}}})\). Finally, an element \(f\in \operatorname{Hom}_{{\mathscr {C}}}(X,Y)\) is self-local precisely when \(f\otimes f\in T_{X,Y}\), which, by the definition of \(T_{X,Y}\), is equivalent to \((f\otimes f)\circ i_X = i_Y\circ \widehat f\) for some \(\widehat f\colon T_X\to T_Y\). This is exactly the condition that \(f\) be a morphism in \(\operatorname{Loc}({\mathscr {C}})\). Therefore the set of self-local morphisms is the morphism set in \(\operatorname{Loc}({\mathscr {C}})\). </p>
+
+  </div>
+</div>
+<p>The point of the construction is that while the category \(\operatorname{Loc}({\mathscr {C}})\) is not enriched in \(\operatorname{Loc}(_{\Bbbk }\operatorname{{{\bf \operatorname {\mathbf{Vect}}}}})\), the ambient category \(\operatorname{Loc}_{\mathrm{Amb}}({\mathscr {C}})\) is enriched in \(\operatorname{Loc}(_{\Bbbk }\operatorname{{{\bf \operatorname {\mathbf{Vect}}}}})\). While the morphism spaces in the ambient category are too big, in the sense that they contain all \({\mathscr {C}}\)-morphisms, not only those which preserve locality, the morphism spaces carry a locality relation carving out summable morphisms. </p>
+
+</div> <!--main-text -->
+</div> <!-- content-wrapper -->
+</div> <!-- content -->
+</div> <!-- wrapper -->
+
+<nav class="prev_up_next">
+  <svg  id="showmore-minus" class="icon icon-eye-minus showmore"><use xlink:href="symbol-defs.svg#icon-eye-minus"></use></svg>
+
+  <svg  id="showmore-plus" class="icon icon-eye-plus showmore"><use xlink:href="symbol-defs.svg#icon-eye-plus"></use></svg>
+
+  <a href="sect-locvect_comparisom.html" title="Two categories of locality vector spaces"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
+</a>
+  <a href="index.html" title="Categorical Localities"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
+</a>
+  <a href="sect-obstruction.html" title="An obstruction to antisymmetrisation"><svg  class="icon icon-arrow-right "><use xlink:href="symbol-defs.svg#icon-arrow-right"></use></svg>
+</a>
+</nav>
+
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<script type="text/javascript" src="js/plastex.js"></script>
+<script type="text/javascript" src="js/svgxuse.js"></script>
+<script type="text/javascript" src="js/js.cookie.min.js"></script>
+<script type="text/javascript" src="js/showmore.js"></script>
+</body>
+</html>

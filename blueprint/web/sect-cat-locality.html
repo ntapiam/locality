@@ -1,0 +1,2178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  MathJax = { 
+    tex: {
+		    inlineMath: [['$','$'], ['\\(','\\)']]
+	} }
+</script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js">
+</script>
+<meta name="generator" content="plasTeX" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Categorical Localities: Categorical locality</title>
+<link rel="next" href="sect-locvect_comparisom.html" title="Two categories of locality vector spaces" />
+<link rel="prev" href="section-preliminaries.html" title="Preliminaries" />
+<link rel="up" href="index.html" title="Categorical Localities" />
+<link rel="stylesheet" href="styles/theme-white.css" />
+<link rel="stylesheet" href="styles/amsthm.css" />
+<link rel="stylesheet" href="styles/showmore.css" />
+<link rel="stylesheet" href="styles/blueprint.css" />
+<link rel="stylesheet" href="styles/extra_styles.css" />
+</head>
+
+<body>
+<header>
+<svg  id="toc-toggle" class="icon icon-list-numbered "><use xlink:href="symbol-defs.svg#icon-list-numbered"></use></svg>
+<h1 id="doc_title"><a href="index.html">Categorical Localities</a></h1>
+</header>
+
+<div class="wrapper">
+<nav class="toc">
+<ul class="sub-toc-0">
+<li class="">
+  <a href="sect0001.html"><span class="toc_ref">1</span> <span class="toc_entry">Introduction</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0001.html#a0000000009"><span class="toc_ref"></span> <span class="toc_entry">Acknowledgements:</span></a>
+ </li>
+<li class="">
+  <a href="sect0001.html#a0000000010"><span class="toc_ref"></span> <span class="toc_entry">Tool and computational resource disclosure:</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="section-preliminaries.html"><span class="toc_ref">2</span> <span class="toc_entry">Preliminaries</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="section-preliminaries.html#a0000000011"><span class="toc_ref">2.1</span> <span class="toc_entry">Notation</span></a>
+ </li>
+<li class="">
+  <a href="section-preliminaries.html#subsection:recall"><span class="toc_ref">2.2</span> <span class="toc_entry">Monoidal categories</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-2">
+     <li class="">
+  <a href="section-preliminaries.html#a0000000012"><span class="toc_ref"></span> <span class="toc_entry">Basic category theory</span></a>
+ </li>
+<li class="">
+  <a href="section-preliminaries.html#a0000000013"><span class="toc_ref"></span> <span class="toc_entry">Intersections and unions of subobjects.</span></a>
+ </li>
+<li class="">
+  <a href="section-preliminaries.html#a0000000014"><span class="toc_ref"></span> <span class="toc_entry">Monoidal categories</span></a>
+ </li>
+<li class="">
+  <a href="section-preliminaries.html#a0000000015"><span class="toc_ref"></span> <span class="toc_entry">Symmetric monoidal category</span></a>
+ </li>
+<li class="">
+  <a href="section-preliminaries.html#a0000000016"><span class="toc_ref"></span> <span class="toc_entry">Monoidal functors</span></a>
+ </li>
+
+  </ul>
+ </li>
+
+  </ul>
+ </li>
+<li class=" active current">
+  <a href="sect-cat-locality.html"><span class="toc_ref">3</span> <span class="toc_entry">Categorical locality</span></a>
+  <span class="expand-toc">▼</span>
+  <ul class="sub-toc-1 active">
+     <li class="">
+  <a href="sect-cat-locality.html#sect:symm_mon"><span class="toc_ref">3.1</span> <span class="toc_entry">Symmetric monoidal structure on the category of categorical localities</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-2">
+     <li class="">
+  <a href="sect-cat-locality.html#a0000000017"><span class="toc_ref"></span> <span class="toc_entry">Step 1: The tensor product of two categorical localities is a categorical locality.</span></a>
+ </li>
+<li class="">
+  <a href="sect-cat-locality.html#a0000000018"><span class="toc_ref"></span> <span class="toc_entry">Step 2: The tensor product is well defined on morphisms.</span></a>
+ </li>
+<li class="">
+  <a href="sect-cat-locality.html#a0000000019"><span class="toc_ref"></span> <span class="toc_entry">Step 3: The tensor unit is a categorical locality.</span></a>
+ </li>
+<li class="">
+  <a href="sect-cat-locality.html#a0000000020"><span class="toc_ref"></span> <span class="toc_entry">Step 4: The associator, unit constraints and symmetry are locality morphisms.</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect-cat-locality.html#Sec:gpull-back_v2CAT"><span class="toc_ref">3.2</span> <span class="toc_entry">Localities, slice categories and the Grothendieck construction</span></a>
+ </li>
+<li class="">
+  <a href="sect-cat-locality.html#a0000000021"><span class="toc_ref">3.3</span> <span class="toc_entry">Examples of categorical localities</span></a>
+ </li>
+<li class="">
+  <a href="sect-cat-locality.html#a0000000022"><span class="toc_ref"></span> <span class="toc_entry">Basic examples</span></a>
+ </li>
+<li class="">
+  <a href="sect-cat-locality.html#sect:mero"><span class="toc_ref">3.4</span> <span class="toc_entry">Pull-back locality on the germs of meromorphic functions with linear poles</span></a>
+ </li>
+<li class="">
+  <a href="sect-cat-locality.html#sect:nice_prop"><span class="toc_ref">3.5</span> <span class="toc_entry">Induced functors between categories of categorical localities</span></a>
+ </li>
+<li class="">
+  <a href="sect-cat-locality.html#sect:rel_polar"><span class="toc_ref">3.6</span> <span class="toc_entry">Polar objects</span></a>
+ </li>
+<li class="">
+  <a href="sect-cat-locality.html#sect:rel_cat_loc"><span class="toc_ref">3.7</span> <span class="toc_entry">Relative categorical localities</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect-locvect_comparisom.html"><span class="toc_ref">4</span> <span class="toc_entry">Two categories of locality vector spaces</span></a>
+ </li>
+<li class="">
+  <a href="sect-summability.html"><span class="toc_ref">5</span> <span class="toc_entry">Summability of locality morphisms</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect-summability.html#a0000000023"><span class="toc_ref">5.1</span> <span class="toc_entry">Locality-enriched categories</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect-obstruction.html"><span class="toc_ref">6</span> <span class="toc_entry">An obstruction to antisymmetrisation</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html"><span class="toc_ref">7</span> <span class="toc_entry">Bibliography</span></a>
+ </li>
+<li ><a href="dep_graph_document.html">Dependency graph</a></li>
+</ul>
+</nav>
+
+<div class="content">
+<div class="content-wrapper">
+
+
+<div class="main-text">
+<h1 id="sect:cat-locality">3 Categorical locality</h1>
+<p>  To categorically phrase what we mean by a locality we fix a symmetric monoidal category \({\mathscr {C}}\). </p>
+<div class="definition_thmwrapper theorem-style-definition" id="defn:cat_locality">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">3.1</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect-cat-locality.html#defn:cat_locality">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="section-preliminaries.html#def:restr">Definition 2.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Locality" class="lean_decl">Locality</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   Given an object \(X\) in \({\mathscr {C}}\), a <b class="bfseries"><span style="color:#4C4CB2">categorical locality</span></b> on \(X\) is a subobject \(i_X\in \operatorname {Sub}(X\otimes X)\) such that \(\tau _{X,X}\) restricts to \(i_X\). Calling \(T_X\) the source of \(i_X\), there exists a morphism \(\tau _{X,X}|_{T_{X}}^{T_{X}} \colon T_{X} \to T_{X}\) such that \(\tau _{X,X} \circ i_{X} = i_{X} \circ \tau _{X,X}|_{T_{X}}^{T_{X}}\). </p>
+
+  </div>
+</div>
+<p>The above definition identifies the possible localities as objects in the slice category of a tensor product. The corresponding morphisms are however not morphisms in the slice category as the next definition will show. </p>
+<div class="definition_thmwrapper theorem-style-definition" id="def:loccat">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">3.2</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect-cat-locality.html#def:loccat">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect-cat-locality.html#defn:cat_locality">Definition 3.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Loc" class="lean_decl">Loc</a></li>
+          
+          <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Loc.Hom" class="lean_decl">Loc.Hom</a></li>
+          
+          <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Loc.instCategory" class="lean_decl">Loc.instCategory</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   Let \({\mathscr {C}}\) be a symmetric monoidal category. Define the category \(\operatorname{Loc}({\mathscr {C}})\) whose objects are all triples \(\mathbf{X}=(X,T_{X},i_{X})\) with \(X\) an object of \({\mathscr {C}}\) and \((T_{X},i_{X})\) a categorical locality on \(X\), and whose space of morphisms from \(\mathbf{X}\) to \(\mathbf{Y}\) is formed by the set of all morphisms \(f \colon X \to Y\) in \({\mathscr {C}}\) such that \((f \otimes _{{\mathscr {C}}} f)\) restricts to \(T_{X}\) and \(T_{Y}\), <i class="itshape">i.e.</i> there exists a morphism \(f^{\otimes _{{\mathscr {C}}} 2}|_{T_{X}}^{T_{Y}} \colon T_{X} \to T_{Y}\) (necessarily unique) in \({\mathscr {C}}\) such that the diagram </p>
+<div class="equation" id="<plasTeX.TeXFragment object at 0x10a886f90>">
+  <div class="equation_content">
+           <img src="images/img-0006.png" class="tikzcd-bitmap" alt="Commutative diagram">
+   </div>
+  <span class="equation_label">3.1</span>
+</div>
+<p> commutes. The composition of morphisms of \(\operatorname{Loc}({\mathscr {C}})\) is induced by the composition of \({\mathscr {C}}\). </p>
+
+  </div>
+</div>
+<p> We remark that for a given object \(X\) in \({\mathscr {C}}\) there are multiple possible localities. We will often use the notation \(\mathbf{X}\coloneqq (X,T_X,i_X)\) to distinguish between \(X\) and \(X\) with a given choice of locality structure. Evidently \({\mathscr {C}}\) is a subcategory of \(\operatorname{Loc}({\mathscr {C}})\) where \(X\) is identified with \((X,X\otimes _{\mathscr {C}}X,\mathinner {\mathrm{id}}_{X\otimes _{\mathscr {C}}X})\). </p>
+<div class="remark_thmwrapper theorem-style-definition" id="remark:res-iso">
+  <div class="remark_thmheading">
+    <span class="remark_thmcaption">
+    Remark
+    </span>
+    <span class="remark_thmlabel">3.3</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect-cat-locality.html#remark:res-iso">#</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="remark_thmcontent">
+  <p> It is easy to see that, in <a href="sect-cat-locality.html#defn:cat_locality">Definition 3.1</a>, \(\tau _{X,X}|_{T_{X}}^{T_{X}}\colon T_{X} \to T_{X}\) is an automorphism in \({\mathscr {C}}\), its inverse is given by itself, so \(\tau _{X,X}\) is an isomorphism of localities between \(T_{X}\) and itself. </p>
+
+  </div>
+</div>
+<div class="example_thmwrapper theorem-style-definition" id="example:set">
+  <div class="example_thmheading">
+    <span class="example_thmcaption">
+    Example
+    </span>
+    <span class="example_thmlabel">3.4</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect-cat-locality.html#example:set">#</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="example_thmcontent">
+  <p> Let \({\mathscr {C}}= \operatorname{{{\bf \operatorname {\mathbf{Set}}}}}\) be the symmetric monoidal category of sets endowed with the tensor product given by the Cartesian product and the braiding given by the usual flip. In this case, a categorical locality on a set \(X\) can (and will) be simply denoted by a subset \(T_X\subseteq X \times X\), so we will omit to mention the inclusion map \(i_{X}\). Then \(\operatorname{Loc}({\mathscr {C}})\) is (equivalent to) the category of locality sets, introduced in <span class="cite">
+	[
+	<a href="sect0002.html#CGPZ" >3</a>
+	, 
+	Definition 2.1.
+	]
+</span>. We will for this reason simply refer to a categorical locality on a set in \({\mathscr {C}}= \operatorname{{{\bf \operatorname {\mathbf{Set}}}}}\) as a <b class="bfseries"><span style="color:#4C4CB2">(set-based) locality</span></b>. </p>
+
+  </div>
+</div>
+<p>Before we continue let us comment on the relation of categorical localities in \(\operatorname{{{\bf \operatorname {\mathbf{Set}}}}}\) with other constructions from category theory. </p>
+<div class="remark_thmwrapper theorem-style-definition" id="a0000000031">
+  <div class="remark_thmheading">
+    <span class="remark_thmcaption">
+    Remark
+    </span>
+    <span class="remark_thmlabel">3.5</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect-cat-locality.html#a0000000031">#</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="remark_thmcontent">
+  <p>For the category \(\operatorname{{{\bf \operatorname {\mathbf{Set}}}}}\) a locality is a certain type of symmetric relation for a set \(X\). Every locality can be viewed as a symmetric object in the category \(\mathbf{Rel}\) of relations. Therefore localities are closely related to internal relations in the sense of <span class="cite">
+	[
+	<a href="sect0002.html#relcat84" >2</a>
+	]
+</span>. Note however, that localities are always given as relations of \(X\) on itself, i.e. with respect to the product \(X\times X\). Hence, the subcategory of \(\mathbf{Rel}\) formed by localities is rather small (consisting only of symmetric relations on \(X\times X\)). </p>
+<p>Similarly, the categorical localities for other categories \({\mathscr {C}}\) (such as \(\operatorname{{{\bf \operatorname {\mathbf{Vect}}}}}\)) we are about to discuss, can be viewed as elements in \(\mathbf{Rel}({\mathscr {C}})\), i.e. as certain internal relations in the category \({\mathscr {C}}\). </p>
+
+  </div>
+</div>
+<div class="example_thmwrapper theorem-style-definition" id="example:vectorspace">
+  <div class="example_thmheading">
+    <span class="example_thmcaption">
+    Example
+    </span>
+    <span class="example_thmlabel">3.6</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect-cat-locality.html#example:vectorspace">#</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="example_thmcontent">
+  <p> Let \({\mathscr {C}}= {}_{\Bbbk }\operatorname{{{\bf \operatorname {\mathbf{Vect}}}}}\) be the symmetric monoidal category of \(({\Bbbk }-)\)vector spaces endowed with the (algebraic) tensor product and the braiding given by the usual flip \(\tau (V,V)\colon V\otimes V\to V\otimes V\). A categorical locality on a vector space \(V\) is a pair \((T_V, i_V)\) with \(i_V\colon T_V\to V\otimes V\) a monomorphism such that \(\tau (V,V)\) restricts to \(T_V\). So \(T_V\) is a linear subspace of \(V\otimes V\), in particular, it contains the \(0\) element and </p>
+<div class="equation" id="eq:linTV">
+  <div class="equation_content">
+      \begin{equation} \label{eq:linTV}\left(x\otimes y_1 \in T_V\,  \wedge \,  x\otimes y_2 \in T_V\right)\Longrightarrow x\otimes ( \lambda _1 y_1+\lambda _2 y_2)\in T_V\quad \forall \lambda _1, \lambda _2\in {\Bbbk }.\end{equation}
+  </div>
+  <span class="equation_label">3.2</span>
+</div>
+<p> So it induces a locality vector space in the sense of <span class="cite">
+	[
+	<a href="sect0002.html#CGPZ" >3</a>
+	, 
+	Paragraph 1.1
+	]
+</span> (cf.  the discussion in Section <a href="sect-locvect_comparisom.html">4</a>). Note that Eqn. <a href="sect-cat-locality.html#eq:linTV" class="eqref">3.2</a> implies that </p>
+<div class="displaymath" id="a0000000032">
+    \[ \left(x_i\otimes y_j \in T_V\,  \forall i, j\in \{ 1, 2\} \right)\Longrightarrow (\lambda _1 x_1+\lambda _2 x_2)\otimes ( \mu _1 y_1+\mu _2 y_2)\in T_V\quad \forall \lambda _i, \mu _j\in {\Bbbk }. \]
+</div>
+<p> For simple concrete examples of localities in \(\operatorname{{{\bf \operatorname {\mathbf{Vect}}}}}\), take a vector space \(V\). Pick some splitting \(V=V_1\oplus V_2\) as an internal direct sum of subspaces of \(V\). Then \(T_V\coloneqq (V_1\otimes V_2)\oplus (V_2\otimes V_1)\) together with the canonical injection in \(V\otimes V\) gives a categorical locality. </p>
+
+  </div>
+</div>
+<div class="example_thmwrapper theorem-style-definition" id="example:poset">
+  <div class="example_thmheading">
+    <span class="example_thmcaption">
+    Example
+    </span>
+    <span class="example_thmlabel">3.7</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect-cat-locality.html#example:poset">#</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="example_thmcontent">
+  <p> Let \(P\) be a bounded below meet-semilattice, <i class="itshape">i.e.</i> \(P\) is a poset (partially ordered set) with partial order \(\leqslant \) with a minimum \(0_{P}\) such that, given \(a,b \in P\), the infimum \(a \wedge b\) of \(a\) and \(b\) exists in \(P\). We assume further that there is a map \(\iota : P \to P\) satisfying that \(a \wedge \iota (b) = 0_{P}\) if and only if \(\iota (a) \wedge b = 0_{P}\). Define </p>
+<div class="displaymath" id="a0000000033">
+    \[  \tau _{P,\iota } = \big\{  (a,b) : a \wedge \iota (b) = 0_{P} \big\}  \subseteq P \times P.  \]
+</div>
+<p> Then, it is easy to see that \(\tau _{P,\iota }\) is a locality on \(P\), that we will call the <b class="bfseries">locality associated with the partial order and the map \(\iota \)</b>. As concrete examples of the previous construction we can mention the following ones. </p>
+<ol class="enumerate">
+  <li id="a0000000034"><p>Given a set \(X\), we consider the poset \(\mathscr {P}(X)\) of all subsets of \(X\) endowed with the order given by (ascending) inclusion \(\subseteq \) and the map \(\iota \) given by the identity. </p>
+</li>
+  <li id="a0000000035"><p>Given a vector space \(V\), we consider the poset \(\mathcal{S}(V)\) of all vector subspaces of \(V\) endowed with the order given by (ascending) inclusion \(\subseteq \) and the map \(\iota \) given by the identity. </p>
+</li>
+  <li id="item:vb"><p> Given a vector bundle \(E\) over a manifold \(M\), we consider the poset \(\mathscr {P}(E)\) of all subsets of \(E\) endowed with the order given by (ascending) inclusion \(\subseteq \) and the map \(\iota \) given by sending a subset \(A \subseteq E\) to \(\operatorname {inv}(A)\), where \(\operatorname {inv} : E \to E\) is the morphism of vector bundles sending \((p,v)\) to \((p,-v)\) for \(p \in M\) and \(v \in E_{p}\). </p>
+</li>
+
+
+  </div>
+</div>
+<h2 id="sect:symm_mon">3.1 Symmetric monoidal structure on the category of categorical localities</h2>
+<p> An immediate advantage of the categorical language is that the monoidal structure of the underlying category induces a monoidal structure on the locality category in a natural way. The proof of <a href="sect0001.html#thmA">Theorem A</a> thus becomes almost a triviality (cf. the construction of the locality tensor product in <span class="cite">
+	[
+	<a href="sect0002.html#CFLP25" >4</a>
+	]
+</span>) </p>
+<div class="theorem_thmwrapper theorem-style-plain" id="prop:tensor">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">3.8</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect-cat-locality.html#prop:tensor">#</a>
+    
+    <a class="icon proof" href="sect-cat-locality.html#a0000000036"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect-cat-locality.html#def:loccat">Definition 3.2</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Loc.tensorObj" class="lean_decl">Loc.tensorObj</a></li>
+          
+          <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Loc.tensorHom" class="lean_decl">Loc.tensorHom</a></li>
+          
+          <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Loc.tensorUnit" class="lean_decl">Loc.tensorUnit</a></li>
+          
+          <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Loc.instMonoidalCategory" class="lean_decl">Loc.instMonoidalCategory</a></li>
+          
+          <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Loc.instBraidedCategory" class="lean_decl">Loc.instBraidedCategory</a></li>
+          
+          <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Loc.instSymmetricCategory" class="lean_decl">Loc.instSymmetricCategory</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Let \(({\mathscr {C}}, \otimes _{{\mathscr {C}}}, I_{{\mathscr {C}}}, a^{{\mathscr {C}}}, l^{{\mathscr {C}}}, r^{{\mathscr {C}}}, \tau ^{{\mathscr {C}}})\) be a symmetric monoidal category such that the tensor product of any two monomorphisms is a monomorphism. Then \(\operatorname{Loc}({\mathscr {C}})\) carries a canonical symmetric monoidal structure. More precisely, for objects \(\mathbf{X}=(X,T_X,i_X)\), and \(\mathbf{Y}=(Y,T_Y,i_Y)\) of \(\operatorname{Loc}({\mathscr {C}})\), define the tensor product \(\mathbf{X}\otimes \mathbf{Y} := \bigl( X\otimes _{{\mathscr {C}}}Y,\,  T_X\otimes _{{\mathscr {C}}}T_Y,\,  i_{X\otimes Y} \bigr)\), where </p>
+<div class="displaymath" id="a0000000037">
+    \[  i_{X\otimes Y} := \chi _{X,Y}\circ (i_X\otimes _{{\mathscr {C}}}i_Y) \colon T_X\otimes _{{\mathscr {C}}}T_Y \longrightarrow (X\otimes _{{\mathscr {C}}}Y) \otimes _{{\mathscr {C}}} (X\otimes _{{\mathscr {C}}}Y),  \]
+</div>
+<p> and \(\chi _{X,Y}\colon (X\otimes _{{\mathscr {C}}}X) \otimes _{{\mathscr {C}}} (Y\otimes _{{\mathscr {C}}}Y) \xrightarrow {\  \cong \  } (X\otimes _{{\mathscr {C}}}Y) \otimes _{{\mathscr {C}}} (X\otimes _{{\mathscr {C}}}Y)\) is the canonical interchange isomorphism obtained by exchanging the two middle tensor factors. For morphisms \(f\colon \mathbf{X}\rightarrow \mathbf{X}', g\colon \mathbf{Y}\rightarrow \mathbf{Y}'\) in \(\operatorname{Loc}({\mathscr {C}})\), define \(f\otimes g := f\otimes _{{\mathscr {C}}}g\). The tensor unit is \(\mathbf{I}_{\operatorname{Loc}} := \bigl( I_{{\mathscr {C}}}, I_{{\mathscr {C}}}, (l^{{\mathscr {C}}}_{I_{{\mathscr {C}}}})^{-1} \bigr)\). The associator, the left and right unit constraints, and the symmetry of \(\operatorname{Loc}({\mathscr {C}})\) are induced by the corresponding constraints of \({\mathscr {C}}\). In particular, for all \(\mathbf{X},\mathbf Y\in \operatorname{Loc}({\mathscr {C}})\), the braiding \( \tau ^{{\mathscr {C}}}_{X,Y}\colon \mathbf{X}\otimes _{\operatorname{Loc}}\mathbf Y \longrightarrow \mathbf Y\otimes _{\operatorname{Loc}}\mathbf{X}\) is an isomorphism in \(\operatorname{Loc}({\mathscr {C}})\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000036">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>We use the coherence theorem for symmetric monoidal categories throughout the proof. Thus, whenever no ambiguity can arise, we omit associativity and unit constraints from calculations involving iterated tensor products. Every equality written in this notation represents the corresponding canonical coherence diagram in \({\mathscr {C}}\). We divide the proof into several steps. </p>
+
+  </div>
+</div>
+<h4 id="a0000000017">Step 1: The tensor product of two categorical localities is a categorical locality.</h4>
+<p> As the tensor product preserves monomorphisms, also \(i_x\otimes _{\mathscr {C}}i_Y\) is a monomorphism. Since \(\chi _{X,Y}\) is an isomorphism, \(i_{X\otimes Y} = \chi _{X,Y}\circ (i_X\otimes _{{\mathscr {C}}}i_Y)\) is also a monomorphism. It remains to prove that the symmetry \(\tau ^{{\mathscr {C}}}_{X\otimes Y,X\otimes Y} \colon (X\otimes _{{\mathscr {C}}}Y) \otimes _{{\mathscr {C}}} (X\otimes _{{\mathscr {C}}}Y) \to (X\otimes _{{\mathscr {C}}}Y) \otimes _{{\mathscr {C}}} (X\otimes _{{\mathscr {C}}}Y)\) restricts to \(T_X\otimes _{{\mathscr {C}}}T_Y\). Since \(\mathbf{X}\) and \(\mathbf{Y}\) are categorical localities, the symmetry \(\tau _{X,X}^{\mathscr {C}}\) and \(\tau _{Y,Y}^{\mathscr {C}}\) restrict and a direct calculation exploiting the coherence axioms for the symmetric braiding imply that \(\tau ^{{\mathscr {C}}}_{X\otimes Y,X\otimes Y}\) restricts to \(T_X\otimes _{{\mathscr {C}}}T_Y\). It follows that \(\mathbf{X}\otimes \mathbf Y\) is an object of \(\operatorname{Loc}({\mathscr {C}})\). </p>
+<h4 id="a0000000018">Step 2: The tensor product is well defined on morphisms.</h4>
+<p> Let \(f\colon \mathbf{X}\rightarrow \mathbf{X}',g\colon \mathbf Y\rightarrow \mathbf Y'\) be morphisms in \(\operatorname{Loc}({\mathscr {C}})\). By definition they factor through the subobjects and naturality of the interchange isomorphism gives </p>
+<div class="displaymath" id="a0000000038">
+    \begin{align*}  \bigl( (f\otimes _{{\mathscr {C}}}g) \otimes _{{\mathscr {C}}} (f\otimes _{{\mathscr {C}}}g) \bigr) \circ i_{X\otimes Y} = i_{X'\otimes Y'}\circ ( f^{\otimes 2}|_{T_X}^{T_{X'}}\otimes _{{\mathscr {C}}}\widehat g^{\otimes 2}|_{T_X}^{T_{X'}}). \end{align*}
+</div>
+<p> Hence \(f\otimes _{{\mathscr {C}}}g\) is a morphism in \(\operatorname{Loc}({\mathscr {C}})\). Functoriality follows from functoriality of the tensor product in \({\mathscr {C}}\). </p>
+<h4 id="a0000000019">Step 3: The tensor unit is a categorical locality.</h4>
+<p> Since \(l^{{\mathscr {C}}}_{I_{{\mathscr {C}}}}\) is an isomorphism, its inverse is a monomorphism. Moreover, coherence for the symmetric monoidal structure gives \( \tau ^{{\mathscr {C}}}_{I_{{\mathscr {C}}},I_{{\mathscr {C}}}} \circ (l^{{\mathscr {C}}}_{I_{{\mathscr {C}}}})^{-1} = (l^{{\mathscr {C}}}_{I_{{\mathscr {C}}}})^{-1}\). Thus the symmetry of \(I_{{\mathscr {C}}}\otimes _{{\mathscr {C}}}I_{{\mathscr {C}}}\) restricts to the identity of \(I_{{\mathscr {C}}}\). Hence \(\mathbf I_{\operatorname{Loc}}\) is an object of \(\operatorname{Loc}({\mathscr {C}})\). </p>
+<h4 id="a0000000020">Step 4: The associator, unit constraints and symmetry are locality morphisms.</h4>
+<p><span class="mbox" style="width: "></span><br />Let \(\mathbf{X}=(X,T_X,i_X), \mathbf Y=(Y,T_Y,i_Y), \mathbf Z=(Z,T_Z,i_Z)\) be objects of \(\operatorname{Loc}({\mathscr {C}})\). Then the associator </p>
+<div class="displaymath" id="a0000000039">
+    \[  a^{{\mathscr {C}}}_{X,Y,Z}\colon (X\otimes _{{\mathscr {C}}}Y)\otimes _{{\mathscr {C}}}Z \to X\otimes _{{\mathscr {C}}}(Y\otimes _{{\mathscr {C}}}Z).  \]
+</div>
+<p> restricts to the locality subobjects by naturality and coherence of \(a\) and yields an isomorphism. </p>
+<p>Consider the left unit constraint \(l^{{\mathscr {C}}}_X\colon I_{{\mathscr {C}}}\otimes _{{\mathscr {C}}}X \longrightarrow X\). The locality subobject of \(\mathbf I_{\operatorname{Loc}}\otimes _{\operatorname{Loc}}\mathbf{X}\) has underlying object \(I_{{\mathscr {C}}}\otimes _{{\mathscr {C}}}T_X\). Naturality and coherence of the unit constraints show that it restrict to the locality subobject. Its inverse is also a locality morphism, with restriction \((l^{{\mathscr {C}}}_{T_X})^{-1}\). Similarly, the right unit constraint is a locality morphism whose inverse is also a locality morphism. Hence the unit constraints of \({\mathscr {C}}\) induce natural isomorphisms in \(\operatorname{Loc}({\mathscr {C}})\). </p>
+<p>Consider the symmetry \(\tau ^{{\mathscr {C}}}_{X,Y}\colon X\otimes _{{\mathscr {C}}}Y \longrightarrow Y\otimes _{{\mathscr {C}}}X\). Naturality of the symmetry and coherence of symmetry braidings gives </p>
+<div class="displaymath" id="a0000000040">
+    \begin{align*}  \bigl( \tau ^{{\mathscr {C}}}_{X,Y} \otimes _{{\mathscr {C}}} \tau ^{{\mathscr {C}}}_{X,Y} \bigr) \circ i_{X\otimes Y} = i_{Y\otimes X} \circ \tau ^{{\mathscr {C}}}_{T_X,T_Y}. \end{align*}
+</div>
+<p> Therefore \(\tau ^{{\mathscr {C}}}_{X,Y}\) is a locality morphism. Its inverse \(\tau ^{{\mathscr {C}}}_{Y,X}\) is also a locality morphism and the symmetry of \({\mathscr {C}}\) induces a symmetry on \(\operatorname{Loc}({\mathscr {C}})\). </p>
+<p>Finally, consider the forgetful functor \( U\colon \operatorname{Loc}({\mathscr {C}}) \to {\mathscr {C}}, (X,T_X,i_X)\longmapsto X\). This functor is faithful. The associator, unit constraints, and symmetry constructed above have as their underlying morphisms the corresponding coherence morphisms in \({\mathscr {C}}\). Consequently, the pentagon, triangle, and symmetry diagrams commute in \(\operatorname{Loc}({\mathscr {C}})\) because their images under the faithful functor \(U\) are the corresponding commuting diagrams in \({\mathscr {C}}\). It follows that </p>
+<div class="displaymath" id="a0000000041">
+    \[  \bigl( \operatorname{Loc}({\mathscr {C}}), \otimes _{\operatorname{Loc}}, \mathbf I_{\operatorname{Loc}}, a^{\operatorname{Loc}}, l^{\operatorname{Loc}}, r^{\operatorname{Loc}}, \tau ^{\operatorname{Loc}} \bigr)  \]
+</div>
+<p> is a symmetric monoidal category. </p>
+<div class="proof_wrapper" id="a0000000042">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+  </div>
+</div>
+<div class="remark_thmwrapper theorem-style-definition" id="a0000000043">
+  <div class="remark_thmheading">
+    <span class="remark_thmcaption">
+    Remark
+    </span>
+    <span class="remark_thmlabel">3.9</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect-cat-locality.html#a0000000043">#</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="remark_thmcontent">
+  <p>Let \((X_1, T_1),\ldots , (X_n, T_n)\) be objects in \(\operatorname{Loc}({\mathscr {C}})\), then \(T_{X_1\otimes _{\mathscr {C}}\ldots \otimes _{\mathscr {C}}X_n}\) can be defined inductively on the degree \(n\). </p>
+
+  </div>
+</div>
+<p>Here is a first example illustrating <a href="sect-cat-locality.html#prop:tensor">Theorem 3.8</a>. </p>
+<div class="example_thmwrapper theorem-style-definition" id="ex:locaVS_new">
+  <div class="example_thmheading">
+    <span class="example_thmcaption">
+    Example
+    </span>
+    <span class="example_thmlabel">3.10</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect-cat-locality.html#ex:locaVS_new">#</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="example_thmcontent">
+  <p> The category \(_{\Bbbk }\operatorname{{{\bf \operatorname {\mathbf{Vect}}}}}\) is a symmetric monoidal category with respect to the algebraic tensor product. As the tensor product is exact <span class="cite">
+	[
+	<a href="sect0002.html#EaGaNaO15" >6</a>
+	, 
+	Proposition 4.2.1
+	]
+</span> and vector spaces are free modules (hence flat), the tensor product preserves monomorphisms, whence \(_{\Bbbk }\operatorname{{{\bf \operatorname {\mathbf{Vect}}}}}\) satisfies the assumptions of <a href="sect-cat-locality.html#prop:tensor">Theorem 3.8</a>. </p>
+<p>We thus obtain the category \(\operatorname{Loc}(_{\Bbbk }\operatorname{{{\bf \operatorname {\mathbf{Vect}}}}})\) of locality vector spaces, which is a symmetric monoidal category with respect to the locality tensor product. </p>
+
+  </div>
+</div>
+<p> Note that the category \(\operatorname{Loc}(_{\Bbbk }\operatorname{{{\bf \operatorname {\mathbf{Vect}}}}})\) introduced in Example <a href="sect-cat-locality.html#ex:locaVS_new">3.10</a> differs from the category of locality vector spaces introduced in <span class="cite">
+	[
+	<a href="sect0002.html#CGPZ" >3</a>
+	]
+</span>. We will discuss the difference in Section <a href="sect-locvect_comparisom.html">4</a> below. </p>
+<h2 id="Sec:gpull-back_v2CAT">3.2 Localities, slice categories and the Grothendieck construction</h2>
+
+<p>We will now consider two categorical structures related to localities via the Grothendieck construction <span class="cite">
+	[
+	<a href="sect0002.html#John02" >13</a>
+	, 
+	Section B.1.3
+	]
+</span>, which we now recall. </p>
+<p>Given a category \({\mathscr {C}}\) and a functor \(F\colon {\mathscr {C}}\to \mathbf{CAT}\) (where the target is the \(2\)-category of not-necessarily small categories), the Grothendieck construction \(\int _{\mathscr {C}}F\) is a category whose objects are pairs \((X, x)\) with \(X\) an object of \({\mathscr {C}}\) and \(x\) an object of \(F(X)\). Morphisms \((X,x)\to (Y,y)\) are pairs \((f, \phi )\) with \(f\colon X\to Y\) in \({\mathscr {C}}\) and \(\phi \colon F(f)(x)\to y\) in \(F(Y)\). </p>
+<p>We now apply this to the functor \(F\colon {\mathscr {C}}\to \operatorname{{{\bf \operatorname {\mathbf{Cat}}}}}\) with \(F(X)={\mathscr {C}}/(X\otimes X)\), \(F(f)=(f\otimes f)_!\). The Grothendieck construction \(\int _{\mathscr {C}}F\) has objects \((X, A \to X \otimes X)\) for \(X \in {\mathscr {C}}\) and its morphisms are pairs \((f\colon X \to Y, g \colon A \to B)\) of morphisms in \({\mathscr {C}}\) such that </p>
+<div class="equation" id="eq:commL">
+  <div class="equation_content">
+           <img src="images/img-0007.png" class="tikzcd-bitmap" alt="Commutative diagram">
+   </div>
+  <span class="equation_label">3.3</span>
+</div>
+<p> commutes. The category \(\int _{\mathscr {C}}F\) always carries the structure of an opfibration \(\int _{\mathscr {C}}F \to {\mathscr {C}}\), over \({\mathscr {C}}\). </p>
+<p>We can now restrict the category \(\int _{\mathscr {C}}F\) to the full subcategory \(\mathbf{L}\) of all objects \((X,A \hookrightarrow X \otimes X)\) such that \(\tau _{X,X}\) restricts to \(A \to X \otimes X\). </p>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:grothendieck-localities">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">3.11</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect-cat-locality.html#lem:grothendieck-localities">#</a>
+    
+    <a class="icon proof" href="sect-cat-locality.html#a0000000044"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect-cat-locality.html#def:loccat">Definition 3.2</a></li>
+          
+          <li><a href="section-preliminaries.html#def:restr">Definition 2.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/grothendieckEquivalence" class="lean_decl">grothendieckEquivalence</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>   The category \(\mathbf{L}\) is equivalent to \(\operatorname{Loc}({\mathscr {C}})\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000044">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> We define a functor \(\mathbf{I} \colon \mathbf{L} \to \operatorname{Loc}({\mathscr {C}})\) via \(\mathbf{I}(X,A\to X \otimes X) := (X,A,A \to X \otimes X)\) and \(\mathbf{I}(f\colon X \to Y, g \colon A \to B):= f\). By construction \(\mathbf{L}\) contains only objects with symmetric image such that the map \(A \to X \otimes X\) is a monomorphism, in other words, the object is a locality and thus in \(\operatorname{Loc}({\mathscr {C}})\). Further, by commutativity of <a href="sect-cat-locality.html#eq:commL" class="eqref">3.3</a>, a morphism in the image of \(\mathbf{L}\) factors through the locality subobject, whence the functor makes sense. The functor is fully faithful as for a morphism the required factorisation exists by definition and uniqueness comes from the inclusion being a monomorphism. Finally, \(\mathbf{I}\) is essentially surjective as every object in \(\operatorname{Loc}({\mathscr {C}})\) is represented by a monomorphims into the tensor square, whence it is an object of \(\mathbf{L}\). We thus obtain an equivalence of categories. </p>
+
+  </div>
+</div>
+<p> So the locality category could be obtained as a full subcategory of a certain Grothendieck construction. This yields an alternative route to obtain the locality tensor product as one could infer it from a monoidal structure on the fibration \(\int _{\mathscr {C}}F\) which the fibration inherits from \({\mathscr {C}}\) (see e.g. <span class="cite">
+	[
+	<a href="sect0002.html#MaV20" >18</a>
+	]
+</span>, this essentially means one would need to prove that \(F\) is a monoidal functor). Since the monoidal structure was established differently in <a href="sect-cat-locality.html#sect:symm_mon">Section 3.1</a> we refrain from discussing the necessary details for this approach. </p>
+<p>While it is interesting that the Grothendieck construction gives a different perspective on locality categories, this view is limited as we shall see now. The second objective of this section is to give one of the most general ways of constructing categorical localities we are aware of. </p>
+<div class="definition_thmwrapper theorem-style-definition" id="definition:gen-pull-back">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">3.12</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect-cat-locality.html#definition:gen-pull-back">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect-cat-locality.html#defn:cat_locality">Definition 3.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Loc.GenPullback" class="lean_decl">Loc.GenPullback</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   Let \({\mathscr {C}}\) be a symmetric monoidal category with pull-backs. Let \(X\) and \(Y\) be two objects in \({\mathscr {C}}\) and let \(g : X^{\otimes _{{\mathscr {C}}} 2} \to Y\) be a morphism. Given a fixed subobject \(i' : Y' \to Y\), consider the pull-back diagram </p>
+<div class="equation" id="diag:pb">
+  <div class="equation_content">
+           <img src="images/img-0008.png" class="tikzcd-bitmap" alt="Commutative diagram">
+   </div>
+  <span class="equation_label">3.4</span>
+</div>
+<p> If \(\tau _{X,X}\) restricts to \(T_{X}\) and itself, then \((X, T_{X}, i_{X})\) is a categorical locality on \(X\), that we call the <b class="bfseries"><span style="color:#4C4CB2">generalized pull-back categorical locality associated with \(g \colon X^{\otimes _{{\mathscr {C}}} 2} \to Y\) and the subobject \(i' \colon Y' \to Y\)</span></b>. </p>
+
+  </div>
+</div>
+<p>So loosely speaking, \(T_X\) is the inverse image of \(Y'\) along \(g\), i.e. the subobject of pairs in \(X\otimes X\) whose image under \(g\) factors through \(i' \colon Y' \to Y\). The following result gives a sufficient condition on a morphism \(g \colon X^{\otimes _{{\mathscr {C}}} 2} \to Y\) and a subobject \(i' : Y' \to Y\) so that \(\tau _{X,X}\) restricts to an isomorphism between \(T_{X}\) and itself for the morphism \(i_{X}\) described in the previous definition. </p>
+<div class="lemma_thmwrapper theorem-style-plain" id="lemma:gpb">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">3.13</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect-cat-locality.html#lemma:gpb">#</a>
+    
+    <a class="icon proof" href="sect-cat-locality.html#a0000000045"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect-cat-locality.html#definition:gen-pull-back">Definition 3.12</a></li>
+          
+          <li><a href="section-preliminaries.html#def:restr">Definition 2.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Loc.GenPullback.ofHom" class="lean_decl">Loc.GenPullback.ofHom</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>   Let \({\mathscr {C}}\) be a symmetric monoidal category with pull-backs. Let \(X, Y \in \text{Ob} {\mathscr {C}}\), \(g \colon X^{\otimes _{{\mathscr {C}}} 2} \to Y\) be a morphism and let \(i' \colon Y' \to Y\) be a subobject of \(Y\). Assume that there is an isomorphism \(t \colon Y \to Y\) restricting to an isomorphism between \(Y'\) and itself (<i class="itshape">i.e.</i> there is an isomorphism \(t' \colon Y' \to Y'\) such that \(i' \circ t' = t \circ i'\)) satisfying that \(g \circ \tau _{X,X} = t \circ g\). Then \(\tau _{X,X}\) restricts to an isomorphism between \(T_{X}\) and itself for the morphism \(i_{X}\) described in <a href="sect-cat-locality.html#definition:gen-pull-back">Definition 3.12</a> and, in particular, \((X, T_{X}, i_{X})\) is a categorical locality on \(X\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000045">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Let us denote by \(g' \colon T_{X} \to Y'\) the left vertical morphism of the diagram in <a href="sect-cat-locality.html#definition:gen-pull-back">Definition 3.12</a>, so the commutativity of that diagram is tantamount to \(g \circ i_{X} = i' \circ g'\). Consider then the morphisms \(h = \tau _{X,X} \circ i_{X} \colon T_{X} \to X^{\otimes _{{\mathscr {C}}} 2}\) and \(k = t' \circ g' \colon T_{X} \to Y'\). Since </p>
+<div class="displaymath" id="a0000000046">
+    \[  g \circ h = g \circ \tau _{X,X} \circ i_{X} = t \circ g \circ i_{X} = t \circ i' \circ g' = i' \circ t' \circ g' = i' \circ k,  \]
+</div>
+<p> the pull-back square in <a href="sect-cat-locality.html#definition:gen-pull-back">Definition 3.12</a> tells us that there exists a morphism \(\tau ' : T_{X} \to T_{X}\) such that \(h = i_{X} \circ \tau '\) and \(k = g' \circ \tau '\), so <i class="itshape">a fortiori</i> we have that \(\tau _{X,X} \circ i_{X} = h = i_{X} \circ \tau '\), and thus \(\tau '\) is the (necessarily unique) restriction morphism \(\tau _{X,X}|_{T_{X}}^{T_{X}} : T_{X} \to T_{X}\) of \(\tau _{X,X}\) to \(T_{X}\) and itself. By <a href="sect-cat-locality.html#remark:res-iso">Remark 3.3</a>, \(\tau _{X,X}|_{T_{X}}^{T_{X}} \) is an isomorphism, and the result follows. </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="defn:pull-back">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">3.14</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect-cat-locality.html#defn:pull-back">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect-cat-locality.html#definition:gen-pull-back">Definition 3.12</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Loc.Pullback" class="lean_decl">Loc.Pullback</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   Given a categorical locality \((Y,T_{Y},i_{Y})\) on the object \(Y\) of \({\mathscr {C}}\) as well as a morphism \(f \colon X \to Y\) in \({\mathscr {C}}\), we define the <b class="bfseries"><span style="color:#4C4CB2">pull-back categorical locality</span></b> \((X,T_{X},i_{X})\) on \(X\) as the generalized pull-back categorical locality associated with the morphism \(f \otimes _{{\mathscr {C}}} f\) and the subobject \(i_{Y} : T_{Y} \to Y \otimes _{{\mathscr {C}}} Y\). It is direct that the conditions of <a href="sect-cat-locality.html#lemma:gpb">Lemma 3.13</a> are verified for \(t = \tau (Y,Y)\). </p>
+
+  </div>
+</div>
+<p> Pull-back categorical localities are localities, so we may view the upper row of the diagram <a href="sect-cat-locality.html#diag:pb" class="eqref">3.4</a> as an element in the fibered category given by the Grothendieck construction. However the pull-back diagram <a href="sect-cat-locality.html#diag:pb" class="eqref">3.4</a> is a diagram in \({\mathscr {C}}\) and there is no reason why the lower row should in any way be related to the image of the \(2\)-functor \(\mathbb {L}\). Indeed, the examples to be discussed in the following are not accessible from the Grothendieck construction without passing through \({\mathscr {C}}\). This points towards a deeper problem when it comes to morphisms in the locality category: Constructing localities from objects in a linear category, such as vector spaces, one might assume that linearity of the hom-sets survives in a suitable way. This is not the case as we will discuss in <a href="sect-summability.html">Section 5</a>. </p>
+<h2 id="a0000000021">3.3 Examples of categorical localities</h2>
+<p> In this section we collect several typical examples of localities. </p>
+<h2 id="a0000000022">Basic examples</h2>
+<div class="example_thmwrapper theorem-style-definition" id="example:orth">
+  <div class="example_thmheading">
+    <span class="example_thmcaption">
+    Example
+    </span>
+    <span class="example_thmlabel">3.15</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect-cat-locality.html#example:orth">#</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="example_thmcontent">
+  <p> Let \(V\) be a Hilbert space over the field \(\Bbbk = {\mathbb {R}}\) or \({\mathbb {C}}\) endowed with inner product \(\gamma \colon V \times V \to \Bbbk \). Consider the generalized pull-back locality \(\tau _{V}\) defined by the map \(\gamma \) and the subspace \(\{ 0\}  \subseteq \Bbbk \). It is clear that \(\tau _{V}\) verifies the conditions of <a href="sect-cat-locality.html#lemma:gpb">Lemma 3.13</a> for \(t : \Bbbk \to \Bbbk \) given by taking complex conjugate, so it defines a locality on the underlying set of \(V\). More explicitly, </p>
+<div class="displaymath" id="a0000000047">
+    \[  \tau _{V} = \big\{  (v,w) \in V \times V : \gamma (v,w) = 0 \big\} .  \]
+</div>
+
+  </div>
+</div>
+<div class="example_thmwrapper theorem-style-definition" id="example:vect-span">
+  <div class="example_thmheading">
+    <span class="example_thmcaption">
+    Example
+    </span>
+    <span class="example_thmlabel">3.16</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect-cat-locality.html#example:vect-span">#</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="example_thmcontent">
+  <p> Let \(X\) be a set with a locality \(\tau _{X} \subseteq X \times X\), and let \(V = \operatorname {span}_{\Bbbk } \langle X \rangle \). Recall that, given \(v \in V\), we can uniquely write \(v = \sum _{x \in X} v_{x} x\) such that all but a finite number of \(v_{x} \in \Bbbk \) vanish. Set \(\operatorname {supp}(v) = \{  x \in X : v_{x} \neq 0 \} \), so \(\operatorname {supp}(v)\) is a finite subset of \(X\). Define the map </p>
+<div class="equation" id="eq:supp2">
+  <div class="equation_content">
+      \begin{equation}  \label{eq:supp2} \operatorname {Supp} : V \times V \to \mathscr {P}(X \times X) \end{equation}
+  </div>
+  <span class="equation_label">3.5</span>
+</div>
+<p> sending \((v,w) \in V \times V\) to \(\operatorname {supp}(v) \times \operatorname {supp}(w) \subseteq X \times X\), and the subset \(\mathscr {P}(\tau _{X}) \subseteq \mathscr {P}(X \times X)\). It is easy to see that the conditions of <a href="sect-cat-locality.html#lemma:gpb">Lemma 3.13</a> hold for the map \(t \colon \mathscr {P}(X \times X) \to \mathscr {P}(X \times X)\) given by sending \(A \subseteq X \times X\) to \(\tau _{X,X}(A)\). We then define the generalized pull-back locality \(\tau _{V}\) associated with the map <a href="sect-cat-locality.html#eq:supp2" class="eqref">3.5</a> and the subset \(\mathscr {P}(\tau _{X}) \subseteq \mathscr {P}(X \times X)\). Explicitly, </p>
+<div class="displaymath" id="a0000000048">
+    \[  \tau _{V} = \big\{  (v,w) \in V \times V : \operatorname {supp}(v) \times \operatorname {supp}(w) \subseteq \tau _{X} \big\} .  \]
+</div>
+<p> This gives a locality on the underlying set of \(V\). </p>
+
+  </div>
+</div>
+<p> The next two examples are analytic in nature and both involve locally convex spaces. A natural question would be if these can be understood as localities in a suitable category of locally convex spaces (with a topological tensor product giving the monoidal structure). We stress here that in both cases the locality structure is induced by a set-based locality which does not yield a natural linear subspace of the tensor square. Since categories of locally convex spaces require linearity for their morphisms, it is thus not possible to realize the localities as localities internal to such a category (due to lack of linearity). </p>
+<div class="example_thmwrapper theorem-style-definition" id="example:dist">
+  <div class="example_thmheading">
+    <span class="example_thmcaption">
+    Example
+    </span>
+    <span class="example_thmlabel">3.17</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect-cat-locality.html#example:dist">#</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="example_thmcontent">
+  <p> Let \(V = \mathscr {D}'(M,E)\) denote the vector space of distributions on a (Hausdorff paracompact finite dimensional real smooth) manifold \(M\) with values in a (finite dimensional smooth) vector bundle \(E \to M\). We write \(T^\ast M\) for the cotangent bundle of \(M\) and let \(\mathcal{P} (T^\ast (M\times M))\) be the set of subsets of \(T^\ast (M\times M)\). Endow the distributions with the generalized pull-back locality \(\tau _{V}\) associated with the map </p>
+<div class="displaymath" id="a0000000049">
+    \[  \mathscr {D}'(M,E) \times \mathscr {D}'(M,E) \to \mathscr {P}(T^{*}M^{2}), \quad (f,g)\mapsto \operatorname {WF}(f \boxtimes g)  \]
+</div>
+<p> sending \((f,g)\) to the wavefront set of the external tensor product of distributions \(\operatorname {WF}(f \boxtimes g)\), and the subset \(Y' \subseteq \mathscr {P}(T^{*}M^{2})\) from the statement of <a href="sect-cat-locality.html#lemma:gpb">Lemma 3.13</a> given by </p>
+<div class="displaymath" id="a0000000050">
+    \[  Y' = \Big\{  A \subseteq T^{*}M^{2} : A \cap \big\{  (p,p,v,-v) : p \in M, v \in T^{*}_{p}M \big\}  = \emptyset \Big\} .  \]
+</div>
+<p> More explicitly, \((f,g) \in \tau _{V}\) if and only if </p>
+<div class="displaymath" id="a0000000051">
+    \[  \operatorname {WF}(f \boxtimes g) \cap \big\{  (p,p,v,-v) : p \in M, v \in T^{*}_{p}M \big\}  = \emptyset .  \]
+</div>
+<p> It is easy to see that the conditions of <a href="sect-cat-locality.html#lemma:gpb">Lemma 3.13</a> are verified for \(t \colon \mathscr {P}(T^{*}M^{2}) \to \mathscr {P}(T^{*}M^{2})\) sending \(A\) to \(\operatorname {rev}(A)\), where \(\operatorname {rev} : T^{*}M^{2} \to T^{*}M^{2}\) sends \((p,q,v,w)\) to \((q,p,w,v)\) for \(p,q \in M\), \(v \in T^{*}_{p}M\) and \(w \in T^{*}_{q}M\), so \(\tau _{V}\) is a locality on the underlying set of \(V\). </p>
+<p>Incidentally, we remark that the locality \(\tau _{V}\) defined above on \(V = \mathscr {D}'(M,E)\) can also be seen as an example of pull-back locality (see <a href="sect-cat-locality.html#defn:pull-back">Definition 3.14</a>). Indeed, consider the map </p>
+<div class="displaymath" id="a0000000052">
+    \[  \operatorname {WF} : \mathscr {D}'(M,E) \to \mathscr {P}(T^{*}M)  \]
+</div>
+<p> sending any distribution \(f \in \mathscr {D}'(M,E)\) to its wavefront set \(\operatorname {WF}(f)\), where \(\mathscr {P}(T^{*}M)\) denotes the set of subsets of \(T^{*}M\). Then, it is easy to see that \(\tau _{V}\) is the pull-back of the locality on \(\mathscr {P}(T^{*}M)\) defined in Item <a href="sect-cat-locality.html#item:vb">3</a>. </p>
+
+  </div>
+</div>
+<h2 id="sect:mero">3.4 Pull-back locality on the germs of meromorphic functions with linear poles</h2>
+
+
+<p>                  In <span class="cite">
+	[
+	<a href="sect0002.html#DPS24" >5</a>
+	]
+</span> a Silva space of germs of meromorphic functions in several variables with linear poles was constructed and equipped with a bilinear symmetric relation built from an orthogonality relation by means of a generalised pull-back. This example has not yet been formally treated in the locality setting. </p>
+<p>Let us recall the definition of the space of germs of meromorphic functions. Given a positive integer \(k\), from a countable set \(\mathcal{L}\) of linear mappings \({\mathbb C}^k \to {\mathbb C}\) which does not contain the zero-map, we build the semi-group (without unit) </p>
+<div class="displaymath" id="a0000000053">
+    \[  \mathcal{S}_{\mathcal{L}} \coloneq \{ L_1 \cdot L_2 \cdots L_m \mid L_1, \ldots , L_m \in {\mathcal{L}} , m \in \mathbb {N}\}   \]
+</div>
+<p> generated by the set \(\mathcal{L}\). For an element \(P \colon {\mathbb C}^k \to {\mathbb C}\) of \(\mathcal{S}_{\mathcal{L}}\), and \(n\in \mathbb {N}\) we define the space </p>
+<div class="displaymath" id="a0000000054">
+    \[  \operatorname {Mer}_{P}^{{\mathbb C}} (B_{1/n}({\mathbb C}^k)) \coloneq \left\{ \frac{f}{P} \middle | f \in \operatorname {BHol}^{{\mathbb C}}(B_{1/n}({\mathbb C}^k))\right\} ,  \]
+</div>
+<p> where \(B_{1/n}({\mathbb C}^k) \coloneq \{ z \in {\mathbb C}^k \mid \lVert z \rVert {\lt} 1/n\} \) is the (open) ball of radius \(1/n\) in \({\mathbb C}^k\) and \(\operatorname {BHol}^{\mathbb C}(U)\) is the space of complex valued bounded holomorphic functions on the set \(U\). The topology on \(\operatorname {Mer}_{P}^{{\mathbb C}} (B_{1/n}({\mathbb C}^k))\) is the one turning \(\Phi _{P,n}\colon \operatorname {Mer}_{P}^{{\mathbb C}} (B_{1/n}({\mathbb C}^k)) \to \operatorname {BHol}(B_{1/n}({\mathbb C}^k)), f/P \mapsto f\) into an isomorphism of Banach spaces. </p>
+<p>Define \(P \preceq Q\) if \(P=Q\) or \(Q = P \cdot R\) for \(P,Q,R \in \mathcal{S}_{\mathcal{L}}\). Then \(\mathcal{S}_{\mathcal{L}} \times \mathbb {N}\) admits a partial order via \((P,n) \leq (Q,m) \Leftrightarrow P\preceq Q\) and \(n \leq m\). If \((P,n)\leq (Q,m)\), there is a canonical map \(\iota _{(P,n),(Q,m)} \colon \operatorname {Mer}_{P}^{{\mathbb C}} (B_{1/n}({\mathbb C}^k)) \to \operatorname {Mer}_{Q}^{{\mathbb C}} (B_{1/m}({\mathbb C}^k)), f/P \mapsto (f\cdot (Q/P))|_{B_{1/m}({\mathbb C}^k)} /Q.\) yielding an inductive system \(\left(\operatorname {Mer}_{P}^{{\mathbb C}}(B_{1/n}({\mathbb C}^k))\right)_{P\in \mathcal S_{\mathcal{L}}, n\in \mathbb {N}}\) of Banach spaces. The space of meromorphic germs on \({\mathbb C}^k\) with linear poles in \(\mathcal{L}\) is defined as the locally convex inductive limit of this system </p>
+<div class="displaymath" id="a0000000055">
+    \[  \mathcal{M}_{\mathcal{L}}^{{\mathbb C}}({\mathbb C}^k)\coloneq \lim _{\longrightarrow } \operatorname {Mer}_{P}^{{\mathbb C}} (B_{1/n}({\mathbb C}^k)).  \]
+</div>
+<p> Now \(\mathcal{M}_{\mathcal{L}}^{{\mathbb C}}({\mathbb C}^k)\) is a complex Silva space (see <span class="cite">
+	[
+	<a href="sect0002.html#DPS24" >5</a>
+	, 
+	Prop. 1.9
+	]
+</span>). Embedding \({\mathbb C}^k\) canonically into \({\mathbb C}^{k+1}\) one obtains an inductive system of the spaces \(\mathcal{M}_{\mathcal{L}}^{{\mathbb C}}({\mathbb C}^k)\) which allows one to define the space of meromorphic germs with linear poles in \(\mathcal{L}\) on \({\mathbb C}^\mathbb {N}\) as </p>
+<div class="displaymath" id="a0000000056">
+    \[ \mathcal{M}_{\mathbf{\mathcal{L}}}^{{\mathbb C}}({\mathbb C}^\mathbb {N})=\lim _{k \to \infty } \mathcal{M}_{\mathcal{L}}^{{\mathbb C}}({\mathbb C}^k). \]
+</div>
+<p> Again \(\mathcal{M}_{\mathbf{\mathcal{L}}}^{{\mathbb C}}({\mathbb C}^\mathbb {N})\) is a Silva space as a countable inductive limit of Silva spaces and one studies the real subspace \(\mathcal{M}_{\mathbf{\mathcal{L}}}({\mathbb C}^\mathbb {N})\) of all elements in \(\mathcal{M}_{\mathbf{\mathcal{L}}}^{{\mathbb C}}({\mathbb C}^\mathbb {N})\) sending \(\mathbb {R}^\mathbb {N}\) to real values. </p>
+<p>Fix for every \(k \in \mathbb {N}\) a complex inner product (a sesquilinear form which is linear in the first component) </p>
+<div class="displaymath" id="a0000000057">
+    \[  Q_k\colon {\mathbb C}^k\times {\mathbb C}^k \to {\mathbb C},  \]
+</div>
+<p> that is compatible with the canonical inclusion \(\text{inc}_k \colon {\mathbb C}^k\hookrightarrow {\mathbb C}^{k+1}, k\in \mathbb {N}\), i.e. </p>
+<div class="equation" id="eq:Qiota">
+  <div class="equation_content">
+      \begin{equation} \label{eq:Qiota}Q_{k+1}\circ (\text{inc}_k \times \text{inc}_k)= Q_k,\quad \text{and } e_{k+1} \perp _{Q_{k+1}} \text{Im }\text{inc}_k\quad \forall k\in \mathbb {N}. \end{equation}
+  </div>
+  <span class="equation_label">3.6</span>
+</div>
+<p> Moreover, we shall require for every \(Q_k\) that \(Q_k|_{\mathbb {R}^k \times \mathbb {R}^k}\) is a real inner product. The map \(\text{inc}_k\) induces a canonical surjection \(\text{inc}_k^*\colon ({\mathbb C}^{k+1})^*\hookrightarrow ({\mathbb C}^{k})^*\) by pull-back \(\text{inc}_k^* (L)(v)\coloneq L(\text{inc}_k(v))\) and for any \( L_1\in ({\mathbb C}^{k})^*\), \( L_2\in ({\mathbb C}^{k+1})^*\) we have for the coordinate projection \(\text{pr}_k\) </p>
+<div class="equation" id="eq:iotapr">
+  <div class="equation_content">
+      \begin{equation} \label{eq:iotapr} \left(\mathrm{pr}_k^* (L_1)\right)^* = \text{inc}_k (L_1^*), \quad \left(\text{inc}_k^* (L_2)\right)^* = \mathrm{pr}_k (L_2^*). \end{equation}
+  </div>
+  <span class="equation_label">3.7</span>
+</div>
+<div class="example_thmwrapper theorem-style-definition" id="a0000000058">
+  <div class="example_thmheading">
+    <span class="example_thmcaption">
+    Example
+    </span>
+    <span class="example_thmlabel">3.18</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect-cat-locality.html#a0000000058">#</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="example_thmcontent">
+  <p>For sesquilinear inner products \(Q_k\), we write \(\overline{\cdot }\) for complex conjugation. Then for \(k=1\), \(L_1= \overline{c} e_1^*\), \(L_2=\overline{a}e_1^*+ \overline{b}e_2^*\in ({\mathbb C}^{2})^*\), \(L_1^*=\overline{a} e_1+ \overline{b}e_2\), \(\mathrm{pr}_1^*(L_1)= \overline{c} e_1^*\circ \mathrm{pr}_1= \overline{c} e_1^*+0 e_2^*\), \(\mathrm{pr}_1(L_2^*)=\overline{a} e_1\), \(\mathrm{inc}_1 (L_1^*)= \overline{c}e_1+ 0 e_2\), \(\mathrm{inc}_1^*(L_2)=\overline{a} e_1^*\) so \(\left(\mathrm{pr}_1^* (L_1)\right)^* = \mathrm{inc}_1 (L_1^*)\) and \((\mathrm{inc}_1^*(L_2))^*=\mathrm{pr}_1(L_2^*)\). </p>
+
+  </div>
+</div>
+<p> The inner product \(Q\) induces an inner product on the dual space \(({\mathbb C}^k)^* \) defined by </p>
+<div class="equation" id="duality:scal">
+  <div class="equation_content">
+      \begin{equation} \label{duality:scal} Q^*_k(L_1, L_2)\coloneq \overline{Q_k(L_1^*, L_2^*)}\quad \forall L_1, L_2\in ({\mathbb C}^k)^*. \end{equation}
+  </div>
+  <span class="equation_label">3.8</span>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="defn:depspace">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">3.19</span>
+    <span class="definition_thmtitle">Definition Proposition</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect-cat-locality.html#defn:depspace">#</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p> Let \(f\) be a meromorphic function defined on an open connected subset \(U\) of \({\mathbb C}^k\) for a fixed \(k\in \mathbb {N}\). If there are linear forms \(L_1, \ldots , L_n\) on \({\mathbb C}^k\) and a meromorphic function \(g\) on an open connected subset \(W\) of \({\mathbb C}^n\), such that \(f=g\circ \phi \) on \(U\cap \phi ^{-1}(W)\), where \(\phi =(L_1, \cdots , L_n)\colon {\mathbb C}^k \to {\mathbb C}^n\), We then say that </p>
+<ul class="itemize">
+  <li><p>\(f\) <b class="bfseries"><span style="color:#4C4CB2">depends</span></b> on the linear subspace \(\mathrm{span}(L_1, \cdots , L_n)\). </p>
+</li>
+  <li><p>One can show that there is a smallest subspace with this property generated by some linear forms \(L_1,\cdots , L_n\). We call the smallest linear subspace on which \(f\) depends, \(\mathrm{Dep} (f) = \mathrm{span}(L_1, \cdots , L_n) \subseteq ({\mathbb C}^k)^*\), the <b class="bfseries"><span style="color:#4C4CB2">dependence subspace</span></b> of \(f\) <span class="cite">
+	[
+	<a href="sect0002.html#CGPZ" >3</a>
+	, 
+	Definitions 2.9 and 2.13
+	]
+</span>. </p>
+</li>
+</ul>
+
+  </div>
+</div>
+<p> The set \(\mathbb {V}(({\mathbb C}^k)^*)\) of linear subspaces of \(({\mathbb C}^k)^*\) equipped with the orthogonality of vector spaces induced by \(Q_k\) is a locality set. Write \(U\perp ^Q W\) for the locality relation. We equip the space \(\mathcal{M}_{\mathcal{L}}^{{\mathbb C}}({\mathbb C}^k)\) with the pull-back locality induced by the map </p>
+<div class="displaymath" id="a0000000059">
+    \[ \mathrm{Dep}\colon \mathcal{M}_{\mathcal{L}}^{{\mathbb C}}({\mathbb C}^k)\to {\mathbb V}(({\mathbb C}^k)^*) \]
+</div>
+<p> sending \(f\) to its dependence space. These localities are compatible with the inductive system: if \(f\in \mathcal{M}_{\mathcal{L}}^{{\mathbb C}}({\mathbb C}^k)\), then for the corresponding germ \(f\circ \text{pr}_k\) on \({\mathbb {C}}^{k+1}\), we have \(\mathrm{Dep}(f\circ \text{pr}_k) \subseteq \text{pr}_k^\ast \mathrm{Dep}(f)\) (due to minimality of the dependence space). Moreover, \(f=f\circ \text{pr}_k \circ \text{inc}_k\) implies \(\mathrm{Dep}(f) \subseteq \text{inc}_k^\ast \mathrm{Dep}(f\circ \text{pr}_k)\). Combining these facts we obtain </p>
+<div class="equation" id="<plasTeX.TeXFragment object at 0x10ab157f0>">
+  <div class="equation_content">
+      \begin{equation} \label{eq:Dep_pr} \mathrm{Dep}(f\circ \mathrm{pr}_k)=\mathrm{pr}_k^*\, \mathrm{Dep}(f), \end{equation}
+  </div>
+  <span class="equation_label">3.9</span>
+</div>
+<p> and by <a href="sect-cat-locality.html#eq:iotapr" class="eqref">3.7</a> the map \(\mathrm{pr}_k^*\) preserves \(\perp ^Q\). </p>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:mero_ste_loc">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">3.20</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect-cat-locality.html#lem:mero_ste_loc">#</a>
+    
+    <a class="icon proof" href="sect-cat-locality.html#a0000000060"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p> For \(f_1,f_2\in \mathcal{M}_{\mathbf{\mathcal{L}}}^{{\mathbb C}}({\mathbb C}^\mathbb {N})\) choose \(k\) such that both are represented by germs in \(\mathcal{M}_{\mathcal{L}}^{{\mathbb C}}({\mathbb C}^k)\) and set </p>
+<div class="displaymath" id="a0000000061">
+    \[ f_1\perp _Q f_2:\Longleftrightarrow \mathrm{Dep}(f_1) \perp ^Q \mathrm{Dep}(f_2) \text{ in } ({\mathbb C}^k)^*. \]
+</div>
+<p> This does not depend on the choice of \(k\), and it is a symmetric relation. Hence \((\mathcal{M}_{\mathbf{\mathcal{L}}}^{{\mathbb C}}({\mathbb C}^\mathbb {N}),\perp ^Q)\) is a set-based locality. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000060">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Passing from \(k\) to \(k+1\) replaces \(f_i\) by \(f_i\circ \mathrm{pr}_k\), hence \(\mathrm{Dep}(f_i)\) by \(\mathrm{pr}_k^*\mathrm{Dep}(f_i)\) by ??. Since \(Q_{k+1}^*(\mathrm{pr}_k^*L_1,\mathrm{pr}_k^*L_2)=Q_k^*(L_1,L_2)\) by <a href="sect-cat-locality.html#eq:Qiota" class="eqref">3.6</a> and <a href="sect-cat-locality.html#eq:iotapr" class="eqref">3.7</a>, orthogonality is unchanged, so the relation is independent of \(k\). Symmetry follows from \(Q_k^*(L_2,L_1)=\overline{Q_k^*(L_1,L_2)}\). </p>
+
+  </div>
+</div>
+<h2 id="sect:nice_prop">3.5 Induced functors between categories of categorical localities</h2>
+
+<p>In this section we establish the following structural properties of locality categories. </p>
+<div class="restatedtheoremb_thmwrapper theorem-style-plain" id="a0000000062">
+  <div class="restatedtheoremb_thmheading">
+    <span class="restatedtheoremb_thmcaption">
+    Theorem B
+    </span>
+    <span class="restatedtheoremb_thmtitle">Functoriality and adjunction lifting</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect-cat-locality.html#a0000000062">#</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="restatedtheoremb_thmcontent">
+  <p> Strong symmetric monoidal functors preserving monomorphisms induce functors between locality categories. Moreover, under appropriate assumptions, symmetric monoidal adjunctions lift to adjunctions between the corresponding locality categories.</p>
+
+  </div>
+</div>
+<p>We prove these by showing the following statements for a finitely complete category \({\mathscr {C}}\): </p>
+<ol class="enumerate">
+  <li id="a0000000063"><p><b class="bfseries">Functoriality.</b> A strong symmetric monoidal functor \(F\colon {\mathscr {C}}\to \mathcal{D}\) preserving monomorphisms induces a functor </p>
+<div class="displaymath" id="a0000000064">
+    \[  \mathrm{Loc}_\ell (F) : \mathrm{Loc}({\mathscr {C}}) \to \mathrm{Loc}(\mathcal{D}),  \]
+</div>
+<p> while a lax symmetric monoidal functor \(G : \mathcal{D} \to {\mathscr {C}}\) preserving monomorphisms induces a functor </p>
+<div class="displaymath" id="a0000000065">
+    \[  \mathrm{Loc}_r(G) : \mathrm{Loc}(\mathcal{D}) \to \mathrm{Loc}({\mathscr {C}}).  \]
+</div>
+</li>
+  <li id="a0000000066"><p><b class="bfseries">Adjunction lifting.</b> If \(F \dashv G\) is a monoidal adjunction, then the induced functors satisfy </p>
+<div class="displaymath" id="a0000000067">
+    \[  \mathrm{Loc}_\ell (F) \dashv \mathrm{Loc}_r(G),  \]
+</div>
+<p> i.e. the adjunction lifts from the base categories to the corresponding locality categories. </p>
+</li>
+  <li id="a0000000068"><p><b class="bfseries">Concrete realisation.</b> In the case of the adjunction between sets and vector spaces, </p>
+<div class="displaymath" id="a0000000069">
+    \[  F : \mathbf{Set} \dashv {}_{\Bbbk }\mathbf{Vect} : G,  \]
+</div>
+<p> locality structures are transported explicitly via: </p>
+<ul class="itemize">
+  <li><p>pullback along the canonical bilinear map \(\beta _V \colon V \times V \to V \otimes _{\Bbbk }V\) for \(\mathrm{Loc}_r(G)\), </p>
+</li>
+  <li><p>linear span of the image for \(\mathrm{Loc}_\ell (F)\). </p>
+</li>
+</ul>
+</li>
+
+<div class="remark_thmwrapper theorem-style-definition" id="a0000000070">
+  <div class="remark_thmheading">
+    <span class="remark_thmcaption">
+    Remark
+    </span>
+    <span class="remark_thmlabel">3.21</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect-cat-locality.html#a0000000070">#</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="remark_thmcontent">
+  <p>The locality construction is <b class="bfseries">not</b> invariant under passage to the opposite category: monomorphisms in \({\mathscr {C}}^\mathrm{op}\) correspond to epimorphisms in \({\mathscr {C}}\). Thus \(\operatorname{Loc}({\mathscr {C}}^\mathrm{op})\) is naturally related to a dual theory of symmetric quotient objects rather than to \(\operatorname{Loc}({\mathscr {C}})^\mathrm{op}\). We do not pursue this dual theory here. </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:locality-pushforward">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">3.22</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect-cat-locality.html#def:locality-pushforward">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect-cat-locality.html#def:loccat">Definition 3.2</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Loc.Functorₗ" class="lean_decl">Loc.Functorₗ</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   Let \({\mathscr {C}}\) and \({\mathscr {D}}\) be two symmetric monoidal categories and let \(F \colon {\mathscr {C}}\to {\mathscr {D}}\) be a strong symmetric monoidal functor preserving monomorphisms. Define the functor \(\operatorname{Loc}_{\mathcal{l}}(F) : \operatorname{Loc}({\mathscr {C}}) \to \operatorname{Loc}({\mathscr {D}})\) sending the triple \((X,T_{X},i_{X})\) to \((F(X), T_{F(X)}, i_{F(X)})\), where the categorical locality \((T_{F(X)}, i_{F(X)})\) is given as the morphism </p>
+<div class="displaymath" id="a0000000071">
+         <img src="images/img-0009.png" class="tikzcd-bitmap" alt="Commutative diagram">
+ </div>
+<p> in \({\mathscr {D}}\), and sending a morphism \(f : (X,T_{X},i_{X}) \to (X',T_{X'},i_{X'})\) to \(F(f)\). </p>
+
+  </div>
+</div>
+<p>This defines indeed a functor. First, \(i_{F(X)}=\varphi ^F(X,X)^{-1}\circ F(i_X)\) is a monomorphism, since \(F\) preserves monomorphisms and \(\varphi ^F(X,X)\) is an isomorphism. Since \(F\) is symmetric and \(\tau _{X,X}\) restricts to \(T_X\) and \(T_X\), we have </p>
+<div class="displaymath" id="a0000000072">
+    \begin{align*}  \tau _{F(X),F(X)}\circ \varphi ^F(X,X)^{-1}\circ F(i_X) & = \varphi ^F(X,X)^{-1}\circ F(\tau _{X,X})\circ F(i_X) \\ & = \varphi ^F(X,X)^{-1}\circ F(i_X)\circ F\left(\tau _{X,X}|_{T_X}^{T_X}\right)\\ & = i_{F(X)}\circ F\left( \tau _{X,X}|_{T_X}^{T_X} \right), \end{align*}
+</div>
+<p> hence \((T_{F(X)},i_{F(X)})\) is a categorical locality on \(F(X)\). Let now \(f\colon \mathbf X\to \mathbf X'\) be a morphism in \(\operatorname{Loc}({\mathscr {C}})\), i.e. \((f\otimes _{\mathscr {C}}f)\circ i_X = i_{X'}\circ f^{\otimes _{\mathscr {C}}2}|_{T_X}^{T_{X'}}\). By naturality of \(\varphi ^F\) we obtain </p>
+<div class="displaymath" id="a0000000073">
+    \begin{align*}  (F(f)\otimes _{\mathscr {D}}F(f))\circ i_{F(X)} & = \varphi ^F(X’,X’)^{-1}\circ F(f\otimes _{\mathscr {C}}f)\circ F(i_X)\\ & = \varphi ^F(X’,X’)^{-1}\circ F(i_{X'})\circ F\bigl(f^{\otimes _{\mathscr {C}}2}|_{T_X}^{T_{X'}}\bigr) = i_{F(X')}\circ F\bigl(f^{\otimes _{\mathscr {C}}2}|_{T_X}^{T_{X'}}\bigr), \end{align*}
+</div>
+<p> so \(F(f)\) is a morphism \(\operatorname{Loc}_\ell (F)(\mathbf X)\to \operatorname{Loc}_\ell (F)(\mathbf X')\). Compatibility with identities and composition is inherited from \(F\). </p>
+<div class="definition_thmwrapper theorem-style-definition" id="definition:locr">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">3.23</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect-cat-locality.html#definition:locr">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect-cat-locality.html#def:loccat">Definition 3.2</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Loc.Functorᵣ" class="lean_decl">Loc.Functorᵣ</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   Let \({\mathscr {C}}\) and \({\mathscr {D}}\) be two symmetric monoidal categories with \({\mathscr {C}}\) finitely complete, and let \(G\colon {\mathscr {D}}\to {\mathscr {C}}\) be a lax symmetric monoidal functor preserving monomorphisms. Define the functor \(\operatorname{Loc}_{\mathcal{r}}(G)\colon \operatorname{Loc}({\mathscr {D}}) \to \operatorname{Loc}({\mathscr {C}})\) sending \((Y,T_{Y},i_{Y})\) to \((G(Y), T_{G(Y)}, i_{G(Y)})\), where \((T_{G(Y)}, i_{G(Y)})\) is given by the pull-back </p>
+<div class="displaymath" id="a0000000074">
+         <img src="images/img-0010.png" class="tikzcd-bitmap" alt="Commutative diagram">
+ </div>
+<p> in \({\mathscr {C}}\), and sending a morphism \(g \colon (Y,T_{Y},i_{Y}) \to (Y',T_{Y'},i_{Y'})\) to \(G(g)\). </p>
+
+  </div>
+</div>
+<div class="remark_thmwrapper theorem-style-definition" id="a0000000075">
+  <div class="remark_thmheading">
+    <span class="remark_thmcaption">
+    Remark
+    </span>
+    <span class="remark_thmlabel">3.24</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect-cat-locality.html#a0000000075">#</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="remark_thmcontent">
+  <p>Note that \(i_{G(Y)}\) in <a href="sect-cat-locality.html#definition:locr">Definition 3.23</a> is a monomorphism, since the pull-back of a monomorphism is a monomorphism (see <span class="cite">
+	[
+	<a href="sect0002.html#MR0202787" >17</a>
+	, 
+	Prop. I.7.1
+	]
+</span>). </p>
+
+  </div>
+</div>
+<p> To see that this functor is indeed well defined, we use the universal property of the pull-back square in <a href="sect-cat-locality.html#definition:locr">Definition 3.23</a> twice. </p>
+<p><em>Objects.</em> Since \(G\) is symmetric lax monoidal, naturality and symmetry give </p>
+<div class="displaymath" id="a0000000076">
+    \begin{align*}  \varphi ^G(Y,Y)\circ \tau _{G(Y),G(Y)}\circ i_{G(Y)} & = G(\tau _{Y,Y})\circ \varphi ^G(Y,Y)\circ i_{G(Y)} = G(\tau _{Y,Y}\circ i_{Y})\circ p_Y \\ & = G(i_Y)\circ G(\tau _{Y,Y}|_{T_Y}^{T_Y})\circ p_Y. \end{align*}
+</div>
+<p> By the pull-back property there is a (unique) morphism \(\sigma \colon T_{G(Y)}\to T_{G(Y)}\) with \(i_{G(Y)}\circ \sigma =\tau _{G(Y),G(Y)}\circ i_{G(Y)}\), i.e. \(\tau _{G(Y),G(Y)}\) restricts to \(T_{G(Y)}\). Hence \((T_{G(Y)},i_{G(Y)})\) is a categorical locality on \(G(Y)\). </p>
+<p><em>Morphisms.</em> Let \(g\colon \mathbf Y\to \mathbf Y'\) be a morphism in \(\operatorname{Loc}({\mathscr {D}})\), i.e. \((g\otimes _{\mathscr {D}}g)\circ i_Y = i_{Y'}\circ g^{\otimes _{\mathscr {D}}2}|_{T_Y}^{T_{Y'}}\). By the pull-back property of the square defining \(T_{G(Y')}\), \(G(g)\) is a locality morphism as soon as \(\varphi ^G(Y',Y')\circ (G(g)\otimes _{\mathscr {C}}G(g))\circ i_{G(Y)}\) factors through \(G(i_{Y'})\). By naturality of \(\varphi ^G\), </p>
+<div class="displaymath" id="a0000000077">
+    \begin{align*}  \varphi ^G(Y’,Y’)\circ (G(g)\otimes _{\mathscr {C}}G(g))\circ i_{G(Y)} & = G(g\otimes _{\mathscr {D}}g)\circ \varphi ^G(Y,Y)\circ i_{G(Y)}= G(g\otimes _{\mathscr {D}}g)\circ G(i_Y)\circ p_Y \\ & = G(i_{Y'})\circ G\bigl(g^{\otimes _{\mathscr {D}}2}|_{T_Y}^{T_{Y'}}\bigr)\circ p_Y . \end{align*}
+</div>
+<p> Hence there is a (unique) morphism \((G(g)\otimes _{\mathscr {C}}G(g))|_{T_{G(Y)}}^{T_{G(Y')}}\colon T_{G(Y)}\to T_{G(Y')}\) with \(i_{G(Y')}\circ (G(g)\otimes _{\mathscr {C}}G(g))|_{T_{G(Y)}}^{T_{G(Y')}} = (G(g)\otimes _{\mathscr {C}}G(g))\circ i_{G(Y)}\) and \( p_{Y'}\circ (G(g)\otimes _{\mathscr {C}}G(g))|_{T_{G(Y)}}^{T_{G(Y')}} = G\bigl(g^{\otimes _{\mathscr {D}}2}|_{T_Y}^{T_{Y'}}\bigr)\circ p_Y , \) so \(G(g)\) is a morphism \(\operatorname{Loc}_r(G)(\mathbf Y)\to \operatorname{Loc}_r(G)(\mathbf Y')\). We state and prove <a href="sect0001.html#thmB">Theorem B</a> in the following form: </p>
+<div class="liftedadjunctiontheorem_thmwrapper theorem-style-plain" id="lemma:adjoints">
+  <div class="liftedadjunctiontheorem_thmheading">
+    <span class="liftedadjunctiontheorem_thmcaption">
+    Theorem
+    </span>
+    <span class="liftedadjunctiontheorem_thmlabel">B'</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect-cat-locality.html#lemma:adjoints">#</a>
+    
+    <a class="icon proof" href="sect-cat-locality.html#a0000000078"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect-cat-locality.html#def:locality-pushforward">Definition 3.22</a></li>
+          
+          <li><a href="sect-cat-locality.html#definition:locr">Definition 3.23</a></li>
+          
+          <li><a href="section-preliminaries.html#def:restr">Definition 2.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Loc.Functor.adjoint" class="lean_decl">Loc.Functor.adjoint</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="liftedadjunctiontheorem_thmcontent">
+  <p>   Let \({\mathscr {C}}\) and \({\mathscr {D}}\) be symmetric monoidal categories, with \({\mathscr {C}}\) finitely complete. Let \(F\colon {\mathscr {C}}\to {\mathscr {D}}\) and \(G\colon {\mathscr {D}}\to {\mathscr {C}}\) be a monoidal adjoint pair \(F\dashv G\), where \(F\) is strong symmetric monoidal, \(G\) is lax symmetric monoidal, and \(F\) preserves monomorphisms. Then the induced functors </p>
+<div class="displaymath" id="a0000000079">
+    \[  \operatorname{Loc}_{\ell }(F)\colon \operatorname{Loc}({\mathscr {C}})\to \operatorname{Loc}({\mathscr {D}}) \text{ and } \operatorname{Loc}_{r}(G)\colon \operatorname{Loc}({\mathscr {D}})\to \operatorname{Loc}({\mathscr {C}})  \]
+</div>
+<p> form an adjoint pair \( \operatorname{Loc}_{\ell }(F) \dashv \operatorname{Loc}_{r}(G)\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000078">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Let \(\mathbf{X}\in \operatorname{Loc}({\mathscr {C}})\), \(\mathbf{Y}\in \operatorname{Loc}({\mathscr {D}})\). Since \(G\) is a right adjoint, it preserves monomorphisms, so <a href="sect-cat-locality.html#definition:locr">Definition 3.23</a> applies. Write \(p_Y\colon T_{G(Y)}\to G(T_Y)\) for the left vertical arrow in that pullback square. By the pullback property, a map \(g\colon X\to G(Y)\) is a locality morphism \(\mathbf{X}\to \operatorname{Loc}_r(G)(\mathbf{Y})\) if and only if \(\varphi ^G(Y,Y)\circ (g\otimes _{\mathscr {C}}g)\) restricts to \(i_X\) and \(G(i_Y)\). </p>
+<p>Let \(f\colon F(X)\to Y\) and let \(g\coloneqq t(X,Y)f\colon X\to G(Y)\) be its transpose. Using naturality of \(\varphi ^G\), monoidality and naturality of \(\eta \), and the formula for transposition, we obtain </p>
+<div class="displaymath" id="a0000000080">
+    \begin{align*}  \varphi ^G(Y,Y)\circ (g\otimes _{\mathscr {C}}g)\circ i_X & = G(f\otimes _{\mathscr {D}}f)\circ \varphi ^G(F(X),F(X))\circ (\eta (X)\otimes _{\mathscr {C}}\eta (X))\circ i_X \\ & = G(f\otimes _{\mathscr {D}}f)\circ G\left(\varphi ^F(X,X)^{-1}\right)\circ \eta (X\otimes _{\mathscr {C}}X)\circ i_X \\ & = G(f\otimes _{\mathscr {D}}f)\circ G\left( \varphi ^F(X,X)^{-1} \right)\circ GF(i_X)\circ \eta (T_X) \\ & = G((f\otimes _{\mathscr {D}}f)\circ i_{F(X)})\circ \eta (T_X) \\ & = t(T_X,Y\otimes _{\mathscr {D}}Y)\bigl((f\otimes _{\mathscr {D}}f)\circ i_{F(X)}\bigr). \end{align*}
+</div>
+<p>If \(f\otimes _{\mathscr {D}}f\) restricts to \(T_{F(X)}\) and \(T_Y\), the calculation and naturality of \(t\) in its second argument give </p>
+<div class="displaymath" id="a0000000081">
+    \[  \varphi ^G(Y,Y)\circ (g\otimes _{\mathscr {C}}g)\circ i_X = G(i_Y)\circ t(T_X,T_Y)\bigl((f\otimes _{\mathscr {D}}f)|_{T_{F(X)}}^{T_Y}\bigr).  \]
+</div>
+<p> By the pullback property, \(g\otimes _{\mathscr {C}}g\) restricts to \(T_X\) and \(T_{G(Y)}\), with </p>
+<div class="displaymath" id="a0000000082">
+    \[  p_Y\circ (g\otimes _{\mathscr {C}}g)|_{T_X}^{T_{G(Y)}} = t(T_X,T_Y)\bigl((f\otimes _{\mathscr {D}}f)|_{T_{F(X)}}^{T_Y}\bigr).  \]
+</div>
+<p> Conversely, suppose that \(g\otimes _{\mathscr {C}}g\) restricts to \(T_X\) and \(T_{G(Y)}\). Set \(a\coloneqq t(T_X,T_Y)^{-1}\bigl(p_Y\circ (g\otimes _{\mathscr {C}}g)|_{T_X}^{T_{G(Y)}}\bigr)\). By the calculation, the pullback square, and naturality of \(t\), we have </p>
+<div class="displaymath" id="a0000000083">
+    \[  t(T_X,Y\otimes _{\mathscr {D}}Y)\bigl((f\otimes _{\mathscr {D}}f)\circ i_{F(X)}\bigr) = G(i_Y)\circ p_Y\circ (g\otimes _{\mathscr {C}}g)|_{T_X}^{T_{G(Y)}} = t(T_X,Y\otimes _{\mathscr {D}}Y)(i_Y\circ a).  \]
+</div>
+<p> Since \(t(T_X,Y\otimes _{\mathscr {D}}Y)\) is injective, \((f\otimes _{\mathscr {D}}f)\circ i_{F(X)}=i_Y\circ a\). Thus \(a\) is the required restriction of \(f\otimes _{\mathscr {D}}f\). Therefore \(t(X,Y)\) restricts to a bijection \(\mathbf{t}(\mathbf{X},\mathbf{Y})\colon \operatorname{Hom}_{\operatorname{Loc}({\mathscr {D}})}\bigl(\operatorname{Loc}_\ell (F)(\mathbf{X}),\mathbf{Y}\bigr) \xrightarrow {\  \cong \  } \operatorname{Hom}_{\operatorname{Loc}({\mathscr {C}})}\bigl(\mathbf{X},\operatorname{Loc}_r(G)(\mathbf{Y})\bigr)\). The bijection \(\mathbf{t}\) inherits naturality from \(t\), since the lifted functors act by \(F\) and \(G\) on morphisms. </p>
+
+  </div>
+</div>
+<div class="example_thmwrapper theorem-style-definition" id="example:set.vect">
+  <div class="example_thmheading">
+    <span class="example_thmcaption">
+    Example
+    </span>
+    <span class="example_thmlabel">3.25</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect-cat-locality.html#example:set.vect">#</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="example_thmcontent">
+  <p> Let \({\mathscr {C}}= \operatorname{{{\bf \operatorname {\mathbf{Set}}}}}\) be the symmetric monoidal category of sets endowed with the tensor product given by the Cartesian product and the braiding given by the usual flip, given in <a href="sect-cat-locality.html#example:set">Example 3.4</a> and let \({\mathscr {D}}= {}_{\Bbbk }\operatorname{{{\bf \operatorname {\mathbf{Vect}}}}}\) be the symmetric monoidal category of vector spaces over a field \(\Bbbk \) endowed with the usual tensor product \(\otimes _{\Bbbk }\) and the braiding given by the usual flip. As in the case of sets, a categorical locality on a vector space \(V\) can (and will) be simply denoted by a vector subspace \(T_{V} \subseteq V \otimes _{\Bbbk } V\), so we will omit to mention the inclusion map \(i_{V}\). </p>
+<p>Let \(G\colon {}_{\Bbbk }\operatorname{{{\bf \operatorname {\mathbf{Vect}}}}}\to \operatorname{{{\bf \operatorname {\mathbf{Set}}}}}\) be the forgetful functor and let \(F \colon \operatorname{{{\bf \operatorname {\mathbf{Set}}}}}\to {}_{\Bbbk }\operatorname{{{\bf \operatorname {\mathbf{Vect}}}}}\) be its left adjoint, <i class="itshape">i.e.</i> the functor sending a set to the free \(\Bbbk \)-vector space it generates and a map of sets to its linear extension between the free vector spaces determined by the sets. It is easy to see that \(F\) preserves monomorphisms, \(F\) is strong monoidal, \(G\) is lax monoidal and the adjunction is monoidal. Then, by <a href="sect-cat-locality.html#lemma:adjoints">Theorem B'</a>, the functor \(\operatorname{Loc}_{\mathcal{l}}(F) : \operatorname{Loc}({\mathscr {C}}) \to \operatorname{Loc}({\mathscr {D}})\) is left adjoint to the functor \(\operatorname{Loc}_{\mathcal{r}}(G) : \operatorname{Loc}({\mathscr {D}}) \to \operatorname{Loc}({\mathscr {C}})\). Explicitly, we have for both functors the following </p>
+<ul class="itemize">
+  <li><p>\(\operatorname{Loc}_{\mathcal{r}}(G)\) sends a pair \((V,T_{V})\) with \(V\) a vector space and a vector subspace \(T_{V} \subseteq V \otimes _{\Bbbk } V\) to the pair \((V, \tau _{V})\), where we also write \(V\) for the underlying set of the vector space \(V\) and \(\tau _{V} = \beta _{V}^{-1}(T_{V}) \subseteq V \times V\) is the inverse image of \(T_{V}\) under the canonical bilinear map \(\beta _{V} \colon V \times V \to V \otimes _{\Bbbk } V\). </p>
+</li>
+  <li><p>\(\operatorname{Loc}_{\mathcal{l}}(F)\) sends a pair \((X,\tau _{X})\) with \(X\) a set and \(\tau _{X} \subseteq X \times X\) to the pair \((V, T_{V})\), where \(V = \operatorname {span}_{\Bbbk } \langle X \rangle \) denotes the vector space generated by the basis \(X\) and \(T_{V}=\operatorname {span}_{\Bbbk } \langle \beta _V(\tau _X) \rangle \subseteq V \otimes _{\Bbbk } V\) is the vector subspace spanned by the image of \(\tau _{X}\) under the canonical isomorphism \(\operatorname {span}_{\Bbbk } \langle X \times X \rangle \to \operatorname {span}_{\Bbbk } \langle X \rangle \otimes _{\Bbbk } \operatorname {span}_{\Bbbk } \langle X \rangle \). </p>
+</li>
+</ul>
+
+  </div>
+</div>
+<h2 id="sect:rel_polar">3.6 Polar objects</h2>
+
+<div class="definition_thmwrapper theorem-style-definition" id="def:left.adm">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">3.26</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect-cat-locality.html#def:left.adm">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect-cat-locality.html#defn:cat_locality">Definition 3.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Locality.IsAdmissible" class="lean_decl">Locality.IsAdmissible</a></li>
+          
+          <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Locality.Admissible" class="lean_decl">Locality.Admissible</a></li>
+          
+          <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Locality.Polar" class="lean_decl">Locality.Polar</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   Let \((X,T_X,i_X)\) be in \(\operatorname{Loc}({\mathscr {C}})\) and \(i\colon Y\hookrightarrow X\) be a fixed monomorphism into \(X\). </p>
+<ul class="itemize">
+  <li><p>We say that \(j\in {\mathscr {C}}/X\) is <b class="bfseries"><span style="color:#4C4CB2">admissible</span></b> relative to \(i\) if \(j\otimes _{\mathscr {C}}i\) factors through \(i_X\). We denote by \(\operatorname {Adm}_{i_X}(i)\) the full subcategory of admissible arrows. </p>
+</li>
+  <li>
+<p>The <b class="bfseries"><span style="color:#4C4CB2">polar</span></b> \(i^\circ \colon Y^\circ \to X\) of \(i\) is the terminal object in \(\operatorname {Adm}_{i_X}(i)\) whenever it exists. </p>
+</li>
+</ul>
+
+  </div>
+</div>
+<p> In other words, the polar \(i^\circ \) of \(i\) is the unique admissible morphism such that every other admissible \(j\in {\mathscr {C}}/X\) factors through it. We note that this immediately implies that \(i^\circ \) itself is a monomorphism. Indeed, let \(f,g\in {\mathscr {C}}/Y^\circ \) and suppose that \(i^\circ \circ f = i^\circ \circ g\). Then, \(i^\circ \circ f\) is itself admissible since </p>
+<div class="displaymath" id="a0000000084">
+    \[  (i^\circ \circ f)\otimes _{\mathscr {C}}i = (i^\circ \otimes _{\mathscr {C}}i)\circ (f\otimes _{\mathscr {C}}\operatorname {id}_Y) = i_X\circ u\circ (f\otimes _{\mathscr {C}}\operatorname {id}_Y)  \]
+</div>
+<p> where \(u\colon Y^\circ \otimes _{\mathscr {C}}Y\to T_X\) is the morphism factorizing \(i^\circ \otimes _{\mathscr {C}}i\). Therefore, we have the following diagram: </p>
+<div class="displaymath" id="a0000000085">
+         <img src="images/img-0011.png" class="tikzcd-bitmap" alt="Commutative diagram">
+ </div>
+<p> That is, both \(f\) and \(g\) are morphisms in \(\operatorname {Adm}_{i_X}(i)\) from \(i^\circ \circ f\) to \(i^\circ \). Since \(i^\circ \) is final, this implies that \(f=g\), i.e., \(i^\circ \) is a monomorphism. </p>
+<p><a href="sect-cat-locality.html#def:left.adm">Definition 3.26</a> actually refers to left-admissibility (resp. left polar). Right-admissibility (resp. right-polar) can be defined in a similar way. Given the symmetry condition on localities left- and right-admissibility turn out to be equivalent. We establish this in Lemma <a href="sect-cat-locality.html#lem:leftrightpolar">3.27</a> below. </p>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:leftrightpolar">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">3.27</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect-cat-locality.html#lem:leftrightpolar">#</a>
+    
+    <a class="icon proof" href="sect-cat-locality.html#a0000000086"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect-cat-locality.html#def:left.adm">Definition 3.26</a></li>
+          
+          <li><a href="sect-cat-locality.html#defn:cat_locality">Definition 3.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Locality.admissible_iff_rightAdmissible" class="lean_decl">Locality.admissible_iff_rightAdmissible</a></li>
+          
+          <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Locality.hasTerminal_admissible_iff_rightAdmissible" class="lean_decl">Locality.hasTerminal_admissible_iff_rightAdmissible</a></li>
+          
+          <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Locality.polarIsoRightPolar" class="lean_decl">Locality.polarIsoRightPolar</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>   Let \(i \colon Y \to X\) be a monomorphism into \(X\) in a symmetric monoidal category \({\mathscr {C}}\), where \(X\) is endowed with a categorical locality \(i_X\colon T_X\to X\otimes X\). Then the left and right polar objects of \(Y\), whenever they exist, are isomorphic. In particular, the left polar exists if and only if the right polar exists. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000086">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Let us denote by \({}^\circ i\) the right polar of \(i\). Let \(j\colon Z\to X\) be left admissible and let \(u\) be the morphism factorizing \(j\otimes _{{\mathscr {C}}} i\), i.e., such that \(j\otimes _{{\mathscr {C}}} i = i_X\circ u\). Let \(\tau ^{{\mathscr {C}}}_{Y, Z}\colon Y\otimes _{{\mathscr {C}}}Z \longrightarrow Z\otimes _{{\mathscr {C}}}Y\) denote the braiding. The morphism \(i\otimes _{\mathscr {C}}j\) factors through \(i_X\) via \(\tau |_{T_X}^{T_X}\circ u\circ \tau ^{{\mathscr {C}}}_{Y,Z}\). </p>
+<p>By naturality of the braiding \( i\otimes _{\mathscr {C}}j = \tau ^{{\mathscr {C}}}_{X,X}\circ (j\otimes _{\mathscr {C}}i)\circ \tau ^{{\mathscr {C}}}_{Y,Z} \) so that </p>
+<div class="displaymath" id="a0000000087">
+    \begin{align*}  i\otimes _{\mathscr {C}}j & = \tau _{X,X}\circ i_X\circ u\circ \tau ^{{\mathscr {C}}}_{Y,Z} \\ & = i_X\circ \tau |_{T_X}^{T_X}\circ u\circ \tau ^{{\mathscr {C}}}_{Y,Z}. \end{align*}
+</div>
+<p> Thus, \(j\) is also right admissible. The same argument can be repeated for the opposite direction, i.e., showing that every right-admissible monomorphism is also left admissible. This defines an equivalence of categories between left and right admissible monomorphisms relative to the same \(i\in \operatorname {Mono}({\mathscr {C}}/X)\), thus establishing the result. </p>
+
+  </div>
+</div>
+<p>We now give several examples of polars and their constructions. </p>
+<div class="example_thmwrapper theorem-style-definition" id="example:set2">
+  <div class="example_thmheading">
+    <span class="example_thmcaption">
+    Example
+    </span>
+    <span class="example_thmlabel">3.28</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect-cat-locality.html#example:set2">#</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="example_thmcontent">
+  <p> Let \(\operatorname{{{\bf \operatorname {\mathbf{Set}}}}}\) be the symmetric monoidal category of sets endowed with the tensor product given by the Cartesian product and the braiding given by the usual flip, given in <a href="sect-cat-locality.html#example:set">Example 3.4</a>. Given a subset \(Y\) of a set \(X\) endowed with a (categorical) locality \(T_X\), then the polar of \(Y\) coincides with the polar set \(Y^{\perp }:=\{ x\in X : Y \times \{ x\}  \subseteq T_X \subseteq X\times X \} \) defined in <span class="cite">
+	[
+	<a href="sect0002.html#CGPZ" >3</a>
+	, 
+	Definition 2.1
+	]
+</span>. </p>
+
+  </div>
+</div>
+<div class="example_thmwrapper theorem-style-definition" id="a0000000088">
+  <div class="example_thmheading">
+    <span class="example_thmcaption">
+    Example
+    </span>
+    <span class="example_thmlabel">3.29</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect-cat-locality.html#a0000000088">#</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="example_thmcontent">
+  <p>Consider the symmetric monoidal category of vector spaces \(_{\Bbbk }\operatorname{{{\bf \operatorname {\mathbf{Vect}}}}}\) in <a href="sect-cat-locality.html#example:vectorspace">Example 3.6</a>. A categorical locality on a vector space \(V\) is a monomorphism \(i_V\colon T_V\to V\otimes V\), i.e. \(T_V\) is a linear subspace stable under the tensor flip. Let \( W \subseteq V\) be a linear subspace, then its polar is the union of all linear subspaces \(U \subseteq V\) such that \(U\otimes W\to V\otimes V\) factors through \(T_V\). This condition is stable under linear combinations, whence \(W^\circ = \{ v \in V : v\otimes w \in T_V,\  \forall w\in W\} \) is a subobject in \(_{\Bbbk }\operatorname{{{\bf \operatorname {\mathbf{Vect}}}}}\), i.e. a vector subspace of \(V\). </p>
+
+  </div>
+</div>
+<div class="example_thmwrapper theorem-style-definition" id="ex:polar">
+  <div class="example_thmheading">
+    <span class="example_thmcaption">
+    Example
+    </span>
+    <span class="example_thmlabel">3.30</span>
+    <span class="example_thmtitle">Polars may not always exist</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect-cat-locality.html#ex:polar">#</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="example_thmcontent">
+  <p> A simple counterexample can be constructed by considering the full subcategory \(\mathbf{OddFinSet}\) of the (skeletal) category \(\mathbf{FinSet}\) of finite sets, consisting of those with odd cardinality. Consider the object \(3=1\sqcup 1\sqcup 1\) and let \(a, b, c\colon 1 \to 3\) be the inclusions. Consider the locality \(i_3 \colon 3 \to 3 \times 3\) uniquely specified by </p>
+<div class="displaymath" id="a0000000089">
+    \[  i_3\circ a \coloneqq (a, a),\quad i_3\circ b\coloneqq (a, b),\quad i_3\circ c\coloneqq (b, a).  \]
+</div>
+<p>Consider the category \(\operatorname {Adm}_{i_3}(a)\). It’s objects are \(j\in \mathbf{OddFinSet}/3\) such that there is a morphism \(j\times a\to i_3\). In particular, \(a\) and \(b\) are admissible, by definition. </p>
+<p>Finally, suppose that the polar \(a^\circ \) exists. Since it is monic, it must be one of either \(a, b, c\) or \(\mathrm{id}_3\). However, \(c\) is not admissible. If \(a^\circ = a\) then we get a morphism \(a\to b\), that is a commutative triangle </p>
+<div class="displaymath" id="a0000000090">
+         <img src="images/img-0012.png" class="tikzcd-bitmap" alt="Commutative diagram">
+ </div>
+<p> which by finality of \(1\), implies that the vertical arrow has to be the identity morphism, implying \(a=b\) which is a contradiction. The same argument holds if \(a^\circ =b\), therefore \(a^\circ =\mathrm{id}_3\), but this is impossible since this last arrow is not admissible. </p>
+
+  </div>
+</div>
+<h2 id="sect:rel_cat_loc">3.7 Relative categorical localities</h2>
+
+<p>In light of <a href="sect-cat-locality.html#ex:polar">Example 3.30</a>, we now assume that every polar we consider to exist. </p>
+<div class="definition_thmwrapper theorem-style-definition" id="definition:f-loc">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">3.31</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect-cat-locality.html#definition:f-loc">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect-cat-locality.html#def:left.adm">Definition 3.26</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Loc.IsRelative" class="lean_decl">Loc.IsRelative</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   Let \({\mathscr {C}}\) be a symmetric monoidal category, let \({\mathscr {D}}\) be a category, and let \(G \colon {\mathscr {D}}\to {\mathscr {C}}\) be a functor. Define a <b class="bfseries"><span style="color:#4C4CB2">relative categorical locality</span></b> (or more simply, a <b class="bfseries"><span style="color:#4C4CB2">\(G\)-locality</span></b>) on an object \(Y\) of \({\mathscr {D}}\) as a locality \((T_{G(Y)},i_{G(Y)})\) of \(G(Y)\) in \({\mathscr {C}}\) such that, for every monomorphism \(i\in {\mathscr {C}}/G(Y)\), there is a monomorphism \(j\in {\mathscr {D}}/Y\) such that the polar \(i^\circ \) is isomorphic to \(G(j)\). </p>
+
+  </div>
+</div>
+<p>Equivalently, we may specify that \(G(j)\) lies in \(\operatorname {Adm}_{i_{G(Y)}}(i)\) and that it is also terminal. </p>
+<div class="definition_thmwrapper theorem-style-definition" id="definition:f-loc-cat">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">3.32</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect-cat-locality.html#definition:f-loc-cat">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect-cat-locality.html#definition:f-loc">Definition 3.31</a></li>
+          
+          <li><a href="sect-cat-locality.html#def:loccat">Definition 3.2</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Loc.Relative" class="lean_decl">Loc.Relative</a></li>
+          
+          <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Loc.Relative.Hom" class="lean_decl">Loc.Relative.Hom</a></li>
+          
+          <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Loc.Relative.instCategory" class="lean_decl">Loc.Relative.instCategory</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   Let \({\mathscr {C}}\) be a symmetric monoidal category, let \({\mathscr {D}}\) be a category, and let \(G : {\mathscr {D}}\to {\mathscr {C}}\) be a functor. Define the category \(\operatorname{Loc}_{G}({\mathscr {D}})\) whose objects are all triples \((Y,T_{G(Y)},i_{G(Y)})\) with \(Y\) an object of \({\mathscr {D}}\) and \((T_{G(Y)},i_{G(Y)})\) a \(G\)-locality on \(Y\), and whose space of morphisms from a triple \((Y,T_{G(Y)},i_{G(Y)})\) to \((Y',T_{G(Y')},i_{G(Y')})\) is formed by the set of all morphisms \(g : Y \to Y'\) in \({\mathscr {D}}\) such that \(G(g)\) is a morphism from \((G(Y),T_{G(Y)},i_{G(Y)})\) to \((G(Y'),T_{G(Y')},i_{G(Y')})\) in \(\operatorname{Loc}({\mathscr {C}})\). The composition of morphisms of \(\operatorname{Loc}_{G}({\mathscr {D}})\) is induced by the composition of \({\mathscr {D}}\). </p>
+
+  </div>
+</div>
+<p>In the following we recall the notion of locality vector spaces from <span class="cite">
+	[
+	<a href="sect0002.html#CGPZ" >3</a>
+	, 
+	Definition 3.8
+	]
+</span> and interpret it in the categorical setting. </p>
+<div class="definition_thmwrapper theorem-style-definition" id="def:set-loc-vect">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">3.33</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect-cat-locality.html#def:set-loc-vect">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/SetLocVect" class="lean_decl">SetLocVect</a></li>
+          
+          <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/SetLocVect.polarSet" class="lean_decl">SetLocVect.polarSet</a></li>
+          
+          <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/SetLocVect.instCategory" class="lean_decl">SetLocVect.instCategory</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>  The category \({}_{\Bbbk }\mathbf{LocVect}\) of set-based locality vector spaces<a class="footnote" href="#a0000000091">
+  <sup class="footnotemark">1</sup>
+</a> formed by all pairs \((V,\tau _{V})\) where \(V\) is a \(\Bbbk \)-vector space and \(\tau _{V} \subseteq V \times V\) is a locality on the underlying set of \(V\) (see <a href="sect-cat-locality.html#example:set">Example 3.4</a>) satisfying that the polar set \(W^{\circ }\) with respect to \(\tau _{V}\) is a vector subspace of \(V\) for all subsets \(W \subseteq V\). </p>
+
+  </div>
+</div>
+<div class="example_thmwrapper theorem-style-definition" id="example:locvect">
+  <div class="example_thmheading">
+    <span class="example_thmcaption">
+    Example
+    </span>
+    <span class="example_thmlabel">3.34</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect-cat-locality.html#example:locvect">#</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="example_thmcontent">
+  <p> Consider the symmetric monoidal category \({\mathscr {C}}= \operatorname{{{\bf \operatorname {\mathbf{Set}}}}}\), <a href="sect-cat-locality.html#example:set">Example 3.4</a> and \({\mathscr {D}}= {}_{\Bbbk }\operatorname{{{\bf \operatorname {\mathbf{Vect}}}}}\) the category of vector spaces over a field \(\Bbbk \). Let \(G \colon {}_{\Bbbk }\operatorname{{{\bf \operatorname {\mathbf{Vect}}}}}\to \operatorname{{{\bf \operatorname {\mathbf{Set}}}}}\) be the forgetful functor. Then, \(\operatorname{Loc}_{G}({\mathscr {D}})\) is precisely the category \({}_{\Bbbk }\mathbf{LocVect}\). In particular, the polars are linear subspaces since they are by definition isomorphic to an object obtained from applying the forgetful functor to a monomorphism in \(_{\Bbbk }\operatorname{{{\bf \operatorname {\mathbf{Vect}}}}}\). This justifies the adjective <em>set-based</em> locality vector space. </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:mero-loc-vect">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">3.35</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect-cat-locality.html#lem:mero-loc-vect">#</a>
+    
+    <a class="icon proof" href="sect-cat-locality.html#a0000000092"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p> Let \(\mathcal{M}_{\mathcal{L}}({\mathbb C}^k)\) be the real vector space of meromorphic germs with linear poles and the locality relation from <a href="sect-cat-locality.html#lem:mero_ste_loc">Lemma 3.20</a>. Then the pair \((\mathcal{M}_{\mathcal{L}}({\mathbb C}^k),\perp ^Q) \in {}_\mathbb {R}\mathbf{LocVect}\) i.e. it is a set-based locality vector space. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000092">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>We already know from <a href="sect-cat-locality.html#lem:mero_ste_loc">Lemma 3.20</a> that the data defines a set-based locality. It remains to show that the polar of every subset is a vector subspace. We recall some standard properties of dependence spaces, cf. <span class="cite">
+	[
+	<a href="sect0002.html#GaPaZ24" >11</a>
+	, 
+	Section 2.3
+	]
+</span>, </p>
+<div class="displaymath" id="a0000000093">
+    \[  \mathrm{Dep}(0)=\{ 0\} , \text{ and } \mathrm{Dep}(\lambda f+\mu g) \subseteq \text{span}_{\mathbb {C}}(\mathrm{Dep}(f)\cup \mathrm{Dep}(g)),\quad \lambda ,\mu \in {\mathbb {C}}.  \]
+</div>
+<p> If \(g,f\) depend on subspaces of \((\mathbb {C}^k)^\ast \) of different dimensions, the inclusion is to be understood as an inclusion in a common dual space. </p>
+<p>The first identity is clear. To show the inclusion, assuming that \(f\) depends on a subspace \(U\) and \(g\) depends on a subspace \(W\), then both \(f\) and \(g\), and hence their linear combinations, depend on \(U\) and \(W\) (or a smaller subspace). Minimality of the dependence space then gives the desired inclusion. </p>
+<p>Let \(S\subseteq \mathcal{M}_{\mathcal{L}}({\mathbb C}^k)\) and consider its polar </p>
+<div class="displaymath" id="a0000000094">
+    \[  S^\circ := \left\{  f: f\perp _Q s \text{ for every }s\in S \right\} .  \]
+</div>
+<p> Clearly \(0\in S^\circ \). Let \(f,g\in S^\circ \) and let \(\lambda ,\mu \in \mathbb R\). For every \(s\in S\), we have \(\mathrm{Dep}(f) \perp _Q \mathrm{Dep}(s) \) and \(\mathrm{Dep}(g) \perp _Q \mathrm{Dep}(s)\). Therefore \(\mathrm{span}_\mathbb {R}(\mathrm{Dep}(f)\cup \mathrm{Dep}(g)) \perp _Q \mathrm{Dep}(s)\). By the above it follows that \(\mathrm{Dep}(\lambda f+\mu g) \perp _Q \mathrm{Dep}(s)\) whence \(\lambda f+\mu g\in S^\circ \). We conclude that \(S^\circ \) is a vector subspace, and the assertion follows. </p>
+
+  </div>
+</div>
+
+</div> <!--main-text -->
+<footer id="footnotes">
+<ol>
+  <li id="a0000000091">we use the adjective set-based to distinguish it from the categorical locality vector spaces from <a href="sect-cat-locality.html#ex:locaVS_new">Example 3.10</a>.</li>
+</ol>
+</footer>
+</div> <!-- content-wrapper -->
+</div> <!-- content -->
+</div> <!-- wrapper -->
+
+<nav class="prev_up_next">
+  <svg  id="showmore-minus" class="icon icon-eye-minus showmore"><use xlink:href="symbol-defs.svg#icon-eye-minus"></use></svg>
+
+  <svg  id="showmore-plus" class="icon icon-eye-plus showmore"><use xlink:href="symbol-defs.svg#icon-eye-plus"></use></svg>
+
+  <a href="section-preliminaries.html" title="Preliminaries"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
+</a>
+  <a href="index.html" title="Categorical Localities"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
+</a>
+  <a href="sect-locvect_comparisom.html" title="Two categories of locality vector spaces"><svg  class="icon icon-arrow-right "><use xlink:href="symbol-defs.svg#icon-arrow-right"></use></svg>
+</a>
+</nav>
+
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<script type="text/javascript" src="js/plastex.js"></script>
+<script type="text/javascript" src="js/svgxuse.js"></script>
+<script type="text/javascript" src="js/js.cookie.min.js"></script>
+<script type="text/javascript" src="js/showmore.js"></script>
+</body>
+</html>

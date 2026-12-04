@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  MathJax = { 
+    tex: {
+		    inlineMath: [['$','$'], ['\\(','\\)']]
+	} }
+</script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js">
+</script>
+<meta name="generator" content="plasTeX" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Categorical Localities: Two categories of locality vector spaces</title>
+<link rel="next" href="sect-summability.html" title="Summability of locality morphisms" />
+<link rel="prev" href="sect-cat-locality.html" title="Categorical locality" />
+<link rel="up" href="index.html" title="Categorical Localities" />
+<link rel="stylesheet" href="styles/theme-white.css" />
+<link rel="stylesheet" href="styles/amsthm.css" />
+<link rel="stylesheet" href="styles/showmore.css" />
+<link rel="stylesheet" href="styles/blueprint.css" />
+<link rel="stylesheet" href="styles/extra_styles.css" />
+</head>
+
+<body>
+<header>
+<svg  id="toc-toggle" class="icon icon-list-numbered "><use xlink:href="symbol-defs.svg#icon-list-numbered"></use></svg>
+<h1 id="doc_title"><a href="index.html">Categorical Localities</a></h1>
+</header>
+
+<div class="wrapper">
+<nav class="toc">
+<ul class="sub-toc-0">
+<li class="">
+  <a href="sect0001.html"><span class="toc_ref">1</span> <span class="toc_entry">Introduction</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0001.html#a0000000009"><span class="toc_ref"></span> <span class="toc_entry">Acknowledgements:</span></a>
+ </li>
+<li class="">
+  <a href="sect0001.html#a0000000010"><span class="toc_ref"></span> <span class="toc_entry">Tool and computational resource disclosure:</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="section-preliminaries.html"><span class="toc_ref">2</span> <span class="toc_entry">Preliminaries</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="section-preliminaries.html#a0000000011"><span class="toc_ref">2.1</span> <span class="toc_entry">Notation</span></a>
+ </li>
+<li class="">
+  <a href="section-preliminaries.html#subsection:recall"><span class="toc_ref">2.2</span> <span class="toc_entry">Monoidal categories</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-2">
+     <li class="">
+  <a href="section-preliminaries.html#a0000000012"><span class="toc_ref"></span> <span class="toc_entry">Basic category theory</span></a>
+ </li>
+<li class="">
+  <a href="section-preliminaries.html#a0000000013"><span class="toc_ref"></span> <span class="toc_entry">Intersections and unions of subobjects.</span></a>
+ </li>
+<li class="">
+  <a href="section-preliminaries.html#a0000000014"><span class="toc_ref"></span> <span class="toc_entry">Monoidal categories</span></a>
+ </li>
+<li class="">
+  <a href="section-preliminaries.html#a0000000015"><span class="toc_ref"></span> <span class="toc_entry">Symmetric monoidal category</span></a>
+ </li>
+<li class="">
+  <a href="section-preliminaries.html#a0000000016"><span class="toc_ref"></span> <span class="toc_entry">Monoidal functors</span></a>
+ </li>
+
+  </ul>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect-cat-locality.html"><span class="toc_ref">3</span> <span class="toc_entry">Categorical locality</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect-cat-locality.html#sect:symm_mon"><span class="toc_ref">3.1</span> <span class="toc_entry">Symmetric monoidal structure on the category of categorical localities</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-2">
+     <li class="">
+  <a href="sect-cat-locality.html#a0000000017"><span class="toc_ref"></span> <span class="toc_entry">Step 1: The tensor product of two categorical localities is a categorical locality.</span></a>
+ </li>
+<li class="">
+  <a href="sect-cat-locality.html#a0000000018"><span class="toc_ref"></span> <span class="toc_entry">Step 2: The tensor product is well defined on morphisms.</span></a>
+ </li>
+<li class="">
+  <a href="sect-cat-locality.html#a0000000019"><span class="toc_ref"></span> <span class="toc_entry">Step 3: The tensor unit is a categorical locality.</span></a>
+ </li>
+<li class="">
+  <a href="sect-cat-locality.html#a0000000020"><span class="toc_ref"></span> <span class="toc_entry">Step 4: The associator, unit constraints and symmetry are locality morphisms.</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect-cat-locality.html#Sec:gpull-back_v2CAT"><span class="toc_ref">3.2</span> <span class="toc_entry">Localities, slice categories and the Grothendieck construction</span></a>
+ </li>
+<li class="">
+  <a href="sect-cat-locality.html#a0000000021"><span class="toc_ref">3.3</span> <span class="toc_entry">Examples of categorical localities</span></a>
+ </li>
+<li class="">
+  <a href="sect-cat-locality.html#a0000000022"><span class="toc_ref"></span> <span class="toc_entry">Basic examples</span></a>
+ </li>
+<li class="">
+  <a href="sect-cat-locality.html#sect:mero"><span class="toc_ref">3.4</span> <span class="toc_entry">Pull-back locality on the germs of meromorphic functions with linear poles</span></a>
+ </li>
+<li class="">
+  <a href="sect-cat-locality.html#sect:nice_prop"><span class="toc_ref">3.5</span> <span class="toc_entry">Induced functors between categories of categorical localities</span></a>
+ </li>
+<li class="">
+  <a href="sect-cat-locality.html#sect:rel_polar"><span class="toc_ref">3.6</span> <span class="toc_entry">Polar objects</span></a>
+ </li>
+<li class="">
+  <a href="sect-cat-locality.html#sect:rel_cat_loc"><span class="toc_ref">3.7</span> <span class="toc_entry">Relative categorical localities</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class=" active current">
+  <a href="sect-locvect_comparisom.html"><span class="toc_ref">4</span> <span class="toc_entry">Two categories of locality vector spaces</span></a>
+ </li>
+<li class="">
+  <a href="sect-summability.html"><span class="toc_ref">5</span> <span class="toc_entry">Summability of locality morphisms</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect-summability.html#a0000000023"><span class="toc_ref">5.1</span> <span class="toc_entry">Locality-enriched categories</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect-obstruction.html"><span class="toc_ref">6</span> <span class="toc_entry">An obstruction to antisymmetrisation</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html"><span class="toc_ref">7</span> <span class="toc_entry">Bibliography</span></a>
+ </li>
+<li ><a href="dep_graph_document.html">Dependency graph</a></li>
+</ul>
+</nav>
+
+<div class="content">
+<div class="content-wrapper">
+
+
+<div class="main-text">
+<h1 id="sect:locvect_comparisom">4 Two categories of locality vector spaces</h1>
+<p> We have obtained two categories of locality vector spaces, one known construction that we discussed in <a href="sect-cat-locality.html#example:locvect">Example 3.34</a> and the categorical construction in <a href="sect-cat-locality.html#ex:locaVS_new">Example 3.10</a>. In this section we use a functor adjunction to mediate between the two categories. </p>
+<div class="proposition_thmwrapper theorem-style-plain" id="la:new_adjunction">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">4.1</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect-locvect_comparisom.html#la:new_adjunction">#</a>
+    
+    <a class="icon proof" href="sect-locvect_comparisom.html#a0000000095"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect-cat-locality.html#def:set-loc-vect">Definition 3.33</a></li>
+          
+          <li><a href="sect-cat-locality.html#def:loccat">Definition 3.2</a></li>
+          
+          <li><a href="section-preliminaries.html#def:restr">Definition 2.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/SetLocVect.Lβ" class="lean_decl">SetLocVect.Lβ</a></li>
+          
+          <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/SetLocVect.Rβ" class="lean_decl">SetLocVect.Rβ</a></li>
+          
+          <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/SetLocVect.betaAdjunction" class="lean_decl">SetLocVect.betaAdjunction</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>   For a vector space \(V \in {}_{\Bbbk }\operatorname{{{\bf \operatorname {\mathbf{Vect}}}}}\), let \(\beta _V\colon V\times V\to V\otimes _{\Bbbk }V, \beta _V (v,w)= v\otimes w\) be the canonical bilinear map. Define two functors on objects via </p>
+<div class="displaymath" id="a0000000096">
+    \begin{align*}  L_\beta \colon {}_{\Bbbk }\mathbf{LocVect}& \to \operatorname{Loc}(_{\Bbbk }\operatorname{{{\bf \operatorname {\mathbf{Vect}}}}}) , L_\beta (V,\tau _V) := \left( V,\operatorname {span}_{\Bbbk }\langle \beta _V(\tau _V)\rangle \right),\\ R_\beta \colon \operatorname{Loc}(_{\Bbbk }\operatorname{{{\bf \operatorname {\mathbf{Vect}}}}})& \to {}_{\Bbbk }\mathbf{LocVect}, \  R_\beta (V,T_V) := \left( V,\beta _V^{-1}(T_V)\right). \end{align*}
+</div>
+<p> and on morphisms as the identity. Then \(L_\beta \) is left adjoint to \(R_\beta \). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000095">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Let us prove first that both assignments make sense on objects. </p>
+<p><b class="bfseries">Step 1: \(L_\beta \) makes sense on objects.</b> Let \((V,\tau _V)\in {}_{\Bbbk }\mathbf{LocVect}\). Since \(\tau _V\) is symmetric, the subspace \(\operatorname {span}_{\Bbbk }\langle \beta _V(\tau _V)\rangle \subseteq V\otimes _{\Bbbk }V \) is stable under the tensor flip \(V\otimes V\to V\otimes V\). Hence \(L_\beta (V,\tau _V)\) is an object of \(\operatorname{Loc}(_{\Bbbk }\operatorname{{{\bf \operatorname {\mathbf{Vect}}}}})\). </p>
+<p><b class="bfseries">Step 2: \(R_\beta \) makes sense on objects.</b> Conversely, let \((V,T_V)\in \operatorname{Loc}(_{\Bbbk }\operatorname{{{\bf \operatorname {\mathbf{Vect}}}}})\). Since \(T_V\) is symmetric, \(\beta _V^{-1}(T_V)\subseteq V\times V \) is a symmetric relation. Moreover, if \(S\subseteq V\), then the polar </p>
+<div class="displaymath" id="a0000000097">
+    \[  S^{\circ }:= \{ v\in V:(v,s)\in \beta _V^{-1}(T_V)\text{ for all }s\in S\}   \]
+</div>
+<p> is a vector subspace of \(V\). Indeed, if \(v_1,v_2\in S^\circ \) and \(\lambda ,\mu \in {\Bbbk }\), then for every \(s\in S\) we have \(v_1\otimes s,\;  v_2\otimes s\in T_V\). Since \(T_V\) is a vector subspace, \( (\lambda v_1+\mu v_2)\otimes s = \lambda (v_1\otimes s)+\mu (v_2\otimes s) \in T_V\). Thus \(\lambda v_1+\mu v_2\in S^\circ \). Hence \(R_\beta (V,T_V)\) is an object of \({}_{\Bbbk }\mathbf{LocVect}\). </p>
+<p><b class="bfseries">Step 3: The functors make sense on morphisms.</b> Both functors act as the identity on the underlying linear maps. More explicitly, if \(f\colon (V,\tau _V)\longrightarrow (W,\tau _W) \) is a morphism in \({}_{\Bbbk }\mathbf{LocVect}\), then \((v,w)\in \tau _V \rightarrow (f(v),f(w))\in \tau _W\). Therefore \((f\otimes f)(v\otimes w)=f(v)\otimes f(w) \in \operatorname {span}_{\Bbbk }\langle \beta _W(\tau _W)\rangle \) for every \((v,w)\in \tau _V\). By linearity, \((f\otimes f)\left(\operatorname {span}_{\Bbbk }\langle \beta _V(\tau _V)\rangle \right) \subseteq \operatorname {span}_{\Bbbk }\langle \beta _W(\tau _W)\rangle ,\) so \(f\) is a morphism \(L_\beta (V,\tau _V)\to L_\beta (W,\tau _W)\) in \(\operatorname{Loc}(_{\Bbbk }\operatorname{{{\bf \operatorname {\mathbf{Vect}}}}})\). </p>
+<p>Similarly, if\(f\colon (V,T_V)\to (W,T_W)\)is a morphism in \(\operatorname{Loc}(_{\Bbbk }\operatorname{{{\bf \operatorname {\mathbf{Vect}}}}})\), then \((f\otimes f)(T_V)\subseteq T_W\). Hence, if \((v,w)\in \beta _V^{-1}(T_V)\), then \(f(v)\otimes f(w) = (f\otimes f)(v\otimes w) \in T_W,\) so \((f(v),f(w))\in \beta _W^{-1}(T_W)\). Thus \(f\) is a morphism \(R_\beta (V,T_V)\to R_\beta (W,T_W) \) in \({}_{\Bbbk }\mathbf{LocVect}\). </p>
+<p><b class="bfseries">Step 4: Adjunction.</b> Let \((V,\tau _V)\in {}_{\Bbbk }\mathbf{LocVect}\) and \((W,T_W)\in \operatorname{Loc}(_{\Bbbk }\operatorname{{{\bf \operatorname {\mathbf{Vect}}}}})\). We claim that the identity assignment on linear maps induces a natural bijection </p>
+<div class="displaymath" id="a0000000098">
+    \[  \operatorname{Hom}_{\operatorname{Loc}(_{\Bbbk }\operatorname{{{\bf \operatorname {\mathbf{Vect}}}}})} \bigl( L_\beta (V,\tau _V),(W,T_W) \bigr) \cong \operatorname{Hom}_{{}_{\Bbbk }\mathbf{LocVect}} \bigl( (V,\tau _V),R_\beta (W,T_W) \bigr).  \]
+</div>
+<p> A linear map \(f\colon V\to W\) is a morphism \(L_\beta (V,\tau _V)\to (W,T_W)\) in \(\operatorname{Loc}(_{\Bbbk }\operatorname{{{\bf \operatorname {\mathbf{Vect}}}}})\) if and only if \((f\otimes f) \left( \operatorname {span}_{\Bbbk }\langle \beta _V(\tau _V)\rangle \right) \subseteq T_W. \) Since the source subspace is generated by tensors \(v\otimes w\) with \((v,w)\in \tau _V\), this is equivalent to requiring that \(f(v)\otimes f(w)\in T_W \) for all \((v,w)\in \tau _V\). But this condition is precisely \((f(v),f(w))\in \beta _W^{-1}(T_W)\) for all \((v,w)\in \tau _V\), which says that \(f\colon (V,\tau _V)\to R_\beta (W,T_W)\) is a morphism in \({}_{\Bbbk }\mathbf{LocVect}\). Thus the two hom-sets are naturally identified, and hence \(L_\beta \dashv R_\beta \). </p>
+<p>The unit of the adjunction at \((V,\tau _V)\) is the identity linear map </p>
+<div class="displaymath" id="a0000000099">
+    \[  (V,\tau _V) \longrightarrow R_\beta L_\beta (V,\tau _V) = \left( V,\beta _V^{-1} \operatorname {span}_{\Bbbk }\langle \beta _V(\tau _V)\rangle \right),  \]
+</div>
+<p> which is well-defined because \(\tau _V \subseteq \beta _V^{-1} \operatorname {span}_{\Bbbk }\langle \beta _V(\tau _V)\rangle \). The counit at \((W,T_W)\) is the identity linear map \(L_\beta R_\beta (W,T_W) = \left(W,\operatorname {span}_{\Bbbk }\langle \beta _W(\beta _W^{-1}(T_W))\rangle \right)\to (W,T_W),\) which is well-defined because \(\operatorname {span}_{\Bbbk }\langle \beta _W(\beta _W^{-1}(T_W)) \rangle \subseteq T_W\). The triangular identities follow immediately since both unit and counit are identity maps on the underlying vector spaces. </p>
+
+  </div>
+</div>
+<p> The functor adjunction allows us to relate the notion of locality vector space from <span class="cite">
+	[
+	<a href="sect0002.html#CGPZ" >3</a>
+	]
+</span> to elements in \(\operatorname{Loc}(_{\Bbbk }\operatorname{{{\bf \operatorname {\mathbf{Vect}}}}})\), i.e. categorical localities. To this end, we recall now the following well-known result (see <span class="cite">
+	[
+	<a href="sect0002.html#MR1921816" >7</a>
+	, 
+	Theorem 1.1
+	]
+</span>). </p>
+<div class="lemma_thmwrapper theorem-style-plain" id="thm:adjoints">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">4.2</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect-locvect_comparisom.html#thm:adjoints">#</a>
+    
+    <a class="icon proof" href="sect-locvect_comparisom.html#a0000000100"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Aus" class="lean_decl">Aus</a></li>
+          
+          <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Bas" class="lean_decl">Bas</a></li>
+          
+          <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/AusBas.equivalence" class="lean_decl">AusBas.equivalence</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>  Let \({\mathscr {A}}\) and \({\mathscr {B}}\) be two categories, and \(L \colon {\mathscr {A}}\to {\mathscr {B}}\) and \(R :{\mathscr {B}}\to {\mathscr {A}}\) two functors. Assume that \(L\) is left adjoint to \(R\). Let \(\operatorname{{{\bf \operatorname {\mathbf{Aus}}}}}(L,R)\) (resp., \(\operatorname{{{\bf \operatorname {\mathbf{Bas}}}}}(L,R)\)) be the full subcategory of \({\mathscr {A}}\) (resp., \({\mathscr {B}}\)) formed by all objects \(X\) (resp., \(Y\)) satisfying that the natural morphism \(X \to R(L(X))\) (resp., \(L(R(Y)) \to Y\)) induced from the adjunction is an isomorphism. Then \(L\) and \(R\) restrict to quasi-inverse functors \(L|_{\operatorname{{{\bf \operatorname {\mathbf{Aus}}}}}(L,R)} \colon \operatorname{{{\bf \operatorname {\mathbf{Aus}}}}}(L,R) \to \operatorname{{{\bf \operatorname {\mathbf{Bas}}}}}(L,R)\) and \(R|_{\operatorname{{{\bf \operatorname {\mathbf{Bas}}}}}(L,R)} \colon \operatorname{{{\bf \operatorname {\mathbf{Bas}}}}}(L,R) \to \operatorname{{{\bf \operatorname {\mathbf{Aus}}}}}(L,R)\), respectively. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000100">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>The triangle identities imply that the counit at \(LX\) is inverse to \(L\) applied to the unit at \(X\) whenever that unit is invertible. Dually, the unit at \(RY\) is inverse to \(R\) applied to the counit at \(Y\) whenever that counit is invertible. The adjoints therefore restrict to the two full subcategories. Their restricted unit and counit are isomorphisms, giving the equivalence. </p>
+
+  </div>
+</div>
+<p> The full subcategory \(\operatorname{{{\bf \operatorname {\mathbf{Aus}}}}}(L,R)\) of \({\mathscr {A}}\) is called the <b class="bfseries"><span style="color:#4C4CB2">Auslander class</span></b> and the full subcategory \(\operatorname{{{\bf \operatorname {\mathbf{Bas}}}}}(L,R)\) of \({\mathscr {B}}\) is called the <b class="bfseries"><span style="color:#4C4CB2">Bass class</span></b> of the adjoint pair \((L,R)\). </p>
+<p>We use the functors discussed in this and the previous section to relate the two notions of locality. First, the functor \(F\colon \operatorname{{{\bf \operatorname {\mathbf{Set}}}}}\to {}_{\Bbbk }\operatorname{{{\bf \operatorname {\mathbf{Vect}}}}}\) assigning to a set its free \({\Bbbk }\)-vector space induces </p>
+<div class="displaymath" id="a0000000101">
+    \[  \operatorname{Loc}_\ell (F)\colon \operatorname{Loc}(\operatorname{{{\bf \operatorname {\mathbf{Set}}}}})\to \operatorname{Loc}(_{\Bbbk }\operatorname{{{\bf \operatorname {\mathbf{Vect}}}}}), (X,\tau )\mapsto \left({\Bbbk }^{(X)},\operatorname {span}_{\Bbbk }\{ [x]\otimes [y] \colon (x,y)\in \tau _X\} \right).  \]
+</div>
+<p> This linearisation procedure lies behind the construction of a locality vector space from a locality base described in Example <a href="sect-cat-locality.html#example:vect-span">3.16</a>. Second, for a set-based locality vector space \((V,\tau _V)\in {}_{\Bbbk }\mathbf{LocVect}\) (see Example <a href="sect-cat-locality.html#example:locvect">3.34</a>), one has the same-underlying-vector-space linearisation </p>
+<div class="displaymath" id="a0000000102">
+    \[  L_\beta (V,\tau _V) = \left(V, \operatorname {span}_{\Bbbk }\{ v\otimes w:(v,w)\in \tau _V\} \right).  \]
+</div>
+<p> The next example shows that the functor adjunction \(L_\beta \dashv R_\beta \) does not induce a equivalence of categories. For our purposes the point is that there is no natural equivalence between the categorical definition of locality vector spaces and the definition of locality vector spaces put forward in <span class="cite">
+	[
+	<a href="sect0002.html#CGPZ" >3</a>
+	]
+</span>. </p>
+<div class="example_thmwrapper theorem-style-definition" id="ex:loc-notinimage">
+  <div class="example_thmheading">
+    <span class="example_thmcaption">
+    Example
+    </span>
+    <span class="example_thmlabel">4.3</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect-locvect_comparisom.html#ex:loc-notinimage">#</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="example_thmcontent">
+  <p> Let \({\Bbbk }=\mathbb {R}\) and let \(V=\mathbb {R}^2\) with basis \(e_1,e_2\). Consider the three subspaces </p>
+<div class="displaymath" id="a0000000103">
+    \begin{align*}  L_1=\mathbb {R}e_1,\qquad L_2=\mathbb {R}e_2,\qquad L_3=\mathbb {R}(e_1+e_2). \end{align*}
+</div>
+<p> Define a symmetric relation \(\tau \subseteq V\times V\) by declaring </p>
+<div class="displaymath" id="a0000000104">
+    \begin{align*}  v\perp _\tau w :\Leftrightarrow \text{either } v=0, \text{ or } w=0 \text{ or there exists } i\in \{ 1,2,3\}  \text{such that }v,w\in L_i. \end{align*}
+</div>
+<p> Thus two non-zero vectors are local when they lie on the same one of the three lines \(L_i\). We check that \((V,\tau )\) is a set-based locality vector space. For \(v\in V\), consider the set </p>
+<div class="displaymath" id="a0000000105">
+    \begin{align*}  v^{\circ }:=\{ w\in V: v\perp _\tau w\} . \end{align*}
+</div>
+<p> Then \(0^{\circ }=V\). If \(0\neq v\in L_i\), then \(v^{\circ }=L_i\). If \(v\notin L_1\cup L_2\cup L_3\), then \(v^{\circ }=\{ 0\} \). Hence the polar of any subset \(S\subseteq V\), </p>
+<div class="displaymath" id="a0000000106">
+    \[  S^{\circ }:=\bigcap _{v\in S}v^{\circ },  \]
+</div>
+<p> is an intersection of subspaces among \(V, L_1, L_2, L_3, \{ 0\} \). Therefore \(S^{\circ }\) is always a vector subspace of \(V\). Thus \((V,\tau ) \in {}_{\Bbbk }\mathbf{LocVect}\). </p>
+<p>This locality does not arise from a categorical locality \(T\subseteq V\otimes V\) via pullback along the canonical bilinear map \(\beta _V\colon V\times V\longrightarrow V\otimes V, \beta _V(v,w)= v\otimes w.\) Suppose, for contradiction, that there exists a vector subspace \( T\subseteq V\otimes V \) such that \(\tau =\beta _V^{-1}(T)\). Since \(\{ (e_1,e_1), (e_2,e_2), (e_1+e_2,e_1+e_2)\}  \subseteq \tau \), we have \(\{ e_1\otimes e_1,e_2\otimes e_2, (e_1+e_2)\otimes (e_1+e_2)\} \subseteq T\). Now \(T\) is a linear subspace, it follows that </p>
+<div class="displaymath" id="a0000000107">
+    \[  (e_1+e_2)\otimes (e_1+e_2) - e_1\otimes e_1 - e_2\otimes e_2 \in T.  \]
+</div>
+<p> Expanding the left-hand side gives \(e_1\otimes e_2+e_2\otimes e_1\in T\). Consequently, </p>
+<div class="displaymath" id="a0000000108">
+    \[  (e_1+2e_2)\otimes (e_1+2e_2) = e_1\otimes e_1 + 2(e_1\otimes e_2+e_2\otimes e_1) + 4e_2\otimes e_2 \in T.  \]
+</div>
+<p> Therefore \((e_1+2e_2,e_1+2e_2)\in \beta _V^{-1}(T)=\tau \). But \(e_1+2e_2\) does not belong to any of the three distinguished lines \(L_i, i=1,2,3.\) Hence, by definition of \(\tau \), \((e_1+2e_2,e_1+2e_2)\notin \tau \), a contradiction. </p>
+<p>Therefore there is no vector subspace \(T\subseteq V\otimes V\) such that \(\tau =\beta _V^{-1}(T)\). Thus \((V,\tau )\) is a set-based locality vector space which is not representable by an object of \(\operatorname{Loc}(\operatorname{{{\bf \operatorname {\mathbf{Vect}}}}}_\mathbb R)\) via \(R_\beta \). </p>
+
+  </div>
+</div>
+<div class="example_thmwrapper theorem-style-definition" id="a0000000109">
+  <div class="example_thmheading">
+    <span class="example_thmcaption">
+    Example
+    </span>
+    <span class="example_thmlabel">4.4</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect-locvect_comparisom.html#a0000000109">#</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="example_thmcontent">
+  <p>Let \(V=\mathbb {R}^2\) with basis \(e_1,e_2\), and consider the subspace </p>
+<div class="displaymath" id="a0000000110">
+    \[  T := \mathrm{span}_\mathbb {R}\{ e_1\otimes e_2-e_2\otimes e_1\}  \subseteq V\otimes V.  \]
+</div>
+<p> Since the tensor flip acts on \(T\) by multiplication by \(-1\), the pair \((V,T)\) is an object of \(\operatorname{Loc}(_\mathbb {R}\operatorname{{{\bf \operatorname {\mathbf{Vect}}}}})\). Note that \(T\) contains no nonzero decomposable tensors: For \( v=ae_1+be_2, w=ce_1+de_2\) if </p>
+<div class="displaymath" id="a0000000111">
+    \[  v\otimes w = \lambda (e_1\otimes e_2-e_2\otimes e_1).  \]
+</div>
+<p> Comparing coefficients gives \(ac=bd=0, ad=\lambda , bc=-\lambda \). If \(\lambda \neq 0\), then \(a,b,c,d\) are all nonzero, contradicting \(ac=bd=0\). Hence \(\lambda =0\), so \(v\otimes w=0\). As every categorical locality in the image of \(L_\beta \) is spanned by decomposable tensors and \(T\) does not contain nonzero decomposable tensors, \((V,T)\) is not in the image of \(L_\beta \). </p>
+
+  </div>
+</div>
+<div class="remark_thmwrapper theorem-style-definition" id="a0000000112">
+  <div class="remark_thmheading">
+    <span class="remark_thmcaption">
+    Remark
+    </span>
+    <span class="remark_thmlabel">4.5</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect-locvect_comparisom.html#a0000000112">#</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="remark_thmcontent">
+  <p>We continue with the general setting of <a href="sect-locvect_comparisom.html#la:new_adjunction">Proposition 4.1</a>. By <a href="sect-locvect_comparisom.html#thm:adjoints">Lemma 4.2</a>, the functors \(R_\beta \colon \operatorname{Loc}({}_{{\Bbbk }}\operatorname{{{\bf \operatorname {\mathbf{Vect}}}}}) \to {}_{\Bbbk }\mathbf{LocVect}\) and \(L_\beta \colon {}_{\Bbbk }\mathbf{LocVect} \to \operatorname{Loc}({}_{{\Bbbk }}\operatorname{{{\bf \operatorname {\mathbf{Vect}}}}})\) restrict to equivalences </p>
+<div class="displaymath" id="a0000000113">
+    \[ R_\beta |_{\operatorname{{{\bf \operatorname {\mathbf{Bas}}}}}} \colon \operatorname{{{\bf \operatorname {\mathbf{Bas}}}}}\Big(L_\beta ,R_\beta \Big)\to \operatorname{{{\bf \operatorname {\mathbf{Aus}}}}}\Big(L_\beta ,R_\beta \Big) \text{ and } L_\beta |_{\operatorname{{{\bf \operatorname {\mathbf{Aus}}}}}}\colon \operatorname{{{\bf \operatorname {\mathbf{Aus}}}}}\Big(L_\beta ,R_\beta \Big)\to \operatorname{{{\bf \operatorname {\mathbf{Bas}}}}}\Big(L_\beta ,R_\beta \Big) \]
+</div>
+<p> respectively between the Auslander class and the Bass class of the adjoint pair. </p>
+<p>As noted in the proof of <a href="sect-locvect_comparisom.html#la:new_adjunction">Proposition 4.1</a> for given \((V,T_{V}) \in \operatorname{Loc}({}_{\Bbbk }\operatorname{{{\bf \operatorname {\mathbf{Vect}}}}})\), \(T_{V} \supseteq \operatorname {span}_{\Bbbk } \langle \beta _{V}(\beta _{V}^{-1}(T_{V})) \rangle \) always holds, and, given \((V,\tau _{V}) \in {}_{\Bbbk }\mathbf{LocVect}\), we always have \(\tau _{V} \subseteq \beta _{V}^{-1} (\operatorname {span}_{\Bbbk } \langle \beta _{V}(\tau _{V})\rangle )\). Hence, we can identify the full subcategories </p>
+<div class="displaymath" id="a0000000114">
+    \begin{align*}  \operatorname{{{\bf \operatorname {\mathbf{Bas}}}}}\Big(L_\beta ,R_\beta \Big) = \Big\{  (V,T_{V}) \in \operatorname{Loc}({}_{\Bbbk }\operatorname{{{\bf \operatorname {\mathbf{Vect}}}}}) : T_{V} = \operatorname {span}_{\Bbbk } \big\langle \beta _{V}\big(\beta _{V}^{-1}(T_{V})\big) \big\rangle \Big\}  \subseteq \operatorname{Loc}(_{\Bbbk }\operatorname{{{\bf \operatorname {\mathbf{Vect}}}}}) \\ \text{and } \operatorname{{{\bf \operatorname {\mathbf{Aus}}}}}\Big(L_\beta ,R_\beta \Big) = \Big\{  (V,\tau _{V}) \in {}_{\Bbbk }\mathbf{LocVect} : \tau _{V} = \beta _{V}^{-1} \big(\operatorname {span}_{\Bbbk } \big\langle \beta _{V}(\tau _{V})\big\rangle \big) \Big\}  \subseteq {}_{\Bbbk }\mathbf{LocVect}, \end{align*}
+</div>
+<p> cf. Example <a href="sect-cat-locality.html#ex:locaVS_new">3.10</a>, and <a href="sect-cat-locality.html#example:locvect">Example 3.34</a>. </p>
+
+  </div>
+</div>
+<div class="remark_thmwrapper theorem-style-definition" id="a0000000115">
+  <div class="remark_thmheading">
+    <span class="remark_thmcaption">
+    Remark
+    </span>
+    <span class="remark_thmlabel">4.6</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect-locvect_comparisom.html#a0000000115">#</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="remark_thmcontent">
+  <p>The adjunction \(L_\beta \dashv R_\beta \) gives a useful interpretation of the failure of representability in <a href="sect-locvect_comparisom.html#ex:loc-notinimage">Example 4.3</a>. Applying \(L_\beta \) to the locality \(\tau \) gives \(L_\beta (V,\tau ) = (V,T)\), where </p>
+<div class="displaymath" id="a0000000116">
+    \begin{align*}  T & = \operatorname {span}_{\mathbb R} \left\{  e_1\otimes e_1,\,  e_2\otimes e_2,\,  (e_1+e_2)\otimes (e_1+e_2) \right\}  = \operatorname {span}_{\mathbb R} \left\{  e_1\otimes e_1,\,  e_2\otimes e_2,\,  e_1\otimes e_2+e_2\otimes e_1 \right\}  \\ & = \operatorname {Sym}^2(V). \end{align*}
+</div>
+<p> Consequently, \(R_\beta L_\beta (V,\tau ) = (V,\widetilde\tau )\), where \(v\mathrel {\widetilde\tau }w \Leftrightarrow v\otimes w\in \operatorname {Sym}^2(V)\). For elementary tensors, this condition is equivalent to \(v\otimes w=w\otimes v\), and hence to linear dependence of \(v\) and \(w\). Thus \(v\mathrel {\widetilde\tau }w \Leftrightarrow \dim \operatorname {span}\{ v,w\} \leq 1\). In other words, \(\widetilde\tau \) declares two vectors local whenever they lie on any common line through the origin, whereas \(\tau \) permits only the three distinguished lines \(L_1,L_2,L_3\). Therefore \(\tau \subsetneq \widetilde\tau \), so the unit \((V,\tau )\to R_\beta L_\beta (V,\tau )\) is not an isomorphism. </p>
+<p>Moreover, we have \( \operatorname {span}\beta _V(\widetilde{\tau }) = \operatorname {span}\{ v\otimes v:v\in V\}  = \operatorname {Sym}^2(V)\). Thus \(L_\beta (V,\widetilde{\tau })=(V,T)\) and \(R_\beta (V,T)=(V,\widetilde{\tau })\). Hence \((V,\widetilde{\tau })\) belongs to the Auslander class and \((V,T)\) belongs to the Bass class. </p>
+
+  </div>
+</div>
+<p>The following examples show that, in many interesting cases, our localities will lie in either the corresponding Auslander class or the Bass class, so we do not need to distinguish between the respective object lying in \({}_{\Bbbk }\mathbf{LocVect}\) or in \(\operatorname{Loc}({}_{\Bbbk }\operatorname{{{\bf \operatorname {\mathbf{Vect}}}}})\). </p>
+<div class="example_thmwrapper theorem-style-definition" id="example:locvect4">
+  <div class="example_thmheading">
+    <span class="example_thmcaption">
+    Example
+    </span>
+    <span class="example_thmlabel">4.7</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect-locvect_comparisom.html#example:locvect4">#</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="example_thmcontent">
+  <p> We continue with <a href="sect-cat-locality.html#example:vect-span">Example 3.16</a>. Let \(X\) be a set with a locality \(\tau _{X} \subseteq X \times X\), and let \(V = \operatorname {span}_{\Bbbk } \langle X \rangle \). Recall the locality \(\tau _{V}\) on the underlying set of \(V\) defined in <a href="sect-cat-locality.html#example:vect-span">Example 3.16</a>. It is easy to see that \((V,\tau _{V}) \in {}_{\Bbbk }\mathbf{LocVect}\). Moreover, we claim that \((V,\tau _{V})\) lies in the Auslander class \(\operatorname{{{\bf \operatorname {\mathbf{Aus}}}}}\Big(L_\beta ,R_\beta \Big)\), <i class="itshape">i.e.</i> \(\tau _{V} \supseteq \beta _{V}^{-1} (\operatorname {span}_{\Bbbk } \langle \beta _{V}(\tau _{V})\rangle )\). </p>
+<p>Before proving this, let \(T_{V} = \operatorname {span}_{\Bbbk } \langle \beta _{V}(\tau _{V}) \rangle \subseteq V \otimes V\). Note that \(\beta _{V}(\tau _{X})\) is a basis of \(T_{V}\) so that \(T_{V} =\operatorname {span}_{\Bbbk } \langle \beta _V(\tau _X) \rangle \), where we consider as usual \(\tau _{X} \subseteq X \times X \subseteq V \times V\), which in particular implies that \(\operatorname{Loc}_{\mathcal{l}}(F)(X,\tau _{X}) = (V, T_{V})\) (see <a href="sect-cat-locality.html#example:set.vect">Example 3.25</a>). </p>
+<p>Let \((v,w) \in V \times V\) such that \(v \otimes w = \beta _{V}(v,w) \in T_{V}\). To conclude, we need to show that \((v,w) \in \tau _{V}\). Since \(\beta _{V}(\tau _{X})\) is a basis of \(T_{V}\), </p>
+<div class="displaymath" id="a0000000117">
+    \[  v \otimes w = \sum _{(x,y) \in X \times X} \lambda _{x,y} x \otimes y  \]
+</div>
+<p> such that \(\lambda _{x,y} \in \Bbbk \) vanishes if \((x,y) \notin \tau _{X}\). On the other hand, since \(\beta _{V}(X \times X)\) is a basis of \(V \otimes V\) and </p>
+<div class="displaymath" id="a0000000118">
+    \[  v \otimes w = \sum _{x \in X} \sum _{y \in X} v_{x} w_{y} x \otimes y,  \]
+</div>
+<p> we conclude that \(\lambda _{x,y} = v_{x} w_{y}\) for all \(x, y \in X\). The condition \(\lambda _{x,y} = 0\) if \((x,y) \notin \tau _{X}\) is equivalent to \(\operatorname {supp}(v) \times \operatorname {supp}(w) \subseteq \tau _{X}\), <i class="itshape">i.e.</i> \((v,w) \in \tau _{V}\), as was to be shown. </p>
+<p><a href="sect-locvect_comparisom.html#thm:adjoints">Lemma 4.2</a> tells us that \((V, T_{V}) = \operatorname{Loc}_{\mathcal{l}}(F)(X,\tau _{X})\) lies in the Bass class \(\operatorname{{{\bf \operatorname {\mathbf{Bas}}}}}\Big(L_\beta ,R_\beta \Big)\). </p>
+
+  </div>
+</div>
+<div class="example_thmwrapper theorem-style-definition" id="example:dist2">
+  <div class="example_thmheading">
+    <span class="example_thmcaption">
+    Example
+    </span>
+    <span class="example_thmlabel">4.8</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect-locvect_comparisom.html#example:dist2">#</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="example_thmcontent">
+  <p> Let \(V = \mathscr {D}'(M,E)\) denote the vector space of distributions on a (Hausdorff paracompact finite dimensional real smooth) manifold \(M\) with values in a (finite dimensional smooth) vector bundle \(E\) with the locality \(\tau _{V}\) defined in <a href="sect-cat-locality.html#example:dist">Example 3.17</a>. We claim that \(V\) lies in the Auslander class \(\operatorname{{{\bf \operatorname {\mathbf{Aus}}}}}\Big(L_\beta ,R_\beta \Big)\). Indeed, to show this it suffices to prove that \(\tau _{V} \supseteq \beta _{V}^{-1} (\operatorname {span}_{\Bbbk } \langle \beta _{V}(\tau _{V})\rangle )\). Take \((f,g) \in V \times V\) such that \(f \otimes g \in \operatorname {span}_{\Bbbk } \langle \beta _{V}(\tau _{V})\rangle \), <i class="itshape">i.e.</i> \(f \otimes g = \sum _{i \in I} f_{i} \otimes g_{i}\), with \(I\) a finite set \(f_{i}, g_{i} \in V\) for \(i \in I\), and </p>
+<div class="displaymath" id="a0000000119">
+    \[  \operatorname {WF}(f_{i} \boxtimes g_{i}) \cap \big\{  (p,p,v,-v) : p \in M, v \in T^{*}_{p}M \big\}  = \emptyset ,  \]
+</div>
+<p> for all \(i \in I\). We will show that \((f,g) \in \tau _{V}\). Under the canonical bilinear map \(\mathscr {D}'(M,E)\times \mathscr {D}'(M,E)\to \mathscr {D}'(M\times M,E\boxtimes E)\), the equality in the algebraic tensor product is evaluated as an equality of distributions on \(M\times M\). We then use the standard estimate \(\operatorname {WF}(\sum _i u_i)\subseteq \bigcup _i \operatorname {WF}(u_i)\) to obtain </p>
+<div class="displaymath" id="a0000000120">
+    \[  \operatorname {WF}(f \boxtimes g) \subseteq \bigcup _{i \in I} \operatorname {WF}(f_{i} \boxtimes g_{i}),  \]
+</div>
+<p> From this, we conclude that </p>
+<div class="displaymath" id="a0000000121">
+    \[  \operatorname {WF}(f \boxtimes g) \cap \big\{  (p,p,v,-v) : p \in M, v \in T^{*}_{p}M \big\}  = \emptyset ,  \]
+</div>
+<p> <i class="itshape">i.e.</i> \((f,g) \in \tau _{V}\), as was to be shown. </p>
+
+  </div>
+</div>
+<div class="example_thmwrapper theorem-style-definition" id="findim_HS">
+  <div class="example_thmheading">
+    <span class="example_thmcaption">
+    Example
+    </span>
+    <span class="example_thmlabel">4.9</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect-locvect_comparisom.html#findim_HS">#</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="example_thmcontent">
+  <p> For the following we have to restrict to \(\Bbbk =\mathbb {R}\). Let now \(V\) be a real Hilbert space endowed with inner product \(\gamma \colon V \times V \to \mathbb {R}\). Moreover, recall the locality \(\tau _{V}\) on the underlying set of \(V\) given in <a href="sect-cat-locality.html#example:orth">Example 3.15</a>. It is easy to see that \((V,\tau _{V}) \in {}_{\Bbbk }\mathbf{LocVect}\). Recall that in \({}_{\Bbbk }\operatorname{{{\bf \operatorname {\mathbf{Vect}}}}}\) we are taking the algebraic tensor product which is fine in the algebraic setting but see <a href="sect-locvect_comparisom.html#rem:inf_dim_Hilbert">Remark 4.10</a> below. Let us investigate whether \((V,\tau _{V})\) is contained in \(\operatorname{{{\bf \operatorname {\mathbf{Aus}}}}}\Big(L_\beta ,R_\beta \Big)\), <i class="itshape">i.e.</i> \(\tau _{V} = \beta _{V}^{-1} (\operatorname {span}_\mathbb {R}\langle \beta _{V}(\tau _{V})\rangle )\) (where the inclusion "\(\subseteq \)" is trivially satisfied). </p>
+<p>Denote by \(\overline{\gamma }_{\text{alg}} \colon V \otimes V \to \mathbb {R}, \overline{\gamma }_{\text{alg}}(v\otimes w):=\gamma (v,w)\) the linear map induced by the tensor product. Set \(T_{V} = \ker \overline{\gamma }_{\text{alg}} \subseteq V \otimes V\). From \(\bar{\gamma }_{\text{alg}} \circ \beta _{V} = \gamma \) we already know that \(T_{V} \supseteq \beta _{V}(\tau _{V})\), which implies that \(T_{V} \supseteq \operatorname {span}_{\mathbb {R}}\langle \beta _{V}(\tau _{V})\rangle \). We shall now establish the converse inclusion. </p>
+<p>Let \(V\) first be finite-dimensional with \(\text{dim } V = n\). We note that then \(T_{V}\) has dimension \(n^{2}-1\). Moreover, given an orthonormal basis \(\{  v_{i} : i \in I \} \) of \(V\), with \(I\) a set of indices including \(1\), the set </p>
+<div class="displaymath" id="<plasTeX.TeXFragment object at 0x10ad7bd20>">
+    \begin{align} \label{eq:ortho_base} \big\{  v_{i} \otimes v_{j} : i,j \in I \text{ different} \big\}  \cup \big\{  (v_{1} + v_{i}) \otimes (v_{1} - v_{i}) : i \in I \setminus \{  1 \}  \big\}  \subseteq \beta _{V}(\tau _{V}) \end{align}
+</div>
+<p> is linearly independent, which implies that \(\operatorname {span}_{\mathbb {R}}\langle \beta _{V}(\tau _{V})\rangle \) has dimension at least \(n^{2}-1\). Since \(T_{V} \supseteq \beta _{V}(\tau _{V})\), it follows that \(T_{V} = \operatorname {span}_{\mathbb {R}}\langle \beta _{V}(\tau _{V})\rangle \). </p>
+<p>Let now \(V\) be infinite-dimensional and \(\mathfrak {t} \in T_V\). As we are working with the algebraic tensor product \(\mathfrak {t}=\sum _{i,j=1}^n \alpha _{i,j} x_i \otimes y_j\) for finitely many elements \(x_i,y_j\) from \(V\). We consider the subspace \(W:=\operatorname {span}_\mathbb {R}\{ x_i,y_j : 1\leq i,j \leq n\} \). The canonical inclusion \(W\otimes W \to V\otimes V\) is injective since tensor products of vector spaces over a field preserve monomorphisms, hence we can identify \(\mathfrak {t} \in W\otimes W\) and \(W\) is a finite dimensional Hilbert space with respect to the restriction of \(\gamma \). Choose an orthonormal basis \(v_i\) for \(W\). By the finite dimensional argument above, \(\mathfrak {t}\) is contained in the span of the elements ?? and thus by the above \(\mathfrak {t} \in \operatorname {span}_{\mathbb {R}}\langle \beta _{V}(\tau _{V})\rangle \). So also in this case we have \(T_V=\operatorname {span}_{\mathbb {R}}\langle \beta _{V}(\tau _{V})\rangle \). </p>
+<p>We now want to show \(\tau _{V} \supseteq \beta _{V}^{-1}(T_{V})\). Let \((v,w) \in V \times V\) such that \(v \otimes w = \beta _{V}(v,w) \in T_{V}\). Then, \(0 = \bar{\gamma }_{\text{alg}}(v \otimes w) = \bar{\gamma }_{\text{alg}}(\beta _{V}(v,w)) = \gamma (v,w)\) tells us that \((v,w) \in \tau _{V}\), as was to be shown and we conclude that \((V,\tau _V)\) is contained in the Auslander class. </p>
+
+  </div>
+</div>
+<div class="remark_thmwrapper theorem-style-definition" id="rem:inf_dim_Hilbert">
+  <div class="remark_thmheading">
+    <span class="remark_thmcaption">
+    Remark
+    </span>
+    <span class="remark_thmlabel">4.10</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect-locvect_comparisom.html#rem:inf_dim_Hilbert">#</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="remark_thmcontent">
+  <p> If \(V\) is an infinite-dimensional Hilbert space a corresponding topological theory would require replacing the algebraic tensor product by a suitable completed tensor product, <span class="cite">
+	[
+	<a href="sect0002.html#Ryan02" >19</a>
+	]
+</span>, and constructing a new adjunction in an appropriate category of topological vector spaces. For Hilbert spaces, a natural candidate is the Hilbert tensor product (cf. <span class="cite">
+	[
+	<a href="sect0002.html#Ryan02" >19</a>
+	, 
+	4.2
+	]
+</span>) ; for the meromorphic-germ example <a href="sect-cat-locality.html#sect:mero">Section 3.4</a>, a locally convex completed tensor product would be more appropriate. We do not know whether <a href="sect-locvect_comparisom.html#findim_HS">Example 4.9</a> generalises to a topological category. </p>
+
+  </div>
+</div>
+
+</div> <!--main-text -->
+</div> <!-- content-wrapper -->
+</div> <!-- content -->
+</div> <!-- wrapper -->
+
+<nav class="prev_up_next">
+  <svg  id="showmore-minus" class="icon icon-eye-minus showmore"><use xlink:href="symbol-defs.svg#icon-eye-minus"></use></svg>
+
+  <svg  id="showmore-plus" class="icon icon-eye-plus showmore"><use xlink:href="symbol-defs.svg#icon-eye-plus"></use></svg>
+
+  <a href="sect-cat-locality.html" title="Categorical locality"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
+</a>
+  <a href="index.html" title="Categorical Localities"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
+</a>
+  <a href="sect-summability.html" title="Summability of locality morphisms"><svg  class="icon icon-arrow-right "><use xlink:href="symbol-defs.svg#icon-arrow-right"></use></svg>
+</a>
+</nav>
+
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<script type="text/javascript" src="js/plastex.js"></script>
+<script type="text/javascript" src="js/svgxuse.js"></script>
+<script type="text/javascript" src="js/js.cookie.min.js"></script>
+<script type="text/javascript" src="js/showmore.js"></script>
+</body>
+</html>

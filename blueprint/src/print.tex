@@ -1,0 +1,45 @@
+% ----------------------------------------------------------------
+% AMS-LaTeX Paper ***************************************
+% **** -----------------------------------------------------------
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{palatino}
+\usepackage{amsthm, amsfonts, amssymb}
+\usepackage{stmaryrd}
+\usepackage{enumitem}
+\usepackage[a4paper, margin={3cm, 2cm}]{geometry}
+\usepackage{mathtools}
+\usepackage{titlesec}
+\usepackage[dvipsnames]{xcolor}
+\colorlet{myblue}{blue!40!gray}
+\usepackage{bookmark}
+\hypersetup{citecolor=RoyalBlue, linkcolor=BrickRed, naturalnames}
+\usepackage[ocgcolorlinks]{ocgx2}
+\usepackage{cite}
+\usepackage{cleveref}
+\usepackage{tikz-cd}
+\mathtoolsset{showonlyrefs,showmanualtags}
+\usepackage[skip=1ex plus .25ex, indent]{parskip}
+
+%new calligraphic font
+\usepackage[scr=boondox, cal=boondox]{mathalfa}
+
+\renewcommand{\contentsname}{Contents}
+
+
+\usepackage{todonotes}
+
+\input{macros/common}
+\input{macros/print}
+
+\title{Categorical Localities}
+\author{Estanislao Herscovich \and Sylvie Paycha \and Alexander Schmeding \and Nikolas Tapia}
+
+\begin{document}
+\maketitle
+\input{content}
+\addcontentsline{toc}{section}{References}
+\bibliographystyle{arxiv}
+\bibliography{localityv2}
+\end{document}

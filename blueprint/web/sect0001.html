@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  MathJax = { 
+    tex: {
+		    inlineMath: [['$','$'], ['\\(','\\)']]
+	} }
+</script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js">
+</script>
+<meta name="generator" content="plasTeX" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Categorical Localities: Introduction</title>
+<link rel="next" href="section-preliminaries.html" title="Preliminaries" />
+<link rel="prev" href="index.html" title="Categorical Localities" />
+<link rel="up" href="index.html" title="Categorical Localities" />
+<link rel="stylesheet" href="styles/theme-white.css" />
+<link rel="stylesheet" href="styles/amsthm.css" />
+<link rel="stylesheet" href="styles/showmore.css" />
+<link rel="stylesheet" href="styles/blueprint.css" />
+<link rel="stylesheet" href="styles/extra_styles.css" />
+</head>
+
+<body>
+<header>
+<svg  id="toc-toggle" class="icon icon-list-numbered "><use xlink:href="symbol-defs.svg#icon-list-numbered"></use></svg>
+<h1 id="doc_title"><a href="index.html">Categorical Localities</a></h1>
+</header>
+
+<div class="wrapper">
+<nav class="toc">
+<ul class="sub-toc-0">
+<li class=" active current">
+  <a href="sect0001.html"><span class="toc_ref">1</span> <span class="toc_entry">Introduction</span></a>
+  <span class="expand-toc">▼</span>
+  <ul class="sub-toc-1 active">
+     <li class="">
+  <a href="sect0001.html#a0000000009"><span class="toc_ref"></span> <span class="toc_entry">Acknowledgements:</span></a>
+ </li>
+<li class="">
+  <a href="sect0001.html#a0000000010"><span class="toc_ref"></span> <span class="toc_entry">Tool and computational resource disclosure:</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="section-preliminaries.html"><span class="toc_ref">2</span> <span class="toc_entry">Preliminaries</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="section-preliminaries.html#a0000000011"><span class="toc_ref">2.1</span> <span class="toc_entry">Notation</span></a>
+ </li>
+<li class="">
+  <a href="section-preliminaries.html#subsection:recall"><span class="toc_ref">2.2</span> <span class="toc_entry">Monoidal categories</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-2">
+     <li class="">
+  <a href="section-preliminaries.html#a0000000012"><span class="toc_ref"></span> <span class="toc_entry">Basic category theory</span></a>
+ </li>
+<li class="">
+  <a href="section-preliminaries.html#a0000000013"><span class="toc_ref"></span> <span class="toc_entry">Intersections and unions of subobjects.</span></a>
+ </li>
+<li class="">
+  <a href="section-preliminaries.html#a0000000014"><span class="toc_ref"></span> <span class="toc_entry">Monoidal categories</span></a>
+ </li>
+<li class="">
+  <a href="section-preliminaries.html#a0000000015"><span class="toc_ref"></span> <span class="toc_entry">Symmetric monoidal category</span></a>
+ </li>
+<li class="">
+  <a href="section-preliminaries.html#a0000000016"><span class="toc_ref"></span> <span class="toc_entry">Monoidal functors</span></a>
+ </li>
+
+  </ul>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect-cat-locality.html"><span class="toc_ref">3</span> <span class="toc_entry">Categorical locality</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect-cat-locality.html#sect:symm_mon"><span class="toc_ref">3.1</span> <span class="toc_entry">Symmetric monoidal structure on the category of categorical localities</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-2">
+     <li class="">
+  <a href="sect-cat-locality.html#a0000000017"><span class="toc_ref"></span> <span class="toc_entry">Step 1: The tensor product of two categorical localities is a categorical locality.</span></a>
+ </li>
+<li class="">
+  <a href="sect-cat-locality.html#a0000000018"><span class="toc_ref"></span> <span class="toc_entry">Step 2: The tensor product is well defined on morphisms.</span></a>
+ </li>
+<li class="">
+  <a href="sect-cat-locality.html#a0000000019"><span class="toc_ref"></span> <span class="toc_entry">Step 3: The tensor unit is a categorical locality.</span></a>
+ </li>
+<li class="">
+  <a href="sect-cat-locality.html#a0000000020"><span class="toc_ref"></span> <span class="toc_entry">Step 4: The associator, unit constraints and symmetry are locality morphisms.</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect-cat-locality.html#Sec:gpull-back_v2CAT"><span class="toc_ref">3.2</span> <span class="toc_entry">Localities, slice categories and the Grothendieck construction</span></a>
+ </li>
+<li class="">
+  <a href="sect-cat-locality.html#a0000000021"><span class="toc_ref">3.3</span> <span class="toc_entry">Examples of categorical localities</span></a>
+ </li>
+<li class="">
+  <a href="sect-cat-locality.html#a0000000022"><span class="toc_ref"></span> <span class="toc_entry">Basic examples</span></a>
+ </li>
+<li class="">
+  <a href="sect-cat-locality.html#sect:mero"><span class="toc_ref">3.4</span> <span class="toc_entry">Pull-back locality on the germs of meromorphic functions with linear poles</span></a>
+ </li>
+<li class="">
+  <a href="sect-cat-locality.html#sect:nice_prop"><span class="toc_ref">3.5</span> <span class="toc_entry">Induced functors between categories of categorical localities</span></a>
+ </li>
+<li class="">
+  <a href="sect-cat-locality.html#sect:rel_polar"><span class="toc_ref">3.6</span> <span class="toc_entry">Polar objects</span></a>
+ </li>
+<li class="">
+  <a href="sect-cat-locality.html#sect:rel_cat_loc"><span class="toc_ref">3.7</span> <span class="toc_entry">Relative categorical localities</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect-locvect_comparisom.html"><span class="toc_ref">4</span> <span class="toc_entry">Two categories of locality vector spaces</span></a>
+ </li>
+<li class="">
+  <a href="sect-summability.html"><span class="toc_ref">5</span> <span class="toc_entry">Summability of locality morphisms</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect-summability.html#a0000000023"><span class="toc_ref">5.1</span> <span class="toc_entry">Locality-enriched categories</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect-obstruction.html"><span class="toc_ref">6</span> <span class="toc_entry">An obstruction to antisymmetrisation</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html"><span class="toc_ref">7</span> <span class="toc_entry">Bibliography</span></a>
+ </li>
+<li ><a href="dep_graph_document.html">Dependency graph</a></li>
+</ul>
+</nav>
+
+<div class="content">
+<div class="content-wrapper">
+
+
+<div class="main-text">
+<h1 id="a0000000002">1 Introduction</h1>
+<p> Throughout mathematics and mathematical physics, situations in which only certain pairs of objects can be multiplied or composed are commonplace. This typically arises in the context of singularities, for instance when multiplying distributions and only considering the product of those whose wavefront sets are relatively well positioned. Orthogonality or transversality are typical conditions under which multiplication is permitted. In the context of renormalisation, one encounters germs of meromorphic functions in several variables with linear poles <span class="cite">
+	[
+	<a href="sect0002.html#CGPZ" >3</a>
+	, 
+	<a href="sect0002.html#DPS24" >5</a>
+	]
+</span>. They are equipped with a partial product applied to pairs of functions whose sets of variables span two orthogonal spaces. Such conditions, which single out pairs that can be multiplied or composed, are captured in what we call <em>locality structures</em>, namely symmetric relations on sets and vector spaces <span class="cite">
+	[
+	<a href="sect0002.html#CGPZ" >3</a>
+	, 
+	<a href="sect0002.html#CFLP25" >4</a>
+	, 
+	<a href="sect0002.html#GPZ" >10</a>
+	, 
+	<a href="sect0002.html#GPZ2" >9</a>
+	]
+</span>. </p>
+<p>The aim of the present article is to recast locality in a genuinely categorical framework. Our basic observation is that, in a symmetric monoidal category \({\mathscr {C}}\), a locality relation on an object \(X\) should be regarded as a symmetric subobject </p>
+<div class="displaymath" id="a0000000004">
+    \[  T_X \hookrightarrow X\otimes X.  \]
+</div>
+<p> This leads naturally to a category \(\operatorname{Loc}({\mathscr {C}})\) whose objects are categorical localities and whose morphisms are precisely those morphisms whose tensor squares preserve the prescribed locality data. This viewpoint simultaneously recovers locality sets, categorical locality vector spaces, and a number of examples arising in analysis and geometry. More importantly, it allows locality structures to be studied using standard categorical constructions. Categorical localities may be viewed as a restricted form of symmetric internal relation. In this sense, the present construction is related to the theory of internal relations <span class="cite">
+	[
+	<a href="sect0002.html#relcat84" >2</a>
+	]
+</span> and allegories <span class="cite">
+	[
+	<a href="sect0002.html#FaS90" >8</a>
+	]
+</span>, although locality relations are used here to define classes of admissible morphisms rather than serving as morphisms themselves. Further, a similar idea was explored in <span class="cite">
+	[
+	<a href="sect0002.html#JaL05" >12</a>
+	]
+</span>. The resulting notion of relations in monoidal categories is more general and leads to a conceptually different category. </p>
+<p>The first main result, <a href="sect-cat-locality.html#prop:tensor">Theorem 3.8</a> identifies an intrinsic monoidal structure on the locality category. </p>
+<div class="headlinetheorem_thmwrapper theorem-style-plain" id="thmA">
+  <div class="headlinetheorem_thmheading">
+    <span class="headlinetheorem_thmcaption">
+    Theorem
+    </span>
+    <span class="headlinetheorem_thmlabel">A</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0001.html#thmA">#</a>
+    
+    <a class="icon proof" href="sect0001.html#a0000000005"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Loc.instSymmetricCategory" class="lean_decl">Loc.instSymmetricCategory</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="headlinetheorem_thmcontent">
+  <p>  Let \({\mathscr {C}}\) be a symmetric monoidal category such that tensor products of monomorphisms are monomorphisms. Then the locality category \(\operatorname{Loc}({\mathscr {C}})\) carries a canonical symmetric monoidal structure induced by that of \({\mathscr {C}}\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000005">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>See the detailed proof in <a href="sect-cat-locality.html#prop:tensor">3.8</a>. </p>
+
+  </div>
+</div>
+<p>This yields a categorical construction of a tensor product of localities. We refer to <span class="cite">
+	[
+	<a href="sect0002.html#CFLP25" >4</a>
+	]
+</span> for earlier work on tensor products in the locality setting. In contrast with <span class="cite">
+	[
+	<a href="sect0002.html#CFLP25" >4</a>
+	]
+</span>, here the tensor product is not restricted to independent pairs. </p>
+<p>The categorical formulation furthermore behaves functorially with respect to monoidal constructions: </p>
+
+<div class="headlinetheorem_thmwrapper theorem-style-plain" id="thmB">
+  <div class="headlinetheorem_thmheading">
+    <span class="headlinetheorem_thmcaption">
+    Theorem
+    </span>
+    <span class="headlinetheorem_thmlabel">B</span>
+    <span class="headlinetheorem_thmtitle">Functoriality and adjunction lifting</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0001.html#thmB">#</a>
+    
+    <a class="icon proof" href="sect0001.html#a0000000006"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Loc.Functorₗ" class="lean_decl">Loc.Functorₗ</a></li>
+          
+          <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Loc.Functorᵣ" class="lean_decl">Loc.Functorᵣ</a></li>
+          
+          <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Loc.Functor.adjoint" class="lean_decl">Loc.Functor.adjoint</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="headlinetheorem_thmcontent">
+  <p>   Strong symmetric monoidal functors preserving monomorphisms induce functors between locality categories. Moreover, under appropriate assumptions, symmetric monoidal adjunctions lift to adjunctions between the corresponding locality categories.</p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000006">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>See the detailed proof in <a href="sect-cat-locality.html#lemma:adjoints">B'</a>. </p>
+
+  </div>
+</div>
+<p>This yields a comparison between the categorical locality vector spaces introduced in this article and the set-based locality vector spaces appearing in previous approaches to locality structures. We construct an adjunction </p>
+<div class="displaymath" id="a0000000007">
+    \[  L_\beta \colon {}_{\Bbbk }\mathbf{LocVect} \dashv \operatorname{Loc}(_{\Bbbk }\operatorname{{{\bf \operatorname {\mathbf{Vect}}}}}) :R_\beta  \]
+</div>
+<p> between set-based locality vector spaces and categorical locality vector spaces. The corresponding Auslander and Bass classes (cf. <span class="cite">
+	[
+	<a href="sect0002.html#MR1921816" >7</a>
+	]
+</span>) describe precisely the objects for which the two locality constructions agree. </p>
+<p>The categorical perspective also reveals a phenomenon that is largely invisible in the set-based setting. Even when the ambient category is \({\Bbbk }\)-linear, locality morphisms are generally not closed under addition. Consequently locality categories fail, in general, to inherit the linear enrichment of the ambient category. To measure this defect we introduce a notion of <em>summability</em> for locality morphisms and study the resulting partial linear structure. This naturally leads to an ambient category whose hom-objects carry locality structures. It is thus an enriched category in the sense of <span class="cite">
+	[
+	<a href="sect0002.html#Kelly82" >15</a>
+	]
+</span>, cf. <a href="sect-summability.html#prop:ambient_locality">Proposition 5.16</a>. </p>
+<div class="headlinetheorem_thmwrapper theorem-style-plain" id="thmC">
+  <div class="headlinetheorem_thmheading">
+    <span class="headlinetheorem_thmcaption">
+    Theorem
+    </span>
+    <span class="headlinetheorem_thmlabel">C</span>
+    <span class="headlinetheorem_thmtitle">Locality-enriched ambient category</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0001.html#thmC">#</a>
+    
+    <a class="icon proof" href="sect0001.html#a0000000008"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Loc.LocAmb.instEnrichedCategoryModuleCat" class="lean_decl">Loc.LocAmb.instEnrichedCategoryModuleCat</a></li>
+          
+          <li><a href="https://ntapiam.github.io/locality/docs/find/#doc/Loc.selfLocal_iff_isHom" class="lean_decl">Loc.selfLocal_iff_isHom</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="headlinetheorem_thmcontent">
+  <p>   Let \({\mathscr {C}}\) be a \({\Bbbk }\)-linear symmetric monoidal category. There exists a category \(\operatorname{Loc}_{\mathrm{Amb}}({\mathscr {C}})\) whose hom-objects are locality vector spaces and which is enriched in \(\operatorname{Loc}(_{\Bbbk }\operatorname{{{\bf \operatorname {\mathbf{Vect}}}}})\). The original locality category \(\operatorname{Loc}({\mathscr {C}})\) is recovered as the category of self-local morphisms. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000008">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>See the detailed proof in <a href="sect-summability.html#prop:ambient_locality">5.16</a>. </p>
+
+  </div>
+</div>
+<p>The final part of the paper shows that locality imposes genuine constraints on familiar algebraic constructions. In particular, the classical passage from associative algebras to Lie algebras by antisymmetrisation does not survive in general. We thereby obtain an obstruction to antisymmetrisation caused by the failure of locality morphisms to be closed under addition. This prohibits a Milnor-Moore type construction for the categorical localities in contrast with the constructions in <span class="cite">
+	[
+	<a href="sect0002.html#CFLP25" >4</a>
+	]
+</span> in the set-based locality setting. </p>
+<p>The article is organised as follows. <a href="section-preliminaries.html">Section 2</a> recalls the required background on symmetric monoidal categories. <a href="sect-cat-locality.html">Section 3</a> introduces categorical localities, establishes the symmetric monoidal structure on locality categories, develops pull-back constructions, and proves the functoriality and adjunction lifting results. <a href="sect-locvect_comparisom.html">Section 4</a> compares– via the adjunction \(L_\beta \dashv R_\beta \)–categorical locality vector spaces with the set-based locality vector spaces considered in <span class="cite">
+	[
+	<a href="sect0002.html#CGPZ" >3</a>
+	, 
+	<a href="sect0002.html#CFLP25" >4</a>
+	, 
+	<a href="sect0002.html#GPZ" >10</a>
+	, 
+	<a href="sect0002.html#GPZ2" >9</a>
+	]
+</span>. <a href="sect-summability.html">Section 5</a> studies summability, strong locality morphisms and the locality-enriched ambient category. <a href="sect-obstruction.html">Section 6</a> establishes the obstruction to antisymmetrisation. </p>
+<p>We conclude with some perspectives. The obstruction to antisymmetrisation established here does not rule out a Milnor–Moore type theorem altogether. In the set-based setting, locality tensor and enveloping algebras were shown in <span class="cite">
+	[
+	<a href="sect0002.html#CFLP25" >4</a>
+	]
+</span> to yield such a theorem, under compatibility assumptions between locality and multilinearity. A natural question is whether these partial structures can be recast in categorical terms, for instance as structures internal to \(\operatorname{Loc}_{\mathrm{Amb}}({\mathscr {C}})\), and transported along the adjunction \(L_\beta \dashv R_\beta \). This might also clarify the role of the compatibility assumptions. More generally, since \(\operatorname{Loc}({\mathscr {C}})\) is symmetric monoidal, it provides a natural setting for monoids, comonoids and Hopf algebras, as well as for operads and props. </p>
+<p>Another direction concerns the comparison between the two approaches to locality. The Auslander and Bass classes of \(L_\beta \dashv R_\beta \) consist of the set-based and the categorical locality vector spaces, respectively, for which the two constructions agree, and the adjunction restricts to an equivalence between them. At present, membership in these classes can only be verified directly, and it would be desirable to characterise them in terms of the locality relation itself. In commutative algebra, classes of this kind are detected by the vanishing of certain homology groups. Such a criterion makes membership computable and, when it fails, measures how far an object is from the class. This suggests developing a homological theory of locality, for instance by working with chain complexes rather than vector spaces. In the same spirit, one may consider a higher-categorical version of the framework, in which the symmetry of a locality relation is required to hold only up to coherent homotopy. </p>
+<h4 id="a0000000009">Acknowledgements:</h4>
+<p> We would like to thank Tony Zorman for making us aware of the connection of categorical localities with internal relations. Further, we are indepted to Tallak Manum and Marius Verner Bach Nielssen for explaining the relation to the Grothendieck construction. </p>
+<h4 id="a0000000010">Tool and computational resource disclosure:</h4>
+<p> While preparing the manuscript we worked with standard LLM models to discuss and generate (counter-)examples and explore categorical constructions. This led to the results in <a href="sect-obstruction.html#lem:minimal-locality">Lemma 6.2</a>, <a href="sect-obstruction.html#prop:commutator-forces-abelian">Proposition 6.3</a>, and <a href="sect-obstruction.html#thm:commutator-does-not-lift">Corollary 6.5</a>. All statements and proofs were checked by the authors, who take full responsibility for the content. </p>
+<p>The accompanying formalization, <a href ="https://lab.wias-berlin.de/tapia/locality">available online</a>, uses Lean 4 and Mathlib to verify the main results of Theorems <a href="sect0001.html#thmA">A</a>, <a href="sect0001.html#thmB">B</a>, and <a href="sect0001.html#thmC">C</a>, the comparison adjunction between set-based and categorical locality vector spaces in <a href="sect-locvect_comparisom.html#la:new_adjunction">Proposition 4.1</a>, and the general equivalence between the Auslander and Bass classes of an adjunction in <a href="sect-locvect_comparisom.html#thm:adjoints">Lemma 4.2</a>. We have purposely not included a formalization of any of the examples and <a href="sect-obstruction.html">Section 6</a>. </p>
+
+</div> <!--main-text -->
+</div> <!-- content-wrapper -->
+</div> <!-- content -->
+</div> <!-- wrapper -->
+
+<nav class="prev_up_next">
+  <svg  id="showmore-minus" class="icon icon-eye-minus showmore"><use xlink:href="symbol-defs.svg#icon-eye-minus"></use></svg>
+
+  <svg  id="showmore-plus" class="icon icon-eye-plus showmore"><use xlink:href="symbol-defs.svg#icon-eye-plus"></use></svg>
+
+  <a href="index.html" title="Categorical Localities"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
+</a>
+  <a href="index.html" title="Categorical Localities"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
+</a>
+  <a href="section-preliminaries.html" title="Preliminaries"><svg  class="icon icon-arrow-right "><use xlink:href="symbol-defs.svg#icon-arrow-right"></use></svg>
+</a>
+</nav>
+
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<script type="text/javascript" src="js/plastex.js"></script>
+<script type="text/javascript" src="js/svgxuse.js"></script>
+<script type="text/javascript" src="js/js.cookie.min.js"></script>
+<script type="text/javascript" src="js/showmore.js"></script>
+</body>
+</html>
