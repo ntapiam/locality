@@ -6,7 +6,7 @@ It also formalizes summability of locality morphisms and the enriched ambient ca
 
 ## Building
 
-The project uses Lean 4.35.0 and mathlib v4.35.0. With Elan installed, run the following from the repository root:
+The project uses Lean 4.36.0 and mathlib v4.36.0. With Elan installed, run the following from the repository root:
 
 ```sh
 lake build
