@@ -21,14 +21,14 @@
 title: Categorical Localities
 #email: your-email@example.com
 description: by Estanislao Herscovich and Sylvie Paycha and Alexander Schmeding and Nikolas Tapia
-baseurl: "" # the subpath of your site, e.g. /blog
-url: "https://wias-berlin.de/people/tapia/locality" # the base hostname & protocol for your site, e.g. http://example.com
+baseurl: "/people/tapia/locality" # the subpath of your site, e.g. /blog
+url: "https://wias-berlin.de" # the base hostname & protocol for your site, e.g. http://example.com
 twitter_username:
-github_username: 
-repository: /
+github_username: ntapiam
+repository: ntapiam/locality
 
 # Build settings
-remote_theme: pages-themes/cayman@v0.2.0 
+remote_theme: pages-themes/cayman
 plugins:
   - jekyll-remote-theme
   - jekyll-github-metadata
